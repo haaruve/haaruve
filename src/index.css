@@ -206,18 +206,25 @@ body {
 /* Drifting lights on the finale. */
 .spark {
   position: absolute;
-  width: 4px;
-  height: 4px;
+  width: 3px;
+  height: 3px;
   border-radius: 50%;
   background: #e9f58a;
-  box-shadow: 0 0 10px 3px rgb(214 235 90 / 0.55);
+  box-shadow: 0 0 7px 2px rgb(214 235 90 / 0.38);
   opacity: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
   .spark { animation: drift linear infinite; }
 }
 @keyframes drift {
-  20%, 70% { opacity: 0.9; }
+  20%, 70% { opacity: 0.6; }
   to { transform: translate(var(--x), -140px); opacity: 0; }
 }
 
+
+/* Our associates: with two across, an odd one out stands centred under the pair. */
+@media (max-width: 1023px) {
+  .assoc > li:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc(50% - 0.5rem); margin-inline: auto; }
+}
+
+.word-gap { word-spacing: 0.14em; }

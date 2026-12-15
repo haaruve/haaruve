@@ -49,13 +49,13 @@ export const BRANDS = [
 // on desktop a tile never grows wider than its picture's shape, so hovering never crops a head or a prism's top.
 export const AREAS = [
   { key: 'films', title: 'Films', line: 'Docu · Fiction · Originals', file: 'card-films', widths: [480, 960, 1672], r: 1672 / 941, pos: 'object-[70%_50%]', alt: 'Close-up of an elephant in warm light and suspended dust',
-    about: 'We are drawn to stories in all their forms. The extraordinary, the everyday, the untamed and the imagined.\n\nWe develop and produce films across documentaries, fiction, wildlife, nature, culture, commercials and campaigns. From the initial idea and research to conceptualisation, scripting, writing, visual development and direction, we take stories from thought to screen.', work: '#films' },
+    about: 'We are drawn to stories in all their forms. The extraordinary, the everyday, the untamed and the imagined. We develop and produce films across documentaries, fiction, wildlife, nature, culture, commercials and campaigns. From the initial idea and research to conceptualisation, scripting, writing, visual development and direction, we take stories from thought to screen.', work: '#reel' },
   { key: 'branding', title: 'Brands and content', line: 'Campaigns · Brand Stories · Socials', file: 'card-brands', widths: [480, 721], r: 721 / 460, pos: 'object-[58%_45%]', alt: 'Road cyclist silhouetted against the setting sun',
-    about: 'Every great brand has a world of its own. We help build it.\n\nWe work across brand strategy, identity, design and communication, helping businesses build new brands or evolve existing ones. From naming, positioning and visual identity to brand guidelines, creative direction and communication design, we build the foundations of a brand.\n\nOur work also extends to pitch decks, presentations, campaigns, digital content and social media strategy. We develop content plans, creative concepts and communication systems that help brands establish a distinct voice and connect with their audiences.', work: '#work' },
+    about: 'Every great brand has a world of its own, and we help build it. We shape brand strategy, identity and communication, from naming, positioning and visual identity to guidelines and creative direction. We also make pitch decks, campaigns, digital content and social strategy that give a brand a distinct voice.', work: '#work' },
   { key: 'ai', title: 'AI and creative tech', line: 'Agentic · Generative · Automation', file: 'card-prism', widths: [480, 768], r: 768 / 512, pos: 'object-[65%_50%]', alt: 'A glass prism on a dark surface, splitting light into colour',
-    about: 'We work with the latest in AI and creative technology to expand how ideas are developed and executed.\n\nFrom generative image and video tools to advanced creative applications, we identify and integrate the right technologies into each project. We build AI-assisted workflows, design custom systems, automate repetitive processes and connect tools across different stages of production.\n\nOur work includes AI-led visual development, creative research, content generation, workflow design and technical experimentation. Whether it’s improving an existing process or developing an entirely new way to execute an idea, we bring together creative thinking and technical capability to make it work.', work: '#work' },
+    about: 'We bring the latest in AI and creative technology into how ideas are developed and executed. We integrate the right tools into each project, building AI-assisted workflows, custom systems and automation across production. From visual development to technical experimentation, we pair creative thinking with technical capability.', work: '#work' },
   { key: 'production', title: 'Production', line: 'Crew · Field · Post', file: 'card-light', widths: [480, 960, 1672], r: 1672 / 941, pos: 'object-[74%_50%]', alt: 'A film light with open barn doors throwing a warm beam through drifting dust',
-    about: 'We take care of everything it takes to bring a project to life.\n\nOur production team handles end-to-end execution across films, commercials, campaigns, branded content and photography. This includes budgeting, scheduling, pre-production, location scouting, casting, crew hiring, equipment, logistics, shoot management and post-production coordination.\n\nWe manage people, resources and timelines, working closely with creative teams, directors, clients and vendors to keep every part of a production moving. From smaller independent shoots to large-scale productions, we take responsibility for the process from planning to final delivery.', work: '#films' },
+    about: 'We take care of everything it takes to bring a project to life. Our production team handles end-to-end execution across films, commercials, campaigns and branded content: budgeting, scheduling, locations, casting, crew, equipment and logistics. From small independent shoots to large productions, we manage people and timelines from planning to final delivery.', work: '#reel' },
 ].map((a) => ({ ...a, img: `${a.file}-${a.widths.at(-1)}`, srcSet: sizesOf(a.file, a.widths) }))
 
 // Full-screen pauses between sections: one photo edge to edge, text placed in its empty space so it never covers the subject.
@@ -69,7 +69,7 @@ export const INTERLUDES = {
     img: 'shepherd-2560', srcSet: sizesOf('shepherd', [1600, 2560, 3840]), sizes: '(max-aspect-ratio: 16/9) 178vh, 100vw',
     tall: sizesOf('shepherd-portrait', [1080, 1215]), alt: 'A shepherd walking across open ground with his goat and his dog under a cloudy sky',
     pos: 'object-[50%_38%]', ground: true,
-    title: 'Epic worlds, epic stories', cta: 'Explore', href: '#films',
+    title: 'Epic worlds, epic stories', cta: 'Explore', href: '#reel',
   },
   // 1920px is the camera file's full size. The picture is moved in from the edge and its cut side melts into the black.
   production: {
@@ -120,28 +120,28 @@ export const FILMS = [
 ]
 
 export const WORK = [
-  { title: 'ArcFront', kind: 'Advertisement', img: 'w-arcform', yt: 'JjMf3awR6G0', brief: 'In a world where AI is often seen as a threat, what if it could help us solve some of the world’s most complex challenges? From medical innovation and robotics to architecture and engineering, ArcFront brings together specialised data and advanced technologies to tackle problems across industries.' },
-  { title: 'Srishti', kind: 'Music video', img: 'w-srishti', yt: 'Ag0Z_eT7cVM', brief: 'Five elements shape the world as we know it: Akasha, Vayu, Agni, Apah and Prithvi. This music video explores their connection through the language of human movement, bringing the elements together in an expression of art.' },
-  { title: 'Bhakti Taranga', kind: 'Devotional Film', img: 'p-bhakti', yt: 'yqnuwCziY3U', brief: 'A glimpse into the world that shaped Rishab Shetty, the cultural roots, traditions and lived experiences that eventually inspired Kantara.', by: 'Edit of an evening of Rama Bhajane and Yakshagana.' },
-  { title: 'MY20', kind: 'Agentic workflow', img: 'w-my20', yt: 'SnRPzGJTF3c', brief: 'What does the future of human health look like? A Bengaluru-based entrepreneur sets out to answer that question, rethinking nutrition through the lens of personalised gut health.' },
+  { title: 'ArcFront', blurb: 'What if AI could help solve the world’s most complex challenges, from medicine to engineering?', kind: 'Advertisement', img: 'w-arcform', yt: 'JjMf3awR6G0', brief: 'In a world where AI is often seen as a threat, what if it could help us solve some of the world’s most complex challenges? From medical innovation and robotics to architecture and engineering, ArcFront brings together specialised data and advanced technologies to tackle problems across industries.' },
+  { title: 'Srishti', blurb: 'Five elements, Akasha, Vayu, Agni, Apah and Prithvi, brought together through human movement.', kind: 'Music video', img: 'w-srishti', yt: 'Ag0Z_eT7cVM', brief: 'Five elements shape the world as we know it: Akasha, Vayu, Agni, Apah and Prithvi. This music video explores their connection through the language of human movement, bringing the elements together in an expression of art.' },
+  { title: 'Bhakti Taranga', blurb: 'A glimpse into the roots that shaped Rishab Shetty and inspired Kantara.', kind: 'Devotional Film', img: 'p-bhakti', yt: 'yqnuwCziY3U', brief: 'A glimpse into the world that shaped Rishab Shetty, the cultural roots, traditions and lived experiences that eventually inspired Kantara.', by: 'Edit of an evening of Rama Bhajane and Yakshagana.' },
+  { title: 'MY20', blurb: 'Rethinking nutrition through personalised gut health, led by a Bengaluru entrepreneur.', kind: 'Agentic workflow', img: 'w-my20', yt: 'SnRPzGJTF3c', brief: 'What does the future of human health look like? A Bengaluru-based entrepreneur sets out to answer that question, rethinking nutrition through the lens of personalised gut health.' },
 ]
 
 // Shown only when "See more" is pressed. Titles, descriptions and links as on the earlier version of the site.
 export const MORE = [
   // Frame from the film itself; role as listed in its end credits.
-  { title: 'Yuva Dasara - 2026', kind: 'Govt of Karnataka Film', img: 'w-yuva-dasara', yt: 'DqYms3G9NUI', brief: 'A celebration of Karnataka, its people and its cultural spirit. Commissioned by the Government of Karnataka, this film captures the scale, preparation and collective effort behind Yuva Dasara, one of the state’s most vibrant celebrations.', by: 'Post-production lead and edit.' },
-  { title: 'Rishab Shetty', kind: 'Social Media', img: 'p-rishab-birthday', full: 600, yt: 'B1fumuzxpaQ', brief: 'A tribute film celebrating the actor and filmmaker Rishab Shetty on his birthday in 2026.' },
+  { title: 'Yuva Dasara - 2026', blurb: 'The scale and collective effort behind one of Karnataka’s most vibrant celebrations.', kind: 'Govt of Karnataka Film', img: 'w-yuva-dasara', yt: 'DqYms3G9NUI', brief: 'A celebration of Karnataka, its people and its cultural spirit. Commissioned by the Government of Karnataka, this film captures the scale, preparation and collective effort behind Yuva Dasara, one of the state’s most vibrant celebrations.', by: 'Post-production lead and edit.' },
+  { title: 'Rishab Shetty', blurb: 'A birthday tribute to the actor and filmmaker.', kind: 'Social Media', img: 'p-rishab-birthday', full: 600, yt: 'B1fumuzxpaQ', brief: 'A tribute film celebrating the actor and filmmaker Rishab Shetty on his birthday in 2026.' },
 ]
 
-// The founders: name, craft, one paragraph. Paragraphs from the owner, 10 December 2026. The photographs
+// The founders: name, links = [network, address], supplied by the owner on 15 December 2026 (tracking parameters removed). name, craft, one paragraph. Paragraphs from the owner, 10 December 2026. The photographs
 // are the originals, shown in black and white; pos keeps each face in the 4:5 frame.
 export const TEAM = [
   { name: 'Ankith JK', img: 'team-ankith', width: 852, pos: 'object-[62%_50%]',
-    bio: 'A director, field producer, cinematographer and editor, he takes films from first idea to final cut. His practice is driven by visual storytelling, narrative craft, music and sound.', craft: ['Production', 'Direction', 'Specialist Cinematography'] },
+    bio: 'An associate director, field producer, cinematographer and editor, he takes films from first idea to final cut. His practice is driven by visual storytelling, narrative craft, music and sound.', craft: ['Production', 'Direction', 'Specialist Cinematography'], links: [['LinkedIn', 'https://in.linkedin.com/in/ankithjk'], ['Instagram', 'https://www.instagram.com/ankithjk'], ['IMDb', 'https://www.imdb.com/name/nm7529710/']] },
   { name: 'Akshay Pai', img: 'team-akshay', width: 976,
-    bio: 'As Studio Head, he leads post-production and technology across our films. His practice spans editing, post-production supervision, systems architecture and AI integration.', craft: ['Editorial Lead', 'Post-Production Supervisor'] },
+    bio: 'As Studio Head, he leads post-production and technology across our films. His practice spans editing, post-production supervision, systems architecture and AI integration.', craft: ['Creative Direction', 'Editor', 'Post Supervisor'], links: [['LinkedIn', 'https://www.linkedin.com/in/akshayjpai/'], ['Instagram', 'https://www.instagram.com/akshay_paii/'], ['Behance', 'https://www.behance.net/akshaypai3']] },
   { name: 'Aadya C Gaonkar', img: 'team-aadya', width: 900, pos: 'object-[60%_30%]',
-    bio: 'Leads pre-production, transforming ideas into stories, films, brands and visual worlds. Her practice spans writing, scripting, art direction, design and visual storytelling.', craft: ['Writing', 'Creative Strategy', 'Design'] },
+    bio: 'Leads pre-production, transforming ideas into stories, films, brands and visual worlds. Her practice spans writing, scripting, art direction, design and visual storytelling.', craft: ['Writing', 'Creative Strategy', 'Design'], links: [['Instagram', 'https://www.instagram.com/ojeejiya'], ['LinkedIn', 'https://in.linkedin.com/in/aadyachidanand']] },
 ]
 
 // People we admire and make things with, project by project: not staff. Credits checked against the HAARUVE About
@@ -153,7 +153,7 @@ export const ASSOCIATES = [
   { name: 'Sudeep Elamon', role: 'Filmmaker', img: 'assoc-sudeep', width: 679,
     line: 'A filmmaker who finds freedom in paragliding and belonging in the natural world.',
     work: 'Ayyappanum Koshiyum · Virtual Bharat', award: 'SIIMA Award, Best Cinematographer' },
-  { name: 'Nithya Narayanan', role: 'Media and content strategist', img: 'assoc-nithya', width: 600,
+  { hidden: true, /* switched off for now; remove this flag to bring her back */ name: 'Nithya Narayanan', role: 'Media and content strategist', img: 'assoc-nithya', width: 600,
     line: 'Two decades shaping factual stories. Beyond film, she finds expression in classical dance.',
     work: 'Discovery · BBC · Sony BBC Earth · Asianet' },
   { name: 'Ajaneesh Loknath', role: 'Music composer', img: 'assoc-ajaneesh', width: 408,

@@ -39,11 +39,9 @@ export default function Carousel({ area, onClose }) {
           <figcaption className="scrim [--a:.9] [--dir:to_left] [--e:70%] px-6 pb-12 pt-4 md:px-12 lg:absolute lg:inset-y-0 lg:left-0 lg:flex lg:w-[min(42rem,56%)] lg:flex-col lg:overflow-y-auto lg:py-20 lg:pl-16 lg:pr-24">
             <div className="max-w-xl lg:my-auto">
               <h2 className="text-title">{area.title}</h2>
-              <p className="mt-3 text-[15px] text-white/70">{area.line}</p>
-              {/* The first paragraph is the lead; the rest are the detail, smaller and quieter. */}
-              {area.about.split('\n\n').map((para, i) => (
-                <p key={i} className={i ? 'mt-3 text-[15px] leading-relaxed text-white/75' : 'mt-4 text-lg leading-snug text-white'}>{para}</p>
-              ))}
+              <p className="mt-2 text-[15px] text-white/60">{area.line}</p>
+              {/* Three layers, not four: the title, the kinds of work under it, and one paragraph. */}
+              <p className="mt-5 text-[15px] leading-relaxed text-white/80">{area.about}</p>
               {/* The next step: the work itself, or a conversation. */}
               <div className="mt-8 flex flex-wrap gap-3">
                 <a href={area.work} onClick={(e) => (e.preventDefault(), onClose(area.work))} className={BUTTON}>

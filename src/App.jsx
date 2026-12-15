@@ -150,13 +150,13 @@ export default function App() {
       {/* Slides in from the right, the side the menu button is on. */}
       <div
         inert={!mobileMenuOpen}
-        className={`fixed inset-y-0 right-0 z-20 h-[100svh] w-full bg-black/[0.98] backdrop-blur-xl transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none md:hidden ${
+        className={`fixed inset-y-0 right-0 z-20 h-[100svh] w-full bg-black transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none md:hidden ${
           mobileMenuOpen ? 'translate-x-0 opacity-100' : 'pointer-events-none translate-x-full opacity-0'
         }`}
       >
         {/* Like end titles: each word rises out of its own line, one after another, the contact line last. */}
-        <div className="flex h-full flex-col justify-center px-6">
-          <div className="flex flex-col gap-1">
+        <div className="flex h-full flex-col px-6 pb-[max(2.25rem,env(safe-area-inset-bottom))] pt-[72px]">
+          <div className="my-auto flex flex-col gap-1">
             {NAV_LINKS.map(([link, href], i) => (
               <span key={link} className="overflow-hidden py-1">
                 <a
@@ -172,10 +172,11 @@ export default function App() {
           </div>
           <div
             style={{ transitionDelay: mobileMenuOpen ? '480ms' : '0ms' }}
-            className={`mt-10 flex flex-col gap-1 border-t border-white/15 pt-6 text-sm text-white/60 transition-opacity duration-700 motion-reduce:transition-none ${mobileMenuOpen ? 'opacity-100' : 'opacity-0'}`}
+            className={`flex flex-col gap-1 border-t border-white/10 pt-5 transition-opacity duration-700 motion-reduce:transition-none ${mobileMenuOpen ? 'opacity-100' : 'opacity-0'}`}
           >
-            <a href={`mailto:${CONTACT.email}`} className="py-2 hover:text-white">{CONTACT.email}</a>
-            <a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`} className="py-2 hover:text-white">{CONTACT.phone}</a>
+            {/* Set at the foot of the page like the credits of a film: the number large and light, the address quieter. */}
+            <a href={CONTACT.tel} className="inline-flex min-h-11 items-center text-[1.5rem] font-light tabular-nums tracking-[0.01em] text-white">{CONTACT.phone}</a>
+            <a href={CONTACT.mailto} className="inline-flex min-h-11 items-center text-[15px] text-white/65 underline-offset-4 hover:text-white hover:underline">{CONTACT.email}</a>
           </div>
         </div>
       </div>

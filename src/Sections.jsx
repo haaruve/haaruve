@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { ArrowRight, ArrowUpRight, Check, ChevronDown, Copy, Heart, Maximize2, Pause, Phone, Play, Plus } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, ChevronDown, Heart, Maximize2, Pause, Phone, Play, Plus } from 'lucide-react'
 import { siWhatsapp } from 'simple-icons'
 import Carousel from './Carousel.jsx'
 import People from './People.jsx'
@@ -56,7 +56,7 @@ const Seams = () => (
 const SPARKS = Array.from({ length: 22 }, (_, i) => ({ left: `${(i * 37) % 97}%`, top: `${20 + ((i * 53) % 75)}%`, '--x': `${((i * 29) % 80) - 40}px`, animationDuration: `${5 + (i % 5)}s`, animationDelay: `${-i * 0.7}s` }))
 const Fireflies = ({ pool = true }) => (
   <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-    {pool && <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_38%_at_50%_50%,rgba(0,0,0,.72),transparent_100%)]" />}
+    {pool && <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_38%_at_50%_50%,rgba(0,0,0,.6),transparent_100%)]" />}
     {SPARKS.map((style, i) => (
       <span key={i} style={style} className="spark" />
     ))}
@@ -99,18 +99,18 @@ function Interlude({ img, srcSet, sizes, tall, alt, pos = '', box, shade = [], t
         </div>
       </section>
     )
-  // Three zones: the title in the sky, the shepherd, his goat and his dog in the middle, Explore alone at the bottom.
+  // The shepherd, his goat and his dog in the upper two thirds; the title and Explore together at the bottom, on the soil.
   // The picture is enlarged from its top edge (the source has no more sky), which lowers the figures and trims the soil.
   // One line on every screen (26px at 320px wide); portrait tablets a little smaller, so it stays clear of his turban.
   if (ground)
     return (
       <section className="snap relative h-[100svh] min-h-[560px] overflow-hidden bg-black">
-        <div className="absolute inset-0 origin-top scale-[1.16] landscape:scale-[1.1]">{picture}</div>
-        <div aria-hidden="true" className="scrim pointer-events-none absolute inset-x-0 top-0 h-[30%] [--a:.55] [--dir:to_top]" />
-        <div aria-hidden="true" className="scrim pointer-events-none absolute inset-x-0 bottom-0 h-[30%] [--a:.7]" />
-        <Seams />
-        <div className="relative flex h-full flex-col items-center justify-between px-4 pb-[max(4.5rem,11svh)] pt-[5.25rem] text-center md:pt-[6rem]">
-          <h2 className="story-rise text-balance whitespace-nowrap text-[clamp(1.5rem,min(8.2vw,6.5svh),5.75rem)] font-semibold leading-[1.02] tracking-[-0.035em] sm:portrait:text-[min(6.5vw,5svh)]">{title}</h2>
+        <div className="absolute inset-0 origin-top scale-[1.04] landscape:scale-[1.04]">{picture}</div>
+        {/* A long, light fade from the logo ribbon above into the sky, and a deeper one under the words at the bottom. */}
+        <div aria-hidden="true" className="scrim pointer-events-none absolute inset-x-0 top-0 h-[clamp(5rem,26%,12rem)] [--a:1] [--dir:to_top]" />
+        <div aria-hidden="true" className="scrim pointer-events-none absolute inset-x-0 bottom-0 h-[34%] [--a:.85]" />
+        <div className="relative flex h-full flex-col items-center justify-end px-4 pb-[max(6.5rem,17svh)] text-center">
+          <h2 className="story-rise text-balance whitespace-nowrap word-gap text-[clamp(1.5rem,min(8.2vw,6.5svh),5.75rem)] font-semibold leading-[1.02] tracking-[-0.035em] sm:portrait:text-[min(6.5vw,5svh)]">{title}</h2>
           <Action cta={cta} href={href} />
         </div>
       </section>
@@ -136,8 +136,8 @@ function Vision({ onPlay }) {
     <section id="frame" aria-labelledby="vision" className="snap-wide relative scroll-mt-12 overflow-hidden bg-black pt-8 sm:pt-12 wide:scroll-mt-0 wide:h-[100svh] wide:min-h-[600px] wide:pt-0">
       <div className="relative z-10 px-6 text-center wide:px-[100px] wide:pt-28 wide:text-left">
         <h2 id="vision" className="story-rise text-balance text-title">Beyond the frame</h2>
-        {/* The TIME list named the museum, not HAARUVE; the line says so. */}
-        <p className={`mx-auto mt-4 max-w-[26rem] ${BODY} text-white/75 wide:mx-0`}>From the team behind the Museum of Solutions,<br className="hidden sm:inline" /> one of TIME’s World’s Greatest Places</p>
+        {/* The line names the museum behind the story, not HAARUVE. */}
+        <p className={`mx-auto mt-4 max-w-[26rem] ${BODY} text-white/75 wide:mx-0`}>Behind the story of Mumbai’s Museum of Solutions - one of TIME’s World’s Greatest Places</p>
         <button type="button" onClick={onPlay} className={`${BUTTON} mt-6`}>
           <Play size={16} className="fill-current" /> Watch the trailer
         </button>
@@ -276,7 +276,7 @@ function Shelf({ onPlay }) {
     <section id="work" className={`${SECTION} relative overflow-x-clip [@media(orientation:portrait)_and_(max-width:1100px)]:pt-12`}>
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[38rem] bg-[radial-gradient(ellipse_55%_70%_at_50%_0%,rgba(255,236,210,.08),transparent_75%)]" />
       <Head center title="Our work" line="Imagined. Curated. Delivered." />
-      <div id="shelf" className="shelf relative mx-auto mt-14 grid max-w-md grid-cols-2 gap-x-4 gap-y-12 sm:max-w-[44rem] sm:gap-x-8 lg:mt-20 lg:max-w-[80rem] lg:grid-cols-4 lg:gap-x-10 lg:gap-y-20">
+      <div id="shelf" className="shelf relative mx-auto mt-14 grid max-w-md grid-cols-2 gap-x-4 gap-y-14 sm:max-w-[44rem] sm:gap-x-8 lg:mt-20 lg:max-w-[80rem] lg:grid-cols-4 lg:gap-x-10 lg:gap-y-24">
         {(more ? [...WORK, ...MORE] : WORK).map((p, i) => (
           <div key={p.title} style={{ '--i': i % 4 }} className={`group/tile relative min-w-0 ${i >= WORK.length ? 'shelf-in' : ''}`}>
             <img src={src(`${p.img}-${p.img.startsWith('w-') ? 320 : 360}`)} alt="" aria-hidden="true" loading="lazy" className="pointer-events-none absolute inset-x-0 top-0 aspect-[2/3] w-full translate-y-4 rounded-xl object-cover opacity-30 blur-3xl saturate-150 transition-opacity duration-700 group-focus-within/tile:opacity-70 group-hover/tile:opacity-70" />
@@ -372,7 +372,7 @@ function Peek({ title, kind, by, brief, img, yt, vimeo, play, link, side, open }
   )
 }
 
-function Poster({ title, kind, by, brief, img, full, fit, yt, vimeo, href, onPlay, small, reflect, sizes = '48vw' }) {
+function Poster({ title, kind, blurb, by, brief, img, full, fit, yt, vimeo, href, onPlay, small, reflect, sizes = '48vw' }) {
   const play = embed({ yt, vimeo })
   const link = href ?? (FRAMED ? watch({ yt, vimeo }) : null)
   const [side, setSide] = useState(null) // which way the preview card grows; null = no preview
@@ -387,8 +387,8 @@ function Poster({ title, kind, by, brief, img, full, fit, yt, vimeo, href, onPla
     timer.current = setTimeout(() => performance.now() - lastScroll > 400 && setSide(side), 450)
   }
   // Focus the poster first so closing the player returns there, even when the preview card was clicked.
-  const inPage = Boolean(brief || (play && !FRAMED))
-  const open = () => (stop(), inPage ? (btn.current.focus({ preventScroll: true }), onPlay({ src: FRAMED ? null : play, img, title, kind, by, brief, url: watch({ yt, vimeo }) ?? href })) : window.open(link, '_blank', 'noopener'))
+  const inPage = Boolean(play && !FRAMED)
+  const open = () => (stop(), inPage ? (btn.current.focus({ preventScroll: true }), onPlay({ src: play, img, title, kind, by, url: watch({ yt, vimeo }) ?? href })) : window.open(link, '_blank', 'noopener'))
   const peeks = PEEK && ((play && !FRAMED) || link)
   const box = `group relative block aspect-[2/3] w-full overflow-hidden rounded-xl bg-neutral-900 ring-1 ring-white/10 transition-transform duration-300 ease-out motion-safe:hover:scale-[1.03]`
   const art = (
@@ -407,7 +407,7 @@ function Poster({ title, kind, by, brief, img, full, fit, yt, vimeo, href, onPla
     <article className={`relative min-w-0 ${side ? 'z-20' : ''}`} {...(peeks ? { onPointerEnter: start, onPointerLeave: stop } : {})}>
       <div className="relative">
         {inPage ? (
-          <button ref={btn} type="button" onClick={open} aria-label={play && !FRAMED ? `Play ${title}` : `About ${title}`} className={box}>{art}</button>
+          <button ref={btn} type="button" onClick={open} aria-label={`Play ${title}`} className={box}>{art}</button>
         ) : link ? (
           <a href={link} target="_blank" rel="noopener noreferrer" onClick={stop} aria-label={`Watch ${title} (opens in a new tab)`} className={box}>{art}</a>
         ) : (
@@ -422,8 +422,12 @@ function Poster({ title, kind, by, brief, img, full, fit, yt, vimeo, href, onPla
         )}
       </div>
       {side && <Peek {...{ title, kind, by, brief, img, yt, vimeo, play, link, side, open }} />}
-      <h3 className={`relative font-medium leading-snug ${small ? 'mt-2.5 text-balance text-center text-[13px] [overflow-wrap:anywhere]' : 'mt-3 text-base'}`}>{title}</h3>
+      <h3 className={`relative font-medium leading-snug ${small ? 'mt-2.5 text-balance text-center text-[13px] [overflow-wrap:anywhere]' : 'mt-3 text-base'}`}>
+        {/* On Our work the title goes straight to the film too, like the poster. */}
+        {!small && inPage ? <button type="button" onClick={open} className="text-left underline-offset-4 hover:underline">{title}</button> : !small && link ? <a href={link} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">{title}</a> : title}
+      </h3>
       <p className={`relative mt-0.5 text-balance text-white/55 ${small ? 'text-center text-xs leading-snug sm:text-[13px]' : 'text-xs sm:text-[13px]'}`}>{kind}</p>
+      {blurb && <p className="relative mt-2 text-pretty text-xs leading-snug text-white/70 sm:text-[13px]">{blurb}</p>}
     </article>
   )
 }
@@ -460,28 +464,13 @@ function useBengaluruTime() {
   return { text: clock.format(now).toLowerCase(), iso: now.toISOString() } // Safari writes PM, the others pm
 }
 
-// One of the three quiet round actions under the number.
+// One of the two quiet round actions under the number.
 const ACTION = 'group flex w-[5.5rem] flex-col items-center gap-2 text-xs text-white/60 transition-colors duration-300 hover:text-white'
 const RING = 'grid h-12 w-12 place-items-center rounded-full bg-white/[0.06] text-white ring-1 ring-inset ring-white/10 transition-colors duration-300 group-hover:bg-white group-hover:text-black'
 
 // Contact: the firefly night carries on from the finale, and every way to reach us sits on one small pane of glass.
 function Contact() {
   const time = useBengaluruTime()
-  const [copied, setCopied] = useState(false)
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(CONTACT.phone)
-    } catch {
-      // Inside a frame the clipboard can be refused; the old way still works there.
-      const field = Object.assign(document.createElement('textarea'), { value: CONTACT.phone })
-      document.body.append(field)
-      field.select()
-      document.execCommand('copy')
-      field.remove()
-    }
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2200)
-  }
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative scroll-mt-[72px] overflow-hidden px-6 pb-20 pt-14 md:pb-24 md:pt-20">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_50%_45%,rgba(30,62,60,.45),transparent_75%)]" />
@@ -498,7 +487,7 @@ function Contact() {
           {CONTACT.email}
         </a>
         <div aria-hidden="true" className="mx-auto my-6 h-px w-24 bg-gradient-to-r from-transparent via-white/25 to-transparent" />
-        <div className="flex justify-center gap-1 sm:gap-3">
+        <div className="flex justify-center gap-6 sm:gap-8">
           <a href={CONTACT.tel} className={ACTION}>
             <span className={RING}><Phone size={17} strokeWidth={1.6} /></span>
             Call
@@ -511,12 +500,7 @@ function Contact() {
             </span>
             WhatsApp
           </a>
-          <button type="button" onClick={copy} className={ACTION}>
-            <span className={RING}>{copied ? <Check size={17} strokeWidth={1.6} /> : <Copy size={17} strokeWidth={1.6} />}</span>
-            {copied ? 'Copied' : 'Copy number'}
-          </button>
         </div>
-        <p role="status" className="sr-only">{copied ? 'Number copied' : ''}</p>
         <p className="mt-7 text-[13px] text-white/55">
           Bengaluru, India · <time dateTime={time.iso}>{time.text}</time> here now
         </p>
@@ -668,10 +652,12 @@ export default function Sections() {
       <main>
       {/* One screen: the story on graphite, the numbers on a white band, the logos on charcoal. */}
       <section id="about" className="snap flex min-h-[100svh] flex-col">
+        {/* The same hairline as between the team and the associates, so the film and the story read as two pages. */}
+        <div aria-hidden="true" className="px-6 md:px-12"><div className="mx-auto h-px max-w-5xl bg-white/10" /></div>
         {/* Title and story are centred together in the space between the nav (72px) and the numbers, sitting a touch
             above the middle (the extra bottom padding), so the space above the title and below the text match. */}
-        <div className="flex flex-1 flex-col items-center justify-center px-6 pb-[calc(1.5rem+4svh)] pt-[calc(72px+1.5rem)] text-center md:px-12">
-          <h2 className="story-rise max-w-6xl text-balance md:max-w-none md:whitespace-nowrap text-[min(2.125rem,7.3vw)] font-semibold leading-[1.02] tracking-[-0.035em] md:text-[clamp(2.125rem,4.5vw,4.4rem)] short:text-[min(3.5rem,4.5vw)]">An independent <br className="md:hidden" />creative collective.</h2>
+        <div className="flex flex-1 flex-col items-center justify-center px-6 pb-[calc(2rem+4svh)] pt-[calc(72px+1rem)] text-center md:px-12">
+          <h2 className="story-rise max-w-6xl text-balance md:max-w-none md:whitespace-nowrap text-[min(2.125rem,7.3vw)] font-semibold leading-[1.02] tracking-[-0.035em] md:text-[clamp(2.125rem,4.5vw,4.4rem)] short:text-[min(3.5rem,4.5vw)]">An independent <br className="md:hidden" />creative collective</h2>
           <div className="mt-9 max-w-2xl space-y-4 text-balance text-[1.0625rem] font-light md:font-extralight leading-[1.4] tracking-[-0.01em] text-white/85 md:mt-11 md:text-[1.25rem] short:mt-8">
             {STORY.map((text) => (
               <p key={text}>
@@ -742,8 +728,7 @@ export default function Sections() {
         </div>
       </section>
 
-      <Interlude {...INTERLUDES.production} />
-
+      {/* "Made by people, on the ground" (INTERLUDES.production) is switched off for now; put <Interlude {...INTERLUDES.production} /> back here to bring it back. */}
       <People />
 
       <Interlude {...INTERLUDES.next} />
