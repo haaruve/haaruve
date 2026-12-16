@@ -102,24 +102,6 @@ body {
   #film-grid > article:nth-child(18) { animation-delay: 180ms; }
 }
 
-/* Gentle section snapping, mouse and trackpad only: when a scroll comes to rest near the start of a full-screen
-   section, the page settles onto it. Proximity, never mandatory: long sections scroll freely and nothing is held.
-   Touch screens and reduced motion scroll as normal. Only full-screen sections carry a snap point (.snap; .snap-wide
-   where a section is full screen on wide landscape screens only). */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-snap-type: y proximity;
-  }
-  .snap {
-    scroll-snap-align: start;
-  }
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (min-width: 1024px) and (orientation: landscape) {
-  .snap-wide {
-    scroll-snap-align: start;
-  }
-}
-
 /* Gliding anchor jumps. */
 @media (prefers-reduced-motion: no-preference) {
   html {

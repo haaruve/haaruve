@@ -5,7 +5,7 @@ import Carousel from './Carousel.jsx'
 import People from './People.jsx'
 import useViewportVideo from './useOffscreenPause.js'
 import { AREAS, BRANDS, CONTACT, FILMS, FILMS_SHOWN, INTERLUDES, MORE, STATS, STORY, WORK, sizesOf, src } from './content.js'
-import { BODY, BUTTON, REDUCED, SECTION, SKIP, WRAP } from './ui.js'
+import { AV1, BODY, BUTTON, REDUCED, SECTION, SKIP, WRAP } from './ui.js'
 
 // Inside a frame (a shared preview) players can't be embedded, so videos open on YouTube or Vimeo instead.
 const FRAMED = window.self !== window.top
@@ -101,7 +101,7 @@ function Interlude({ img, srcSet, sizes, tall, alt, pos = '', box, shade = [], t
   // Full-screen desktops (1700px+): the words' optical centre at about 67% of the width, near the face, not at the edge.
   if (stack)
     return (
-      <section className="snap relative overflow-hidden bg-black landscape:h-[100svh] landscape:min-h-[560px]">
+      <section className="relative overflow-hidden bg-black landscape:h-[100svh] landscape:min-h-[560px]">
         <div className="relative portrait:aspect-[4/5] sm:portrait:aspect-[4/3] landscape:absolute landscape:inset-0">
           <picture>
             <source media="(orientation: portrait) and (max-width: 639px)" srcSet={tall} sizes="100vw" />
@@ -120,7 +120,7 @@ function Interlude({ img, srcSet, sizes, tall, alt, pos = '', box, shade = [], t
   // One line on every screen (26px at 320px wide); portrait tablets a little smaller, so it stays clear of his turban.
   if (ground)
     return (
-      <section className="snap relative h-[100svh] min-h-[560px] overflow-hidden bg-black">
+      <section className="relative h-[100svh] min-h-[560px] overflow-hidden bg-black">
         <div className="absolute inset-0 origin-top scale-[1.04] landscape:scale-[1.04]">{picture}</div>
         {/* A long, light fade from the logo ribbon above into the sky, and a deeper one under the words at the bottom. */}
         <div aria-hidden="true" className="scrim pointer-events-none absolute inset-x-0 top-0 h-[clamp(5rem,26%,12rem)] [--a:1] [--dir:to_top]" />
@@ -132,7 +132,7 @@ function Interlude({ img, srcSet, sizes, tall, alt, pos = '', box, shade = [], t
       </section>
     )
   const section = (
-    <section className="snap relative h-[100svh] min-h-[600px] overflow-hidden bg-black">
+    <section className="relative h-[100svh] min-h-[600px] overflow-hidden bg-black">
       {picture}
       {shades}
       <Seams />
@@ -159,7 +159,7 @@ function Interlude({ img, srcSet, sizes, tall, alt, pos = '', box, shade = [], t
 // under the words; wide screens get it edge to edge with the words on it.
 function Vision({ onPlay }) {
   return (
-    <section id="frame" aria-labelledby="vision" className="snap-wide relative scroll-mt-12 overflow-hidden bg-black pt-8 sm:pt-12 portrait:min-h-[100svh] portrait:pt-[calc(72px+.25rem)] wide:scroll-mt-0 wide:h-[100svh] wide:min-h-[600px] wide:pt-0">
+    <section id="frame" aria-labelledby="vision" className="relative scroll-mt-12 overflow-hidden bg-black pt-8 sm:pt-12 portrait:min-h-[100svh] portrait:pt-[calc(72px+.25rem)] wide:scroll-mt-0 wide:h-[100svh] wide:min-h-[600px] wide:pt-0">
       <div className="relative z-10 px-6 text-center [text-shadow:0_1px_16px_rgb(0_0_0/.6)] wide:px-[100px] wide:pt-24 wide:text-left">
         <h2 id="vision" className="story-rise text-balance text-title">Beyond the frame</h2>
         {/* The line names the museum behind the story, not HAARUVE. */}
@@ -474,7 +474,7 @@ function Reel() {
       aria-label={playing ? 'Pause video' : 'Play video'}
       className="group relative mx-auto mt-8 block aspect-video w-full max-w-5xl scroll-mt-[5.5rem] overflow-hidden rounded-2xl bg-neutral-900 ring-1 ring-white/10 md:mt-10"
     >
-      <video ref={video} tabIndex={-1} src="assets/reel.mp4" poster="assets/reel-poster.jpg" muted loop playsInline preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} className="h-full w-full object-cover" />
+      <video ref={video} tabIndex={-1} src={AV1 ? 'assets/reel.av1.mp4' : 'assets/reel.mp4'} poster="assets/reel-poster.jpg" muted loop playsInline preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} className="h-full w-full object-cover" />
       <span className={`absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white ring-1 ring-white/30 backdrop-blur-md transition-opacity duration-300 ${playing ? 'opacity-0 group-focus-visible:opacity-100' : ''}`}>
         {playing ? <Pause size={22} fill="currentColor" /> : <Play size={22} className="ml-1" fill="currentColor" />}
       </span>
@@ -680,7 +680,7 @@ export default function Sections() {
     <div className="font-albert text-white">
       <main>
       {/* One screen: the story on graphite, the numbers on a white band, the logos on charcoal. */}
-      <section id="about" className="snap flex min-h-[100svh] flex-col">
+      <section id="about" className="flex min-h-[100svh] flex-col">
         {/* The same hairline as between the team and the associates, so the film and the story read as two pages. */}
         <div aria-hidden="true" className="px-6 md:px-12"><div className="mx-auto h-px max-w-5xl bg-white/10" /></div>
         {/* Title and story are centred together in the space between the nav (72px) and the numbers, sitting a touch

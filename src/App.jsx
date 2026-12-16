@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import Home from './Home.jsx'
 import useViewportVideo from './useOffscreenPause.js'
-import { SKIP } from './ui.js'
+import { AV1, SKIP } from './ui.js'
 import { CONTACT } from './content.js'
 
 // The owner's landing film comes in two cuts made for their screens: wide for landscape, vertical for portrait (never
@@ -19,7 +19,7 @@ const film = (tall, low) => {
   const c = navigator.connection // Chrome and Android only
   const slow = low || !!(c && (c.saveData || /[23]g/.test(c.effectiveType)))
   const kind = tall ? 'tall' : 'wide'
-  const file = `assets/hero-${kind}-${slow ? 720 : 1080}.mp4`
+  const file = `assets/hero-${kind}-${slow ? '720.mp4' : AV1 ? '1080.av1.mp4' : '1080.mp4'}`
   return { file, whole: slow, poster: `assets/hero-${kind}-poster.webp` }
 }
 
@@ -93,7 +93,7 @@ export default function App() {
   const solid = scrolled && !mobileMenuOpen
 
   return (
-    <header id="home" className="snap relative h-[100svh] w-full overflow-hidden bg-black font-albert">
+    <header id="home" className="relative h-[100svh] w-full overflow-hidden bg-black font-albert">
       <video
         aria-hidden="true"
         tabIndex={-1} /* Firefox otherwise makes the video a Tab stop */
@@ -104,7 +104,11 @@ export default function App() {
         preload="auto"
         onPlay={() => setPaused(false)}
         onPause={() => setPaused(true)}
-        onWaiting={(e) => e.currentTarget.currentTime > 0.5 && stalled()} /* stopped to buffer: wait for the whole lighter copy */
+        onWaiting={(e) => {
+          // A momentary hiccup is not a slow link: fall back only if it is still starved after 1.5 s.
+          const v = e.currentTarget
+          if (v.currentTime > 0.5) setTimeout(() => !v.paused && v.readyState < 3 && stalled(), 1500)
+        }}
         poster={pick.poster}
         muted
         loop
