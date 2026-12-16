@@ -51,9 +51,9 @@ export const AREAS = [
   { key: 'films', title: 'Films', line: 'Docu · Fiction · Originals', file: 'card-films', widths: [480, 960, 1672], r: 1672 / 941, pos: 'object-[70%_50%]', alt: 'Close-up of an elephant in warm light and suspended dust',
     about: 'We are drawn to stories in all their forms. The extraordinary, the everyday, the untamed and the imagined. We develop and produce films across documentaries, fiction, wildlife, nature, culture, commercials and campaigns. From the initial idea and research to conceptualisation, scripting, writing, visual development and direction, we take stories from thought to screen.', work: '#reel' },
   { key: 'branding', title: 'Brands and content', line: 'Campaigns · Brand Stories · Socials', file: 'card-brands', widths: [480, 721], r: 721 / 460, pos: 'object-[58%_45%]', alt: 'Road cyclist silhouetted against the setting sun',
-    about: 'Every great brand has a world of its own, and we help build it. We shape brand strategy, identity and communication, from naming, positioning and visual identity to guidelines and creative direction. We also make pitch decks, campaigns, digital content and social strategy that give a brand a distinct voice.', work: '#work' },
+    about: 'Every great brand has a world of its own, and we help build it. We shape brand strategy, identity and communication, from naming, positioning and visual identity to guidelines and creative direction. We also make pitch decks, campaigns, digital content and social strategy that give a brand a distinct voice.', work: '#reel' },
   { key: 'ai', title: 'AI and creative tech', line: 'Agentic · Generative · Automation', file: 'card-prism', widths: [480, 768], r: 768 / 512, pos: 'object-[65%_50%]', alt: 'A glass prism on a dark surface, splitting light into colour',
-    about: 'We bring the latest in AI and creative technology into how ideas are developed and executed. We integrate the right tools into each project, building AI-assisted workflows, custom systems and automation across production. From visual development to technical experimentation, we pair creative thinking with technical capability.', work: '#work' },
+    about: 'We bring the latest in AI and creative technology into how ideas are developed and executed. We integrate the right tools into each project, building AI-assisted workflows, custom systems and automation across production. From visual development to technical experimentation, we pair creative thinking with technical capability.', work: '#reel' },
   { key: 'production', title: 'Production', line: 'Crew · Field · Post', file: 'card-light', widths: [480, 960, 1672], r: 1672 / 941, pos: 'object-[74%_50%]', alt: 'A film light with open barn doors throwing a warm beam through drifting dust',
     about: 'We take care of everything it takes to bring a project to life. Our production team handles end-to-end execution across films, commercials, campaigns and branded content: budgeting, scheduling, locations, casting, crew, equipment and logistics. From small independent shoots to large productions, we manage people and timelines from planning to final delivery.', work: '#reel' },
 ].map((a) => ({ ...a, img: `${a.file}-${a.widths.at(-1)}`, srcSet: sizesOf(a.file, a.widths) }))
@@ -84,6 +84,8 @@ export const INTERLUDES = {
   next: {
     img: 'fireflies-2048', srcSet: sizesOf('fireflies', [1200, 2048]), sizes: '(max-aspect-ratio: 16/9) 180vh, 100vw',
     alt: 'A tree lit by thousands of fireflies against a deep blue night', pos: 'object-[50%_40%]', sparks: true,
+    // The night grows out of the black of the associates above it and settles back into the black of the contact page below.
+    shade: ['!bottom-auto h-[46%] [--a:1] [--dir:to_top]', '!top-auto h-[24%] [--a:1]'],
     box: 'items-center justify-center text-center [&_h2]:mx-auto [&_h2]:max-w-[14ch] [&_p]:mx-auto',
     title: 'Ready to take flight?', line: 'Every story starts as a small light. Let’s see how far yours can fly.', cta: 'Let’s find out.', href: '#contact',
   },
@@ -134,13 +136,13 @@ export const MORE = [
 ]
 
 // The founders: name, links = [network, address], supplied by the owner on 15 December 2026 (tracking parameters removed). name, craft, one paragraph. Paragraphs from the owner, 10 December 2026. The photographs
-// are the originals, shown in black and white; pos keeps each face in the 4:5 frame.
+// are the originals, shown in black and white with colour on hover; pos keeps each face in the 4:5 frame.
 export const TEAM = [
   { name: 'Ankith JK', img: 'team-ankith', width: 852, pos: 'object-[62%_50%]',
     bio: 'An associate director, field producer, cinematographer and editor, he takes films from first idea to final cut. His practice is driven by visual storytelling, narrative craft, music and sound.', craft: ['Production', 'Direction', 'Specialist Cinematography'], links: [['LinkedIn', 'https://in.linkedin.com/in/ankithjk'], ['Instagram', 'https://www.instagram.com/ankithjk'], ['IMDb', 'https://www.imdb.com/name/nm7529710/']] },
-  { name: 'Akshay Pai', img: 'team-akshay', width: 976,
+  { name: 'Akshay Pai', img: 'team-akshay', width: 976, sat: 0.9, /* hover colour: the supplied photo at 90 percent (cut 10 percent from 1, 15 Dec 2026); the others sit at .85 */
     bio: 'As Studio Head, he leads post-production and technology across our films. His practice spans editing, post-production supervision, systems architecture and AI integration.', craft: ['Creative Direction', 'Editor', 'Post Supervisor'], links: [['LinkedIn', 'https://www.linkedin.com/in/akshayjpai/'], ['Instagram', 'https://www.instagram.com/akshay_paii/'], ['Behance', 'https://www.behance.net/akshaypai3']] },
-  { name: 'Aadya C Gaonkar', img: 'team-aadya', width: 900, pos: 'object-[60%_30%]',
+  { name: 'Aadya CG', img: 'team-aadya', width: 915, sat: 1.02, /* cropped a little closer; hover colour 20 percent richer than .85 (16 Dec 2026) */
     bio: 'Leads pre-production, transforming ideas into stories, films, brands and visual worlds. Her practice spans writing, scripting, art direction, design and visual storytelling.', craft: ['Writing', 'Creative Strategy', 'Design'], links: [['Instagram', 'https://www.instagram.com/ojeejiya'], ['LinkedIn', 'https://in.linkedin.com/in/aadyachidanand']] },
 ]
 

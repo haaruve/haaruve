@@ -203,22 +203,36 @@ body {
   to { transform: none; filter: none; opacity: 1; text-shadow: 0 0 0 transparent; }
 }
 
-/* Drifting lights on the finale. */
-.spark {
+/* Fireflies on the finale and the contact page. Each one wanders on its own slow path (the --x/--y waypoints, in vw and
+   svh, set per firefly) while its light comes and goes on its own beat, like the real thing: a quick glow, a hold,
+   a fade, then dark. No motion preference: they stay out. */
+.fly { position: absolute; width: 0; height: 0; }
+.fly i {
   position: absolute;
-  width: 3px;
-  height: 3px;
+  left: calc(var(--d) / -2);
+  top: calc(var(--d) / -2);
+  width: var(--d);
+  height: var(--d);
   border-radius: 50%;
-  background: #e9f58a;
-  box-shadow: 0 0 7px 2px rgb(214 235 90 / 0.38);
+  background: #eaf68f;
+  box-shadow: 0 0 calc(var(--d) * 3) calc(var(--d) * 0.9) rgb(214 240 90 / 0.42), 0 0 calc(var(--d) * 8) calc(var(--d) * 2) rgb(190 225 70 / 0.14);
   opacity: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .spark { animation: drift linear infinite; }
+  .fly { animation: wander ease-in-out infinite alternate; }
+  .fly i { animation: glow ease-in-out infinite; }
 }
-@keyframes drift {
-  20%, 70% { opacity: 0.6; }
-  to { transform: translate(var(--x), -140px); opacity: 0; }
+@keyframes wander {
+  0% { transform: translate(0, 0); }
+  33% { transform: translate(calc(var(--x1) * 1vw), calc(var(--y1) * 1svh)); }
+  66% { transform: translate(calc(var(--x2) * 1vw), calc(var(--y2) * 1svh)); }
+  100% { transform: translate(calc(var(--x3) * 1vw), calc(var(--y3) * 1svh)); }
+}
+@keyframes glow {
+  0%, 100% { opacity: 0; transform: scale(0.6); }
+  14% { opacity: 1; transform: scale(1.15); }
+  38% { opacity: 0.7; transform: scale(1); }
+  60% { opacity: 0; transform: scale(0.7); }
 }
 
 

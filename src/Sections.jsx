@@ -52,16 +52,32 @@ const Seams = () => (
   </>
 )
 
-// A few lights drifting up over the finale, and a soft dark pool behind the words. Reduced motion: no drifting lights.
-const SPARKS = Array.from({ length: 22 }, (_, i) => ({ left: `${(i * 37) % 97}%`, top: `${20 + ((i * 53) % 75)}%`, '--x': `${((i * 29) % 80) - 40}px`, animationDuration: `${5 + (i % 5)}s`, animationDelay: `${-i * 0.7}s` }))
-const Fireflies = ({ pool = true }) => (
-  <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-    {pool && <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_38%_at_50%_50%,rgba(0,0,0,.6),transparent_100%)]" />}
-    {SPARKS.map((style, i) => (
-      <span key={i} style={style} className="spark" />
+// A few real-looking fireflies: [left %, top %, size px, wander s, wander delay, glow s, glow delay, then three waypoints
+// x (vw) and y (svh)]. FLIES_NIGHT rises from the tree toward the associates above; a few reach past the top of the picture
+// into the black, then drift back. FLIES_CONTACT arrive from above and settle around the card. Reduced motion: none.
+const FLIES_NIGHT = [
+  [46, 62, 5, 22, -3, 4.2, -1, 3, -10, -4, -26, 2, -58], [55, 70, 4, 26, -9, 3.6, -2, -5, -8, 4, -22, -2, -52],
+  [38, 78, 3.5, 19, -6, 5, -3, 4, -6, -3, -16, 5, -34], [62, 58, 6, 28, -14, 4.8, -0.5, -3, -12, 5, -28, -4, -62],
+  [30, 66, 3.5, 24, -2, 3.9, -2.5, 2, -7, -5, -17, 1, -44], [70, 74, 4.5, 21, -11, 4.4, -4, -4, -9, 3, -20, -3, -48],
+  [50, 84, 3.5, 30, -17, 5.2, -1.5, 6, -8, -2, -18, 3, -40], [24, 80, 5, 25, -5, 3.4, -3.5, 3, -5, -4, -14, 2, -30],
+  [78, 82, 3.5, 23, -8, 4.6, -0.8, -2, -6, 3, -16, -4, -36],
+]
+const FLIES_CONTACT = [
+  [14, 8, 2.5, 26, -4, 4, -1, 2, 6, -3, 12, 3, 20], [84, 14, 3, 30, -12, 4.6, -2, -2, 5, 3, 10, -2, 16],
+  [22, 40, 2, 24, -8, 3.8, -3, 3, 4, -2, 9, 2, 14], [78, 46, 2.5, 28, -1, 5, -0.5, -3, 6, 2, 11, -3, 18],
+  [10, 70, 2, 22, -15, 4.2, -3.5, 2, -4, -3, -9, 1, -14], [90, 78, 2.5, 27, -6, 3.7, -1.5, -2, -5, 3, -10, -1, -16],
+]
+const Fireflies = ({ list }) => (
+  <>
+    {list.map(([left, top, d, wander, wd, glow, gd, x1, y1, x2, y2, x3, y3], i) => (
+      <span key={i} aria-hidden="true" className="fly" style={{ left: `${left}%`, top: `${top}%`, '--x1': x1, '--y1': y1, '--x2': x2, '--y2': y2, '--x3': x3, '--y3': y3, animationDuration: `${wander}s`, animationDelay: `${wd}s` }}>
+        <i style={{ '--d': `${d}px`, animationDuration: `${glow}s`, animationDelay: `${gd}s` }} />
+      </span>
     ))}
-  </div>
+  </>
 )
+// The soft dark pool behind the words.
+const Pool = () => <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_38%_at_50%_50%,rgba(0,0,0,.6),transparent_100%)]" />
 
 function Interlude({ img, srcSet, sizes, tall, alt, pos = '', box, shade = [], title, line, cta, href, ground, sparks, stack }) {
   const picture = (
@@ -115,26 +131,36 @@ function Interlude({ img, srcSet, sizes, tall, alt, pos = '', box, shade = [], t
         </div>
       </section>
     )
-  return (
+  const section = (
     <section className="snap relative h-[100svh] min-h-[600px] overflow-hidden bg-black">
       {picture}
       {shades}
       <Seams />
-      {sparks && <Fireflies />}
+      {sparks && <Pool />}
       <div className={`relative flex h-full flex-col px-6 ${box}`}>
         {/* One block, so the title and the words under it share a left edge wherever the box sits. */}
         <div>{words}</div>
       </div>
     </section>
   )
+  // The fireflies live in a layer that reaches 14svh above the picture, so a few can rise out of the night into the
+  // black under the associates.
+  return sparks ? (
+    <div className="relative">
+      {section}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-[14svh] bottom-0 z-[1]">
+        <Fireflies list={FLIES_NIGHT} />
+      </div>
+    </div>
+  ) : section
 }
 
 // The Museum of Solutions room (the owner's picture), held still. Phones and portrait tablets see the whole picture
 // under the words; wide screens get it edge to edge with the words on it.
 function Vision({ onPlay }) {
   return (
-    <section id="frame" aria-labelledby="vision" className="snap-wide relative scroll-mt-12 overflow-hidden bg-black pt-8 sm:pt-12 wide:scroll-mt-0 wide:h-[100svh] wide:min-h-[600px] wide:pt-0">
-      <div className="relative z-10 px-6 text-center wide:px-[100px] wide:pt-28 wide:text-left">
+    <section id="frame" aria-labelledby="vision" className="snap-wide relative scroll-mt-12 overflow-hidden bg-black pt-8 sm:pt-12 portrait:min-h-[100svh] portrait:pt-[calc(72px+.25rem)] wide:scroll-mt-0 wide:h-[100svh] wide:min-h-[600px] wide:pt-0">
+      <div className="relative z-10 px-6 text-center [text-shadow:0_1px_16px_rgb(0_0_0/.6)] wide:px-[100px] wide:pt-24 wide:text-left">
         <h2 id="vision" className="story-rise text-balance text-title">Beyond the frame</h2>
         {/* The line names the museum behind the story, not HAARUVE. */}
         <p className={`mx-auto mt-4 max-w-[26rem] ${BODY} text-white/75 wide:mx-0`}>Behind the story of Mumbai’s Museum of Solutions - one of TIME’s World’s Greatest Places</p>
@@ -142,11 +168,14 @@ function Vision({ onPlay }) {
           <Play size={16} className="fill-current" /> Watch the trailer
         </button>
       </div>
-      {/* Portrait screens: phones a 4:5 crop from the seated children to the turtle, tablets a square one; the dark
-          ceiling slides up under the button so the words and the room read as one frame, filling most of the screen. */}
-      <figure className="relative mt-10 portrait:-mt-14 wide:absolute wide:inset-0 wide:mt-0">
-        <img src={src('muso-room')} alt="Children watching a sea turtle swim across the curved screen at the Museum of Solutions" width="1672" height="941" loading="lazy" className="aspect-video w-full object-cover object-[44%_50%] portrait:aspect-[4/5] portrait:object-[45%_50%] sm:portrait:aspect-square sm:portrait:object-[44%_50%] wide:aspect-auto wide:h-full" />
-        <div aria-hidden="true" className="scrim pointer-events-none absolute inset-x-0 top-0 hidden h-[22%] [--dir:to_top] portrait:block wide:hidden" />
+      {/* Two pictures, each its own composition (15 Dec 2026): the 9:16 one for portrait screens, full screen behind the
+          words (they sit on its dark ceiling, above the turtle); the wide one for landscape, stacked under the words
+          on small screens and full screen on large ones. The browser downloads only the one it shows. */}
+      <figure className="relative mt-10 portrait:absolute portrait:inset-0 portrait:mt-0 wide:absolute wide:inset-0 wide:mt-0">
+        <picture>
+          <source media="(orientation: portrait)" type="image/webp" srcSet={sizesOf('frame-tall', [480, 750, 941, 1440, 1882])} sizes="max(100vw, 47svh)" />
+          <img src={src('frame-wide-1672')} srcSet={sizesOf('frame-wide', [640, 1100, 1672, 2560, 3344])} sizes="100vw" alt="Children watching a sea turtle swim across the curved screen at the Museum of Solutions" width="1672" height="941" loading="lazy" className="aspect-video w-full object-cover object-[44%_50%] portrait:aspect-auto portrait:h-full portrait:object-[58%_72%] wide:aspect-auto wide:h-full" />
+        </picture>
         <Seams />
         <div aria-hidden="true" className="scrim absolute inset-0 hidden [--a:.7] [--dir:to_top_left] [--s:48%] wide:block" />
       </figure>
@@ -472,10 +501,10 @@ const RING = 'grid h-12 w-12 place-items-center rounded-full bg-white/[0.06] tex
 function Contact() {
   const time = useBengaluruTime()
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative scroll-mt-[72px] overflow-hidden px-6 pb-20 pt-14 md:pb-24 md:pt-20">
+    <section id="contact" aria-labelledby="contact-title" className="relative scroll-mt-[72px] overflow-hidden px-6 pb-12 pt-10 md:pb-24 md:pt-20">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_50%_45%,rgba(30,62,60,.45),transparent_75%)]" />
-      <Fireflies pool={false} />
-      <div className="relative mx-auto max-w-[26rem] rounded-[1.75rem] bg-white/[0.035] px-4 py-9 text-center shadow-[0_30px_80px_rgba(0,0,0,.45)] ring-1 ring-inset ring-white/[0.08] backdrop-blur-2xl sm:px-8 sm:py-11">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0"><Fireflies list={FLIES_CONTACT} /></div>
+      <div className="relative mx-auto max-w-[26rem] rounded-[1.75rem] bg-white/[0.035] px-4 py-8 text-center shadow-[0_30px_80px_rgba(0,0,0,.45)] ring-1 ring-inset ring-white/[0.08] backdrop-blur-2xl sm:px-8 sm:py-11">
         {/* Light catching the top edge of the glass. */}
         <div aria-hidden="true" className="absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent" />
         <h2 id="contact-title" className="sr-only">Contact</h2>
@@ -483,10 +512,10 @@ function Contact() {
         <a href={CONTACT.tel} aria-label={`Call ${CONTACT.phone}`} className="mt-6 inline-flex min-h-11 items-center text-[1.625rem] font-light tabular-nums tracking-[0.01em] sm:text-[1.75rem]">
           {CONTACT.phone}
         </a>
-        <a href={CONTACT.mailto} className="mx-auto flex min-h-11 w-fit items-center text-[15px] text-white/70 underline-offset-4 transition-colors hover:text-white hover:underline">
+        <a href={CONTACT.mailto} className="mx-auto flex min-h-11 w-fit items-center text-[15px] text-white/75 underline-offset-4 transition-colors hover:text-white hover:underline">
           {CONTACT.email}
         </a>
-        <div aria-hidden="true" className="mx-auto my-6 h-px w-24 bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+        <div aria-hidden="true" className="mx-auto my-5 h-px w-24 bg-gradient-to-r from-transparent via-white/25 to-transparent" />
         <div className="flex justify-center gap-6 sm:gap-8">
           <a href={CONTACT.tel} className={ACTION}>
             <span className={RING}><Phone size={17} strokeWidth={1.6} /></span>
@@ -656,9 +685,9 @@ export default function Sections() {
         <div aria-hidden="true" className="px-6 md:px-12"><div className="mx-auto h-px max-w-5xl bg-white/10" /></div>
         {/* Title and story are centred together in the space between the nav (72px) and the numbers, sitting a touch
             above the middle (the extra bottom padding), so the space above the title and below the text match. */}
-        <div className="flex flex-1 flex-col items-center justify-center px-6 pb-[calc(2rem+4svh)] pt-[calc(72px+1rem)] text-center md:px-12">
+        <div className="flex flex-1 flex-col items-center justify-center px-6 pb-[calc(2rem+4svh)] pt-[calc(72px+1rem)] text-center md:bg-[radial-gradient(ellipse_62%_46%_at_50%_46%,rgb(255_255_255/.055),transparent_72%)] md:px-12">
           <h2 className="story-rise max-w-6xl text-balance md:max-w-none md:whitespace-nowrap text-[min(2.125rem,7.3vw)] font-semibold leading-[1.02] tracking-[-0.035em] md:text-[clamp(2.125rem,4.5vw,4.4rem)] short:text-[min(3.5rem,4.5vw)]">An independent <br className="md:hidden" />creative collective</h2>
-          <div className="mt-9 max-w-2xl space-y-4 text-balance text-[1.0625rem] font-light md:font-extralight leading-[1.4] tracking-[-0.01em] text-white/85 md:mt-11 md:text-[1.25rem] short:mt-8">
+          <div className="mt-9 max-w-2xl space-y-4 text-balance text-[1.0625rem] font-light md:font-extralight leading-[1.4] tracking-[-0.01em] text-white/85 md:mt-[clamp(2rem,5.5svh,4.5rem)] md:max-w-4xl md:space-y-[clamp(1rem,2.4svh,1.75rem)] md:text-[clamp(1.25rem,min(2.2vw,3.2svh),1.875rem)] md:leading-[1.38] short:mt-8">
             {STORY.map((text) => (
               <p key={text}>
                 <Lit text={text} />
@@ -737,8 +766,9 @@ export default function Sections() {
       </main>
 
       <footer className="px-6 pb-28 sm:pb-36 text-sm text-white/60 md:px-12 lg:px-16">
-        <div className="flex flex-col items-center gap-3 border-t border-white/10 pt-8 sm:grid sm:grid-cols-[1fr_auto_1fr]">
-          <span className="font-semibold tracking-tight text-white sm:justify-self-start">HAARUVE</span>
+        <div className="flex flex-col items-center gap-5 border-t border-white/10 pt-8 sm:grid sm:grid-cols-[1fr_auto_1fr]">
+          {/* The wordmark in white, at the same quiet level as the lines beside it. */}
+          <img src="assets/wordmark.png" alt="HAARUVE" translate="no" className="h-[8px] w-auto opacity-60 sm:h-[10px] sm:justify-self-start" />
           <p className="flex items-center gap-1.5">
             Made with love in Bengaluru <Heart size={13} aria-hidden="true" className="fill-[#ff5a6e] text-[#ff5a6e]" />
           </p>

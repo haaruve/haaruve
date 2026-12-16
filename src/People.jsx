@@ -39,7 +39,7 @@ function Bubbles({ links }) {
 // All the words are in content.js; this file is only the two layouts and the one portrait they share.
 
 // Every portrait is the same 4:5 frame, black and white. Where the original is in colour (`colour`), a mouse brings the
-// colour back; touch screens keep the approved black and white.
+// colour back, 30 percent richer than before (saturate .65 to .85); touch screens keep the approved black and white.
 function Portrait({ person, sizes, colour }) {
   const frame = 'aspect-[4/5] w-full rounded-lg sm:rounded-2xl'
   if (!person.img)
@@ -58,7 +58,8 @@ function Portrait({ person, sizes, colour }) {
       height="1000"
       alt={`Portrait of ${person.name}`}
       loading="lazy"
-      className={`${frame} object-cover grayscale ${person.pos ?? 'object-top'} ${colour ? 'saturate-[.65] contrast-[.94] motion-safe:transition-[filter] motion-safe:duration-700 [@media(hover:hover)]:group-hover:grayscale-0' : ''}`}
+      style={person.sat ? { '--sat': person.sat } : undefined}
+      className={`${frame} object-cover grayscale ${person.pos ?? 'object-top'} ${colour ? 'saturate-[var(--sat,.85)] contrast-[.94] motion-safe:transition-[filter] motion-safe:duration-700 [@media(hover:hover)]:group-hover:grayscale-0' : ''}`}
     />
   )
 }
