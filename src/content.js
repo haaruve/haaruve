@@ -100,8 +100,9 @@ export const INTERLUDES = {
 // Behance projects. `by` is what the team did on it, with no names.
 // yt = YouTube id, vimeo = Vimeo id with its hash; both play in a dialog. href = opens elsewhere (no embeddable source).
 // No yt, vimeo or href = the poster alone. Order set by the owner (Phase 00). tags = categories, kept for when filters return.
-// Four rows stand open at every width (2, 3, 4 or 5 across); the fifth row on waits behind "See more" (owner, 17 Dec).
-export const FILM_ROWS = 4
+// Rows that stand open for the number of posters across; the rest wait behind "See more". Four rows on phones and
+// tablets (2, 3 or 4 across), two on desktop at 5 across (owner, 17 Dec 2026).
+export const FILM_ROWS = (across) => (across >= 5 ? 2 : 4)
 export const FILMS = [
   // Order set by the owner on 10 December 2026 (rows of five on desktop; revised that evening). The first
   // FILM_ROWS rows stand open; the rest wait behind "See more". Homecoming and Airaa, Sharavati and Emids swapped 17 Dec.

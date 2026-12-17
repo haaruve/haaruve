@@ -66,7 +66,7 @@ function Interlude({ img, srcSet, sizes, tall, alt, pos = '', box, shade = [], t
   const picture = (
     <picture>
       {tall && <source media="(max-aspect-ratio: 3/4)" srcSet={tall} sizes="100vw" />}
-      <img src={src(img)} srcSet={srcSet} sizes={sizes} alt={alt} loading="lazy" className={`push absolute inset-0 h-full w-full object-cover ${pos}`} />
+      <img src={src(img)} srcSet={srcSet} sizes={sizes} alt={alt} loading="lazy" className={`absolute inset-0 h-full w-full object-cover ${pos}`} />
     </picture>
   )
   const shades = shade.map((s) => <div key={s} aria-hidden="true" className={`scrim pointer-events-none absolute inset-0 ${s}`} />)
@@ -88,7 +88,7 @@ function Interlude({ img, srcSet, sizes, tall, alt, pos = '', box, shade = [], t
         <div className="relative portrait:aspect-[4/5] sm:portrait:aspect-[4/3] landscape:absolute landscape:inset-0">
           <picture>
             <source media="(orientation: portrait) and (max-width: 639px)" srcSet={tall} sizes="100vw" />
-            <img src={src(img)} srcSet={srcSet} sizes={sizes} alt={alt} loading="lazy" className="push absolute inset-0 h-full w-full object-cover object-left" />
+            <img src={src(img)} srcSet={srcSet} sizes={sizes} alt={alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-left" />
           </picture>
           <div aria-hidden="true" className="scrim pointer-events-none absolute inset-0 hidden [--a:.9] [--dir:to_right] [--s:36%] [--e:76%] landscape:block [@media(min-width:1700px)_and_(orientation:landscape)]:[--s:30%] [@media(min-width:1700px)_and_(orientation:landscape)]:[--e:64%]" />
         </div>
@@ -102,30 +102,34 @@ function Interlude({ img, srcSet, sizes, tall, alt, pos = '', box, shade = [], t
   // One line on every screen (26px at 320px wide); portrait tablets a little smaller, so it stays clear of his turban.
   if (ground)
     return (
-      <section className="relative z-[1] -mt-[var(--chapter-r)] h-[100svh] min-h-[560px] overflow-hidden rounded-t-[var(--chapter-r)] bg-black">
+      // A full page that holds (.pin) while Horizon slides over it (17 Dec 2026); one rounded edge taller than the screen,
+      // the strip Horizon's rounded top overlaps, so nothing of the next page shows while it fills the screen.
+      <section className="pin relative z-[1] -mt-[var(--chapter-r)] h-[calc(100svh+var(--chapter-r))] min-h-[calc(560px+var(--chapter-r))] overflow-hidden rounded-t-[var(--chapter-r)] bg-black">
         <div className="absolute inset-0 origin-top scale-[1.04] landscape:scale-[1.04]">{picture}</div>
         {/* Clean cut at both edges (17 Dec 2026). The words read on the soil by their own soft shadow, not a fade. */}
-        <div className="relative flex h-full flex-col items-center justify-end px-4 pb-[max(6.5rem,17svh)] text-center [text-shadow:0_1px_18px_rgb(0_0_0/.7),0_0_3px_rgb(0_0_0/.35)]">
+        <div className="relative flex h-full flex-col items-center justify-end px-4 pb-[calc(max(6.5rem,17svh)+var(--chapter-r))] text-center [text-shadow:0_1px_18px_rgb(0_0_0/.7),0_0_3px_rgb(0_0_0/.35)]">
           <h2 className="story-rise text-balance whitespace-nowrap word-gap text-[clamp(1.5rem,min(8.2vw,6.5svh),5.75rem)] font-semibold leading-[1.02] tracking-[-0.035em] sm:portrait:text-[min(6.5vw,5svh)]">{title}</h2>
           <Action cta={cta} href={href} />
         </div>
       </section>
     )
+  // One rounded edge taller than the screen (Contact's rounded top overlaps that strip), the words centred in the part
+  // that shows.
   const section = (
-    <section className="relative h-[100svh] min-h-[600px] overflow-hidden bg-black">
+    <section className="relative h-[calc(100svh+var(--chapter-r))] min-h-[calc(600px+var(--chapter-r))] overflow-hidden bg-black">
       {picture}
       {shades}
       {sparks && <Pool />}
-      <div className={`relative flex h-full flex-col px-6 ${box}`}>
+      <div className={`relative flex h-full flex-col px-6 pb-[var(--chapter-r)] ${box}`}>
         {/* One block, so the title and the words under it share a left edge wherever the box sits. */}
         <div>{words}</div>
       </div>
     </section>
   )
   // The fireflies live in a layer that reaches 14svh above the picture, so a few can rise out of the night into the
-  // black under the associates.
+  // black under the associates. The finale (with them) holds (.pin) while Contact slides over it.
   return sparks ? (
-    <div className="relative">
+    <div className="pin relative">
       {section}
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-[14svh] bottom-0 z-[1]">
         <Fireflies list={FLIES_NIGHT} />
@@ -138,7 +142,9 @@ function Interlude({ img, srcSet, sizes, tall, alt, pos = '', box, shade = [], t
 // under the words; wide screens get it edge to edge with the words on it.
 function Vision({ onPlay }) {
   return (
-    <section id="frame" aria-labelledby="vision" className="relative scroll-mt-12 overflow-hidden bg-black pt-8 sm:pt-12 portrait:min-h-[100svh] portrait:pt-[calc(72px+.25rem)] wide:scroll-mt-0 wide:h-[100svh] wide:min-h-[600px] wide:pt-0">
+    // Our work slides over it with a rounded top, overlapping one rounded edge: the section is that much taller (wide,
+    // portrait) or padded (stacked), so the picture is never cut. On wide screens it holds while Our work covers it.
+    <section id="frame" aria-labelledby="vision" className="pin-wide relative scroll-mt-12 overflow-hidden bg-black pb-[var(--chapter-r)] pt-8 sm:pt-12 portrait:min-h-[calc(100svh+var(--chapter-r))] portrait:pb-0 portrait:pt-[calc(72px+.25rem)] wide:scroll-mt-0 wide:h-[calc(100svh+var(--chapter-r))] wide:min-h-[calc(600px+var(--chapter-r))] wide:pb-0 wide:pt-0">
       <div className="relative z-10 px-6 text-center [text-shadow:0_1px_16px_rgb(0_0_0/.6)] wide:px-[100px] wide:pt-24 wide:text-left">
         <h2 id="vision" className="story-rise text-balance text-title">Beyond the frame</h2>
         {/* The line names the museum behind the story, not HAARUVE. */}
@@ -155,7 +161,7 @@ function Vision({ onPlay }) {
           <source media="(orientation: portrait)" type="image/webp" srcSet={sizesOf('frame-tall', [480, 750, 941, 1440, 1882])} sizes="max(100vw, 47svh)" />
           <img src={src('frame-wide-1672')} srcSet={sizesOf('frame-wide', [640, 1100, 1672, 2560, 3344])} sizes="100vw" alt="Children watching a sea turtle swim across the curved screen at the Museum of Solutions" width="1672" height="941" loading="lazy" className="aspect-video w-full object-cover object-[44%_50%] portrait:aspect-auto portrait:h-full portrait:object-[58%_72%] wide:aspect-auto wide:h-full" />
         </picture>
-          <div aria-hidden="true" className="scrim absolute inset-0 hidden [--a:.7] [--dir:to_top_left] [--s:48%] wide:block" />
+        <div aria-hidden="true" className="scrim absolute inset-0 hidden [--a:.7] [--dir:to_top_left] [--s:48%] wide:block" />
       </figure>
     </section>
   )
@@ -283,7 +289,8 @@ function LogoRow({ brands }) {
 function Shelf({ onPlay }) {
   const [more, setMore] = useState(false)
   return (
-    <section id="work" className={`${SECTION} relative overflow-x-clip [@media(orientation:portrait)_and_(max-width:1100px)]:pt-12`}>
+    // Slides over Beyond the frame with a rounded top (17 Dec 2026).
+    <section id="work" className={`${SECTION} relative z-[1] -mt-[var(--chapter-r)] overflow-x-clip rounded-t-[var(--chapter-r)] bg-black [@media(orientation:portrait)_and_(max-width:1100px)]:pt-12`}>
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[38rem] bg-[radial-gradient(ellipse_55%_70%_at_50%_0%,rgba(255,236,210,.08),transparent_75%)]" />
       <Head center title="Our work" line="Imagined. Curated. Delivered." />
       <div id="shelf" className="shelf relative mx-auto mt-14 grid max-w-md grid-cols-2 gap-x-4 gap-y-14 sm:max-w-[44rem] sm:gap-x-8 lg:mt-20 lg:max-w-[80rem] lg:grid-cols-4 lg:gap-x-10 lg:gap-y-24">
@@ -382,7 +389,8 @@ function Peek({ title, kind, by, brief, img, yt, vimeo, play, link, side, open }
   )
 }
 
-function Poster({ title, kind, blurb, by, brief, img, full, fit, yt, vimeo, href, onPlay, small, reflect, sizes = '48vw' }) {
+// arrive: the poster's place among those "See more" just added, so they rise one after another (.shelf-in).
+function Poster({ title, kind, blurb, by, brief, img, full, fit, yt, vimeo, href, onPlay, small, reflect, arrive, sizes = '48vw' }) {
   const play = embed({ yt, vimeo })
   const link = href ?? (FRAMED ? watch({ yt, vimeo }) : null)
   const [side, setSide] = useState(null) // which way the preview card grows; null = no preview
@@ -414,7 +422,7 @@ function Poster({ title, kind, blurb, by, brief, img, full, fit, yt, vimeo, href
     </>
   )
   return (
-    <article className={`relative min-w-0 ${side ? 'z-20' : ''}`} {...(peeks ? { onPointerEnter: start, onPointerLeave: stop } : {})}>
+    <article style={arrive == null ? undefined : { '--i': arrive % 5 }} className={`relative min-w-0 ${side ? 'z-20' : ''} ${arrive == null ? '' : 'shelf-in'}`} {...(peeks ? { onPointerEnter: start, onPointerLeave: stop } : {})}>
       <div className="relative">
         {inPage ? (
           <button ref={btn} type="button" onClick={open} aria-label={`Play ${title}`} className={box}>{art}</button>
@@ -482,7 +490,8 @@ const RING = 'grid h-12 w-12 place-items-center rounded-full bg-white/[0.06] tex
 function Contact() {
   const time = useBengaluruTime()
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative scroll-mt-[72px] overflow-hidden px-6 pb-12 pt-10 md:pb-24 md:pt-20">
+    // Slides over the finale (and its fireflies) with a rounded top (17 Dec 2026).
+    <section id="contact" aria-labelledby="contact-title" className="relative z-[2] -mt-[var(--chapter-r)] scroll-mt-[72px] overflow-hidden rounded-t-[var(--chapter-r)] bg-black px-6 pb-12 pt-10 md:pb-24 md:pt-20">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_50%_45%,rgba(30,62,60,.45),transparent_75%)]" />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0"><Fireflies list={FLIES_CONTACT} /></div>
       <div className="relative mx-auto max-w-[26rem] rounded-[1.75rem] bg-white/[0.035] px-4 py-8 text-center shadow-[0_30px_80px_rgba(0,0,0,.45)] ring-1 ring-inset ring-white/[0.08] backdrop-blur-2xl sm:px-8 sm:py-11">
@@ -597,7 +606,13 @@ export default function Sections() {
   const across = () => (innerWidth >= 1024 ? 5 : innerWidth >= 768 ? 4 : innerWidth >= 360 ? 3 : 2)
   const [perRow, setPerRow] = useState(across)
   useEffect(() => { const r = () => setPerRow(across()); addEventListener('resize', r); return () => removeEventListener('resize', r) }, [])
-  const filmsShown = FILM_ROWS * perRow
+  const filmsShown = FILM_ROWS(perRow) * perRow
+  // Titles rise once as they come into view (CSS .story-rise.in): time-based, so the scroll never waits on them.
+  useEffect(() => {
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))), { rootMargin: '0px 0px -8% 0px' })
+    document.querySelectorAll('.story-rise').forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  }, [])
   // "Watch the trailer" on Beyond the frame plays the same film as the Homecoming tile in Previous work.
   const playTrailer = () => {
     const film = FILMS.find((f) => f.title.startsWith('Homecoming'))
@@ -665,7 +680,8 @@ export default function Sections() {
     <div className="font-albert text-white">
       <main>
       {/* One screen: the story on graphite, the numbers on a white band, the logos on charcoal. */}
-      <section id="about" className="relative z-[1] -mt-[var(--chapter-r)] flex min-h-[100svh] flex-col overflow-clip rounded-t-[var(--chapter-r)] bg-black">
+      {/* At least a screen plus the rounded strip Epic worlds overlaps, so the next page never peeks in while it fills the screen. */}
+      <section id="about" className="relative z-[1] -mt-[var(--chapter-r)] flex min-h-[calc(100svh+var(--chapter-r))] flex-col overflow-clip rounded-t-[var(--chapter-r)] bg-black">
         {/* The film and the story meet in a rounded edge: the page rises over the film (chapter reveal, 17 Dec). */}
         {/* Title and story are centred together in the space between the nav (72px) and the numbers, sitting a touch
             above the middle (the extra bottom padding), so the space above the title and below the text match. */}
@@ -691,9 +707,14 @@ export default function Sections() {
         </div>
       </section>
 
+      {/* A pinned page shares a parent with the page that slides over it: sticky holds only inside its parent, so each
+          is let go once it is covered. */}
+      <div>
       <Interlude {...INTERLUDES.story} />
 
-      <section id="horizon" className={`${SECTION} [@media(orientation:portrait)_and_(max-width:1100px)]:pb-10`}>
+      {/* A whole page of its own (17 Dec 2026): it slides over Epic worlds with a rounded top, fills at least the screen,
+          and its title and tiles sit in the middle of it. */}
+      <section id="horizon" className={`${SECTION} relative z-[1] -mt-[var(--chapter-r)] flex min-h-[100svh] flex-col justify-center rounded-t-[var(--chapter-r)] bg-black [@media(orientation:portrait)_and_(max-width:1100px)]:pb-10`}>
         <Head center title="Horizon to horizon" line="Diverse expertise. A shared vision. One studio built to deliver" />
         {/* Four equal tiles: two by two on phones and tablets, one row on desktop. Nothing resizes on hover or touch. */}
         <div className="mt-16 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
@@ -715,10 +736,13 @@ export default function Sections() {
           ))}
         </div>
       </section>
+      </div>
 
+      <div>
       <Vision onPlay={playTrailer} />
 
       <Shelf onPlay={setVideo} />
+      </div>
 
       <section id="films" className={`${WRAP} pb-16 pt-10 md:pb-24 md:pt-12 [@media(orientation:portrait)_and_(max-width:1100px)]:pb-10`}>
         <Head center title="Previous work" line="Films our team has helped make." />
@@ -726,12 +750,12 @@ export default function Sections() {
         {/* Smaller than Our work, and about as wide as the reel above: 2 across on the narrowest phones (so the title and
             subtext stay readable), 3 from 360px, 4 on tablets, 5 on desktop. Titles and subtexts centred under each poster. */}
         <div id="film-grid" className="mx-auto mt-12 flex max-w-5xl flex-wrap justify-center gap-x-4 gap-y-8 [@media(min-width:360px)_and_(max-width:639px)]:gap-x-3 sm:max-w-[43rem] sm:gap-x-5 md:mt-16 lg:max-w-[60rem] [&>article]:w-[calc((100%-1rem)/2)] [@media(min-width:360px)_and_(max-width:639px)]:[&>article]:w-[calc((100%-1.5rem)/3)] sm:[&>article]:w-[calc((100%-2.5rem)/3)] md:[&>article]:w-[calc((100%-3.75rem)/4)] lg:[&>article]:w-[calc((100%-5rem)/5)]">
-          {(moreFilms ? FILMS : FILMS.slice(0, filmsShown)).map((f) => (
-            <Poster key={f.title} {...f} small sizes="(min-width: 1024px) 160px, (min-width: 640px) 160px, (min-width: 360px) 30vw, 45vw" onPlay={setVideo} />
+          {(moreFilms ? FILMS : FILMS.slice(0, filmsShown)).map((f, i) => (
+            <Poster key={f.title} {...f} small arrive={i >= filmsShown ? i - filmsShown : undefined} sizes="(min-width: 1024px) 160px, (min-width: 640px) 160px, (min-width: 360px) 30vw, 45vw" onPlay={setVideo} />
           ))}
         </div>
-        {/* Four rows stand open at every width, and the rest load only when asked for; where four rows hold them all
-            (desktop, 18 films at 5 across), there is no button. */}
+        {/* FILM_ROWS rows stand open (two on desktop, four elsewhere), and the rest load only when asked for; where those
+            rows hold them all, there is no button. */}
         <div className={`mt-12 text-center ${filmsShown >= FILMS.length ? 'hidden' : ''}`}>
           <button type="button" aria-expanded={moreFilms} aria-controls="film-grid" onClick={() => setMoreFilms((m) => !m)} className="inline-flex h-11 items-center gap-2 rounded-full px-6 text-sm font-medium ring-1 ring-inset ring-white/25 transition-colors duration-300 hover:bg-white hover:text-black">
             {moreFilms ? 'See less' : 'See more'}
@@ -743,9 +767,11 @@ export default function Sections() {
       {/* "Made by people, on the ground" (INTERLUDES.production) is switched off for now; put <Interlude {...INTERLUDES.production} /> back here to bring it back. */}
       <People />
 
+      <div>
       <Interlude {...INTERLUDES.next} />
 
       <Contact />
+      </div>
       </main>
 
       <footer className="px-6 pb-28 sm:pb-36 text-sm text-white/60 md:px-12 lg:px-16">

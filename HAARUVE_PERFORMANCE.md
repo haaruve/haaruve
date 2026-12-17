@@ -3,6 +3,9 @@
 Rules for every future change. Evidence: `audit/fluid/REPORT.md`.
 
 1. **Native scrolling. No scroll snapping, no smooth-scroll library.** Snapping made a mouse-wheel gesture travel 0 px.
+   Every scrolling frame must stay on the compositor: Chrome's trace reports `PipelineReporter` frames with a scroll
+   state other than `SCROLL_NONE` when it does not. Scroll-linked titles and pages held with a scroll timeline broke
+   this (17 Dec 2026); pages held with `position: sticky`, or a fixed layer under `clip-path: inset(0)`, do not.
 2. **Films:** encode with `media-source/encode.sh` from the master (never edit the master). Ship AV1 + H.264; the page
    picks AV1 only where the device decodes it in hardware (`AV1` in `src/ui.js`).
 3. **Quality floor:** VMAF 95+ mean (`audit/fluid/vmaf.py`), then look at the worst frame before accepting it.

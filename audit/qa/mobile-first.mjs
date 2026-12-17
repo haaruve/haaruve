@@ -7,7 +7,9 @@ for (const [w, h, touch] of [[320, 568, true], [390, 844, true], [768, 1024, tru
   await page.waitForTimeout(1200);
   const fly = page.locator('header a[href="#about"]', { hasText: 'Let’s Fly' });
   const box = await fly.boundingBox();
-  check(box && box.y + box.height <= h && box.height >= 44 && box.y > h * 0.6, `${w}: Let’s Fly sits at the bottom, 44px tall`, JSON.stringify(box));
+  // 44px on touch (the tap minimum); a quieter 36px with a mouse (owner, 17 Dec 2026), centred on the page.
+  const tall = touch ? 44 : 36;
+  check(box && box.y + box.height <= h && box.height >= tall && box.y > h * 0.6 && Math.abs(box.x + box.width / 2 - w / 2) < 1, `${w}: Let’s Fly sits at the bottom centre, ${tall}px tall`, JSON.stringify(box));
   check(await page.evaluate(() => { const v = document.querySelector('header video'); return !!v && !v.paused; }), `${w}: film is playing`);
   const hit = await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.closest('a')?.getAttribute('href'), { x: box.x + box.width / 2, y: box.y + box.height / 2 });
   check(hit === '#about', `${w}: a tap on Let’s Fly lands on the link, not the film's tap layer`);

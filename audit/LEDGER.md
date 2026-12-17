@@ -386,3 +386,39 @@ Founders three across at every width with one tap-open panel on phones (owner); 
 17 Dec 2026 (late) - Rooting for Roona: new owner poster (1024x1536) exported as p-roona.webp 720x1080 (53 KB) and p-roona-360.webp (20 KB); old pair kept in media-source/replaced/roona-before/. Indiverse poster still to come.
 
 17 Dec 2026 (late) - Indiverse Slate: new owner poster (1024x1536) exported as p-indiverse.webp 720x1080 (77 KB) and p-indiverse-360.webp (28 KB); old pair kept in media-source/replaced/indiverse-before/.
+
+## 17 Dec 2026 (night) - pages that hold, scroll lag, landing cue, Previous work rows
+Owner: pages never feel like one full page (Epic worlds never "ends"), scrolling laggy next to apple.com, Let's Fly
+pill too big, the line could be quieter, maybe snap; Previous work: See more on desktop, at most two rows. Plan:
+docs/EXECUTION_PROMPT_2026-12-17_pages_scroll_landing.md.
+- Measured first (Chrome trace, wheel steps of 120 px every 33 ms, 1920x1080 at 2x, real M4 GPU): 60 fps, nothing
+  dropped, but 16-21 scrolling frames per run were "partial" (the main thread missed the frame) and 2-3 showed missing
+  content. Switching suspects off one by one: the scroll-linked title rise alone caused all of it. Wheel-to-screen
+  latency 31.5 ms median, the same as apple.com's home page (31.8 ms) in the same test.
+- Titles now rise once when they come into view (IntersectionObserver + paused CSS animation): time-based, so no
+  scrolling frame waits on them.
+- Pages hold: the landing film (and cue), Epic worlds, Beyond the frame (wide screens) and the finale stay still while
+  the next page slides over them with the rounded edge (About, Horizon, Our work, Contact). First built with scroll
+  timelines; those turned out to be silently off inside overflow-hidden sections, and once working they put the main
+  thread back in about 100 scrolling frames per run (16-18 partial, 2-3 with missing content), so they were replaced by
+  position: sticky (each held page shares a parent with the page covering it) and, for the landing film and cue, fixed
+  layers cut to the header by clip-path: inset(0). Both measured on a bare page and on the site: 0 frames touched by the
+  main thread. A held page is one rounded edge taller than the screen, so the next page never peeks in at rest; Horizon
+  is at least a screen tall with its title and tiles centred. Keyboard focus that lands on a covered held page (Shift+Tab
+  back) brings that page back to the top (main.jsx). The landing film's pause-when-out-of-view now watches the header,
+  since the film itself is fixed. No snapping: it was removed on 16 Dec because a wheel gesture travelled 0 px; holding
+  gives the whole-page feel without touching the wheel.
+- After (1920x1080 and 1440x900 at 2x): 0 frames touched by the main thread, 0 missing content, latency unchanged at
+  31.9/49.2 ms (p50/p95). apple.com in the same test: 0 and 0, 30.4/47.3 ms.
+- Found while doing it: the photo "settle from 112%" zoom has not run since V4 (overflow-hidden). Removed, so the look
+  stays what the owner has seen; brand skill and SYSTEM.md updated.
+- Landing cue: pill 36 px with a mouse (44 px on touch), 14 px text, lighter glass; the line 12-13 px at 70% white;
+  32 px above the screen's bottom edge. Line and pill centres measured equal to the page centre at 390-2560.
+- Previous work: two rows open on desktop (5 across, 10 films) with See more; four rows on tablets and phones. Posters
+  that See more adds rise one after another (Poster `arrive`).
+- Tests: verify.mjs expects two open rows and See more on desktop, finds sections anywhere in main (held pages now
+  share a parent with the page covering them), and clicks Explore with Epic worlds on screen; mobile-first.mjs expects
+  the 36 px pill with a mouse, 44 px on touch, centred; new audit/qa/pins.mjs (Chrome, WebKit, Firefox): the landing
+  film pauses once the header is gone and resumes, and keyboard focus on a covered held page brings it back (keyboard
+  only: a tap on Let's Fly focuses the link in Firefox and must not pull the page back mid-scroll, which the suite caught).
+- Not checked: a real 120 Hz screen, Safari on a real Mac trackpad, a physical phone.

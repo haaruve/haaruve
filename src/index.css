@@ -114,10 +114,6 @@ body {
     animation: fadeSlideUp 0.7s var(--ease-out) backwards;
     animation-delay: calc(var(--i) * 90ms);
   }
-  /* The same for Previous work, past its first 15 posters (FILMS_SHOWN). */
-  #film-grid > article:nth-child(n + 16) { animation: fadeSlideUp 0.7s var(--ease-out) backwards; }
-  #film-grid > article:nth-child(17) { animation-delay: 90ms; }
-  #film-grid > article:nth-child(18) { animation-delay: 180ms; }
 }
 
 /* "Let's Fly": the chevron nods three times, a few pixels, then rests. Reduced motion: it simply sits there. */
@@ -149,13 +145,6 @@ body {
       animation-range: cover 5% cover 32%;
     }
 
-    /* Titles rise into place. */
-    .story-rise {
-      animation: fadeSlideUp linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 25%;
-    }
-
     /* About: each block settles out of a soft blur as it scrolls in, the wide tracking closing up. Scroll-linked like the
        titles, so nothing runs on its own and nothing replays. */
     @keyframes settle {
@@ -168,13 +157,29 @@ body {
       animation-range: entry 5% entry 75%;
     }
     .settle-late { animation-range: entry 20% entry 95%; }
+  }
+}
 
-    /* Full-screen photos settle from 112% to 100%, like a slow camera push. */
-    .push {
-      animation: push linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 50%;
-    }
+/* Titles rise once as they come into view (Sections adds .in). Time-based, not tied to the scroll: a title linked to the
+   scroll made Chrome redraw every scrolling frame on the main thread, the lag the owner felt (17 Dec 2026, 21 partial
+   frames per run measured, none without it). */
+@media (prefers-reduced-motion: no-preference) {
+  .story-rise { animation: fadeSlideUp 0.9s var(--ease-out) both paused; }
+  .story-rise.in { animation-play-state: running; }
+}
+
+/* Full-screen pages hold still while the next page slides over them, so each reads as one whole page (owner,
+   17 Dec 2026). Sticky and fixed positioning only: the compositor moves those on its own, so the wheel is never touched
+   and no scrolling frame waits on the main thread (a hold drawn with a scroll timeline did, about 100 frames per run,
+   measured 17 Dec 2026). .pin holds a page inside its parent, so the page that covers it must share that parent (it is
+   let go once covered); .pin-wide only where Beyond the frame is full screen; the landing film and its cue are fixed
+   (.pin-fixed) and cut to the header's box (.pin-clip). Reduced motion and screens shorter than a page scroll normally. */
+@media (prefers-reduced-motion: no-preference) and (min-height: 600px) {
+  .pin { position: sticky; top: 0; }
+  .pin-clip { clip-path: inset(0); }
+  .pin-fixed { position: fixed; bottom: auto; height: calc(100svh + var(--chapter-r)); }
+  @media (min-width: 1024px) and (orientation: landscape) {
+    .pin-wide { position: sticky; top: 0; }
   }
 }
 
@@ -195,15 +200,6 @@ body {
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes push {
-  from {
-    transform: scale(1.12);
-  }
-  to {
-    transform: scale(1);
   }
 }
 

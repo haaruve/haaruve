@@ -30,8 +30,9 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const video = useRef(null)
+  const hero = useRef(null)
   const [paused, setPaused] = useState(false)
-  const toggleVideo = useViewportVideo(video)
+  const toggleVideo = useViewportVideo(video, undefined, hero)
   // A tablet turned on its side swaps to the other cut.
   const [tall, setTall] = useState(TALL.matches)
   useEffect(() => {
@@ -93,12 +94,16 @@ export default function App() {
   const solid = scrolled && !mobileMenuOpen
 
   return (
-    <header id="home" className="relative h-[100svh] w-full overflow-hidden bg-black font-albert">
+    // One rounded-edge taller than the screen: About's rounded top overlaps that strip, so the landing film fills the whole
+    // screen at rest and About rises over it as a whole page (17 Dec 2026). The film and the cue hold while it does: each
+    // is fixed (.pin-fixed) and cut to the header's box (.pin-clip).
+    <header ref={hero} id="home" className="relative h-[calc(100svh+var(--chapter-r))] w-full overflow-hidden bg-black font-albert">
+      <div className="pin-clip absolute inset-0">
       <video
         aria-hidden="true"
         tabIndex={-1} /* Firefox otherwise makes the video a Tab stop */
         ref={video}
-        className="absolute inset-0 h-full w-full object-cover object-center"
+        className="pin-fixed absolute inset-0 h-full w-full object-cover object-center"
         src={filmSrc}
         autoPlay
         preload="auto"
@@ -114,6 +119,7 @@ export default function App() {
         loop
         playsInline
       />
+      </div>
       {/* Autoplay refused (Low Power Mode, data savers): the wordmark poster stays, a still of the film, until the first touch. */}
       <nav
         className="fixed inset-x-0 top-0 z-30 flex h-[72px] items-center justify-between px-6 md:px-12 lg:px-16"
@@ -196,16 +202,20 @@ export default function App() {
           pill, the nav's material, so it reads as a button on any frame of the film and needs no dark patch. The wrapper
           lets taps through; only the pill takes them, so a tap scrolls and never pauses the film. The chevron nods three
           times, then rests (CSS, none with reduced motion). */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-col items-center gap-4 px-6 pb-[calc(max(1.5rem,env(safe-area-inset-bottom))+var(--chapter-r))]">
-        <p className="flex items-center text-[13px] font-medium tracking-[0.02em] text-white [text-shadow:0_1px_14px_rgb(0_0_0/.8),0_0_3px_rgb(0_0_0/.4)] sm:text-sm">
+      {/* Smaller and quieter (owner, 17 Dec 2026): a 36px pill with a mouse, 44px on touch (the tap minimum), and the line
+          at 70% white. Full height so it holds with the film. */}
+      <div className="pin-clip pointer-events-none absolute inset-0 z-20">
+      <div className="pin-fixed absolute inset-0 flex flex-col items-center justify-end gap-3 px-6 pb-[calc(max(2rem,env(safe-area-inset-bottom))+var(--chapter-r))]">
+        <p className="flex items-center text-xs font-medium tracking-[0.03em] text-white/70 [text-shadow:0_1px_12px_rgb(0_0_0/.8),0_0_3px_rgb(0_0_0/.4)] sm:text-[13px]">
           {['Films', 'Branding', 'AI', 'Production'].map((w, i) => (
-            <span key={w} className={i ? "relative ml-3.5 pl-3.5 before:absolute before:left-0 before:top-1/2 before:h-3 before:w-px before:-translate-y-1/2 before:bg-white/45 before:content-['']" : ''}>{w}</span>
+            <span key={w} className={i ? "relative ml-3 pl-3 before:absolute before:left-0 before:top-1/2 before:h-2.5 before:w-px before:-translate-y-1/2 before:bg-white/35 before:content-['']" : ''}>{w}</span>
           ))}
         </p>
-        <a href="#about" aria-label="Let’s Fly: scroll to the introduction" className="pointer-events-auto inline-flex h-[var(--cta-h)] items-center gap-2 rounded-full bg-white/[0.12] pl-6 pr-4 text-base font-semibold tracking-[-0.01em] text-white shadow-[0_8px_32px_rgb(0_0_0/.35)] ring-1 ring-inset ring-white/30 backdrop-blur-xl backdrop-saturate-150 transition-colors duration-300 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+        <a href="#about" aria-label="Let’s Fly: scroll to the introduction" className="pointer-events-auto inline-flex h-9 items-center gap-1.5 rounded-full bg-white/10 pl-4 pr-3 text-sm font-medium tracking-[-0.01em] text-white ring-1 ring-inset ring-white/25 backdrop-blur-md transition-colors duration-300 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:pl-5">
           Let’s Fly
-          <ChevronDown aria-hidden="true" size={20} strokeWidth={2} className="cue" />
+          <ChevronDown aria-hidden="true" size={16} strokeWidth={2} className="cue" />
         </a>
+      </div>
       </div>
 
       {/* Seen only when focused with the keyboard (WCAG 2.2.2: the looping film can be paused). */}

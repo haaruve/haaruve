@@ -32,3 +32,14 @@ if (location.hash && !location.hash.startsWith('#explore-')) {
 }
 // Back and Forward between sections: the browser leaves the scrolling to us when restoration is manual.
 addEventListener('hashchange', () => goTo(location.hash, 'instant'))
+
+// A held page (index.css .pin) stays put under the page sliding over it, so the browser thinks a button on it is in
+// view. When keyboard focus lands on one that is covered (Shift+Tab back), that page comes back to the top (WCAG 2.4.11).
+// Its parent's top is where the page starts: a stuck page's own box is already at the top, so scrollIntoView does nothing.
+// Keyboard focus only: a tap on Let's Fly focuses it too, and must not pull the page back while it scrolls away.
+addEventListener('focusin', (e) => e.target.matches?.(':focus-visible') && requestAnimationFrame(() => {
+  const page = e.target.closest?.('.pin, .pin-wide, #home')
+  const r = e.target.getBoundingClientRect()
+  const top = page && document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
+  if (top && !e.target.contains(top) && !top.contains(e.target)) scrollTo({ top: page.parentElement.getBoundingClientRect().top + scrollY, behavior: 'instant' })
+}))

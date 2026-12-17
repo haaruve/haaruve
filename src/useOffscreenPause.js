@@ -4,7 +4,8 @@ import { useEffect, useRef } from 'react'
 // autoplay (a phone in Low Power Mode or saving data) leaves the poster up; the video is retried when it becomes
 // playable, when the tab returns, and on the first touch, click or key anywhere on the page, so nobody has to find the
 // video itself. Returns a toggle for the visitor; their pause sticks. onRefused lets the page show something else.
-export default function useViewportVideo(ref, onRefused) {
+// area: the box that counts as the video being in view, when that is not the video's own (the landing film is fixed).
+export default function useViewportVideo(ref, onRefused, area = ref) {
   const wanted = useRef(true)
   useEffect(() => {
     const v = ref.current
@@ -17,10 +18,10 @@ export default function useViewportVideo(ref, onRefused) {
       if (inView) go()
       else v.pause()
     }, { threshold: 0.2 })
-    seen.observe(v)
+    seen.observe(area.current)
     // A film further down (preload="none") starts downloading one screen before it is reached, not with the page.
     const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) (v.preload = 'auto'), near.disconnect() }, { rootMargin: '100% 0px' })
-    near.observe(v)
+    near.observe(area.current)
     const retry = ['canplay', 'loadeddata']
     retry.forEach((e) => v.addEventListener(e, go))
     const again = ['pointerup', 'touchend', 'click', 'keydown', 'pageshow']
@@ -33,7 +34,7 @@ export default function useViewportVideo(ref, onRefused) {
       again.forEach((e) => removeEventListener(e, go))
       document.removeEventListener('visibilitychange', go)
     }
-  }, [ref, onRefused])
+  }, [ref, onRefused, area])
   return () => {
     const v = ref.current
     wanted.current = v.paused

@@ -22,7 +22,7 @@ for (const [w, h, t] of [[320, 568, true], [390, 844, true], [820, 1180, true], 
     document.querySelectorAll('main h2, main h3, main p').forEach((e) => { if (e.closest('[hidden]')) return; const range = document.createRange(); range.selectNodeContents(e); const rects = [...range.getClientRects()].filter((q) => q.width > 2); if (!rects.length) return; const lines = [...new Set(rects.map((q) => Math.round(q.top)))]; if (lines.length < 2) return; const last = rects.filter((q) => Math.round(q.top) === lines[lines.length - 1]); const lw = Math.max(...last.map((q) => q.right)) - Math.min(...last.map((q) => q.left)); if (lw < e.getBoundingClientRect().width * 0.18) orphans.push(`${e.textContent.trim().slice(0, 30)}`); });
     out.orphans = orphans.slice(0, 6);
     // section padding: gap between a section's top and its heading
-    out.pads = [...document.querySelectorAll('main > section, #team')].map((s) => { const hh = s.querySelector('h2'); return `${s.id || '-'}:${hh ? Math.round(hh.getBoundingClientRect().top - s.getBoundingClientRect().top) : '?'}`; }).join(' ');
+    out.pads = [...document.querySelectorAll('main section')].map((s) => { const hh = s.querySelector('h2'); return `${s.id || '-'}:${hh ? Math.round(hh.getBoundingClientRect().top - s.getBoundingClientRect().top) : '?'}`; }).join(' ');
     // media aspect: posters
     out.posterRatios = [...new Set([...document.querySelectorAll('#film-grid article > :first-child, #work article > :first-child')].map((e) => { const b = e.getBoundingClientRect(); return (b.width / b.height).toFixed(2); }))].join(',');
     // sticky occlusion of focus: nav 72px + scroll-margin

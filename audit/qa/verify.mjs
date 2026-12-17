@@ -33,11 +33,11 @@ for (const [w, h] of SIZES) {
       overflow: document.documentElement.scrollWidth - innerWidth,
       heroWords: [...document.querySelectorAll('#home p span')].map((p) => p.textContent.trim()).join(' · '),
       stops: [...document.querySelectorAll('#root h2, #team > ul h3 + p')].map((h) => h.textContent.trim()).filter((t) => t.endsWith('.')), // no title ends with a full stop (15 December: the one after "collective" is gone too)
-      headings: [...document.querySelectorAll('main > section')].slice(0, 2).map((x) => x.querySelector('h2').textContent.replace(/\s+/g, ' ').trim()).join('|'),
+      headings: [...document.querySelectorAll('main section')].slice(0, 2).map((x) => x.querySelector('h2').textContent.replace(/\s+/g, ' ').trim()).join('|'),
       subVisible: films.every((f) => f.querySelector('p').offsetHeight > 0),
       centred: films.every((f) => getComputedStyle(f.querySelector('h3')).textAlign === 'center' && getComputedStyle(f.querySelector('p')).textAlign === 'center'),
       tinyText: Math.min(...films.map((f) => parseFloat(getComputedStyle(f.querySelector('p')).fontSize))),
-      zones: (() => { const sec = document.querySelector('main > section:nth-of-type(2)'); const s = sec.getBoundingClientRect(); const t = sec.querySelector('h2').getBoundingClientRect(); const b = sec.querySelector('a').getBoundingClientRect(); const lh = parseFloat(getComputedStyle(sec.querySelector('h2')).lineHeight); return { oneLine: t.height < lh * 1.5, top: (t.top - s.top) / s.height > 0.55, bottom: (b.top - s.top) / s.height > 0.72, together: b.top - t.bottom < 80 }; })(),
+      zones: (() => { const sec = document.querySelectorAll('main section')[1]; const s = sec.getBoundingClientRect(); s.height -= parseFloat(getComputedStyle(sec).borderTopLeftRadius); /* the strip under Horizon's rounded top is not seen */ const t = sec.querySelector('h2').getBoundingClientRect(); const b = sec.querySelector('a').getBoundingClientRect(); const lh = parseFloat(getComputedStyle(sec.querySelector('h2')).lineHeight); return { oneLine: t.height < lh * 1.5, top: (t.top - s.top) / s.height > 0.55, bottom: (b.top - s.top) / s.height > 0.72, together: b.top - t.bottom < 80 }; })(),
       navOrder: [...document.querySelectorAll('nav > div a')].map((a) => a.textContent).join('|'),
       films: films.length, ratio: films[0].getBoundingClientRect().width / work.getBoundingClientRect().width,
       emailLines: email.getClientRects().length, team: document.querySelectorAll('#team > ul > li').length,
@@ -59,8 +59,10 @@ for (const [w, h] of SIZES) {
   check(m.stops.length === 0, `${w}×${h} no title ends with a full stop`, m.stops.join(' / '));
   check(m.headings === 'An independent creative collective|Epic worlds, epic stories', `${w}×${h} second and third page headings`, JSON.stringify(m.headings));
   check(m.zones.oneLine && m.zones.top && m.zones.bottom && m.zones.together, `${w}×${h} Epic worlds, epic stories one line, title and Explore together at the bottom`, JSON.stringify(m.zones));
-  const open4 = Math.min(18, 4 * (w >= 1024 ? 5 : w >= 768 ? 4 : w >= 360 ? 3 : 2));
-  check(m.films === open4, `${w}×${h} four rows of films open (${open4}), the rest behind See more`, `${m.films}`);
+  // Owner, 17 Dec 2026: two rows open on desktop (5 across), four on tablets and phones; the rest behind See more.
+  const across = w >= 1024 ? 5 : w >= 768 ? 4 : w >= 360 ? 3 : 2;
+  const open4 = Math.min(18, (across === 5 ? 2 : 4) * across);
+  check(m.films === open4, `${w}×${h} ${across === 5 ? 'two' : 'four'} rows of films open (${open4}), the rest behind See more`, `${m.films}`);
   check(m.subVisible && m.centred && m.tinyText >= 12, `${w}×${h} film titles and subtexts shown and centred, subtext ≥ 12px`, `${m.tinyText}px`);
   check(m.navOrder === 'Services|Our work|Team|Contact', `${w}×${h} nav order`, m.navOrder);
   // Under 360px Previous work drops to two across, so its posters may match Our work's there.
@@ -102,12 +104,10 @@ for (const [w, h, touch] of [[1440, 900], [390, 844, true]]) {
     const r = await page.evaluate((sel) => document.querySelector(sel).getBoundingClientRect().toJSON(), sel);
     check(r.top >= 72 && r.bottom <= h, `${w} ${label} link shows its section below the nav`, `top ${r.top.toFixed(0)}`);
   }
-  if (w < 1024) {
-    await page.click('#films button[aria-controls="film-grid"]');
-    await page.mouse.move(2, 2);
-    await settle(page, 900);
-    check(await page.$eval('#films button[aria-controls="film-grid"]', (b) => b.getAttribute('aria-expanded') === 'true' && b.textContent.includes('See less')), `${w} Previous work See more opens`);
-  } else check(await page.$eval('#films button[aria-controls="film-grid"]', (b) => !b.offsetParent), `${w} four rows hold all 18 films, so no See more`);
+  await page.click('#films button[aria-controls="film-grid"]');
+  await page.mouse.move(2, 2);
+  await settle(page, 900);
+  check(await page.$eval('#films button[aria-controls="film-grid"]', (b) => b.getAttribute('aria-expanded') === 'true' && b.textContent.includes('See less')), `${w} Previous work See more opens`);
   const titles = await page.$$eval('#films article h3', (a) => a.map((e) => e.textContent));
   check(JSON.stringify(titles) === JSON.stringify(FILM_ORDER), `${w} film order`, titles.join(', '));
   const subs = await page.$$eval('#films article', (a) => Object.fromEntries(a.map((e) => [e.querySelector('h3').textContent, e.querySelector('p').textContent])));
@@ -130,7 +130,8 @@ for (const [w, h, touch] of [[1440, 900], [390, 844, true]]) {
 
   // Explore (third page) goes straight to Previous work and opens nothing; Explore production opens its page at
   // once, and closing it leaves the visitor where they were. Its "See the work" closes it and lands on Previous work.
-  await page.evaluate(() => [...document.querySelectorAll('section a')].find((a) => a.textContent.trim() === 'Explore').scrollIntoView({ block: 'center', behavior: 'instant' }));
+  // As a visitor sees it: Epic worlds filling the screen (it holds while Horizon slides over, 17 Dec 2026).
+  await page.evaluate(() => document.querySelectorAll('main section')[1].parentElement.scrollIntoView({ block: 'start', behavior: 'instant' }));
   await settle(page, 300);
   await page.locator('section a:text-is("Explore")').click();
   await settle(page, 1400);
