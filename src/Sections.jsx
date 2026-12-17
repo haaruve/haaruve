@@ -4,7 +4,7 @@ import { siWhatsapp } from 'simple-icons'
 import Carousel from './Carousel.jsx'
 import People from './People.jsx'
 import useViewportVideo from './useOffscreenPause.js'
-import { AREAS, BRANDS, CONTACT, INK, FILMS, FILMS_SHOWN, INTERLUDES, MORE, STATS, STORY, WORK, sizesOf, src } from './content.js'
+import { AREAS, BRANDS, CONTACT, INK, FILMS, FILM_ROWS, INTERLUDES, MORE, STATS, STORY, WORK, sizesOf, src } from './content.js'
 import { AV1, BODY, BUTTON, REDUCED, SECTION, SKIP, WRAP } from './ui.js'
 
 // Inside a frame (a shared preview) players can't be embedded, so videos open on YouTube or Vimeo instead.
@@ -593,6 +593,11 @@ function Player({ video, onClose }) {
 export default function Sections() {
   const [video, setVideo] = useState(null)
   const [moreFilms, setMoreFilms] = useState(false)
+  // Posters across at this width, matching the grid below: 2, 3 from 360px, 4 from 768px, 5 from 1024px.
+  const across = () => (innerWidth >= 1024 ? 5 : innerWidth >= 768 ? 4 : innerWidth >= 360 ? 3 : 2)
+  const [perRow, setPerRow] = useState(across)
+  useEffect(() => { const r = () => setPerRow(across()); addEventListener('resize', r); return () => removeEventListener('resize', r) }, [])
+  const filmsShown = FILM_ROWS * perRow
   // "Watch the trailer" on Beyond the frame plays the same film as the Homecoming tile in Previous work.
   const playTrailer = () => {
     const film = FILMS.find((f) => f.title.startsWith('Homecoming'))
@@ -661,7 +666,7 @@ export default function Sections() {
       <main>
       {/* One screen: the story on graphite, the numbers on a white band, the logos on charcoal. */}
       <section id="about" className="relative z-[1] -mt-[var(--chapter-r)] flex min-h-[100svh] flex-col overflow-clip rounded-t-[var(--chapter-r)] bg-black">
-        {/* The film and the story meet in a rounded edge: the page rises over the film (chapter reveal, 18 Dec). */}
+        {/* The film and the story meet in a rounded edge: the page rises over the film (chapter reveal, 17 Dec). */}
         {/* Title and story are centred together in the space between the nav (72px) and the numbers, sitting a touch
             above the middle (the extra bottom padding), so the space above the title and below the text match. */}
         <div className="flex flex-1 flex-col items-center justify-center px-6 pb-[calc(2rem+4svh)] pt-[calc(72px+1rem)] text-center md:bg-[radial-gradient(ellipse_62%_46%_at_50%_46%,rgb(255_255_255/.055),transparent_72%)] md:px-12">
@@ -721,12 +726,13 @@ export default function Sections() {
         {/* Smaller than Our work, and about as wide as the reel above: 2 across on the narrowest phones (so the title and
             subtext stay readable), 3 from 360px, 4 on tablets, 5 on desktop. Titles and subtexts centred under each poster. */}
         <div id="film-grid" className="mx-auto mt-12 flex max-w-5xl flex-wrap justify-center gap-x-4 gap-y-8 [@media(min-width:360px)_and_(max-width:639px)]:gap-x-3 sm:max-w-[43rem] sm:gap-x-5 md:mt-16 lg:max-w-[60rem] [&>article]:w-[calc((100%-1rem)/2)] [@media(min-width:360px)_and_(max-width:639px)]:[&>article]:w-[calc((100%-1.5rem)/3)] sm:[&>article]:w-[calc((100%-2.5rem)/3)] md:[&>article]:w-[calc((100%-3.75rem)/4)] lg:[&>article]:w-[calc((100%-5rem)/5)]">
-          {(moreFilms ? FILMS : FILMS.slice(0, FILMS_SHOWN)).map((f) => (
+          {(moreFilms ? FILMS : FILMS.slice(0, filmsShown)).map((f) => (
             <Poster key={f.title} {...f} small sizes="(min-width: 1024px) 160px, (min-width: 640px) 160px, (min-width: 360px) 30vw, 45vw" onPlay={setVideo} />
           ))}
         </div>
-        {/* As in Our work: three rows stand open on desktop, and the rest load only when asked for. */}
-        <div className="mt-12 text-center">
+        {/* Four rows stand open at every width, and the rest load only when asked for; where four rows hold them all
+            (desktop, 18 films at 5 across), there is no button. */}
+        <div className={`mt-12 text-center ${filmsShown >= FILMS.length ? 'hidden' : ''}`}>
           <button type="button" aria-expanded={moreFilms} aria-controls="film-grid" onClick={() => setMoreFilms((m) => !m)} className="inline-flex h-11 items-center gap-2 rounded-full px-6 text-sm font-medium ring-1 ring-inset ring-white/25 transition-colors duration-300 hover:bg-white hover:text-black">
             {moreFilms ? 'See less' : 'See more'}
             <ChevronDown size={16} className={`transition-transform duration-300 ${moreFilms ? 'rotate-180' : ''}`} />

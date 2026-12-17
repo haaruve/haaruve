@@ -119,7 +119,7 @@ export default function App() {
         className="fixed inset-x-0 top-0 z-30 flex h-[72px] items-center justify-between px-6 md:px-12 lg:px-16"
       >
         {/* The glass is its own layer, exactly the bar's height: a precise lower edge with a hairline, nothing darkening the film
-            below it (18 Dec refinement). Without backdrop-filter it falls back to a plain translucent black. */}
+            below it (17 Dec refinement). Without backdrop-filter it falls back to a plain translucent black. */}
         <div
           aria-hidden="true"
           className={`pointer-events-none absolute inset-x-0 top-0 -z-10 h-full border-b transition-[background-color,backdrop-filter,border-color] duration-500 [@supports_not_(backdrop-filter:blur(1px))]:bg-black/75 ${

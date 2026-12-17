@@ -100,10 +100,11 @@ export const INTERLUDES = {
 // Behance projects. `by` is what the team did on it, with no names.
 // yt = YouTube id, vimeo = Vimeo id with its hash; both play in a dialog. href = opens elsewhere (no embeddable source).
 // No yt, vimeo or href = the poster alone. Order set by the owner (Phase 00). tags = categories, kept for when filters return.
-export const FILMS_SHOWN = 15
+// Four rows stand open at every width (2, 3, 4 or 5 across); the fifth row on waits behind "See more" (owner, 17 Dec).
+export const FILM_ROWS = 4
 export const FILMS = [
   // Order set by the owner on 10 December 2026 (rows of five on desktop; revised that evening). The first
-  // FILMS_SHOWN stand open; the rest wait behind "See more".
+  // FILM_ROWS rows stand open; the rest wait behind "See more". Homecoming and Airaa, Sharavati and Emids swapped 17 Dec.
   // Posters are 2:3. Gandhada Gudi and Wild Karnataka use their release posters; Jwala, Kali and Homecoming the
   // originals published on indiverse.live (Jwala's is 4:5, so it sits whole on black: fit 'contain'). The rest are made from each film's own artwork; Sharavati,
   // BMW X5 and Emids are the owner's new posters of 10 December. Shikshana opens on Vimeo (no embed details there).
@@ -116,10 +117,10 @@ export const FILMS = [
   { title: 'Madagascar Film', kind: 'Canon Brand Film', tags: ['Brand films'], img: 'p-madagascar', yt: 'z-A1N44HVJM', by: 'Edit and colour grade, end to end.' },
   { title: 'BMW X5 Concept', kind: 'Concept Film', img: 'f-bmw-x5', full: 600, yt: '1EuNPZW7iNU' },
   { title: 'Hello Tempayy', kind: 'Product Launch Ad', tags: ['Brand films', 'Trailers'], img: 'p-tempayy', yt: 'n1-MuTHsIrM' },
-  { title: 'Emids Anthem', kind: 'Corporate Short', img: 'f-emids', full: 600, yt: 'R6XR3h5ccmo' },
-  { title: 'Airaa School Film', kind: 'Educational orientation film', img: 'f-airaa', full: 600, yt: 'Fp-rWbk8BDc' },
   { title: 'JLR Sharavati', kind: 'Tourism Commercial', img: 'f-sharavathi', full: 600, yt: 'VX0RC288Fhs' },
   { title: 'Homecoming Trailer', kind: 'Immersive Experience', tags: ['Brand films'], img: 'p-homecoming-poster', yt: 'rQHJdOR5eCY', by: 'Creative lead and edit on the museum’s flagship film.' },
+  { title: 'Emids Anthem', kind: 'Corporate Short', img: 'f-emids', full: 600, yt: 'R6XR3h5ccmo' },
+  { title: 'Airaa School Film', kind: 'Educational orientation film', img: 'f-airaa', full: 600, yt: 'Fp-rWbk8BDc' },
   { title: 'Shikshana Film', kind: 'Social Impact Film', img: 'f-shikshana-foundation', full: 600, href: 'https://vimeo.com/1252631910?share=copy' },
   { title: 'Fringeford Film', kind: 'Eco Tourism Ad', img: 'f-fringeford', full: 600, yt: 'l9i8UJAZckE' },
   { title: 'Nothing On My Mind', kind: 'Australian Govt Film', tags: ['Social impact'], img: 'p-nothing-on-my-mind', yt: 'd1E7w6CpUAA' },

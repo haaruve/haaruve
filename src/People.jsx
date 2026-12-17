@@ -64,40 +64,56 @@ function Portrait({ person, sizes, colour }) {
   )
 }
 
-// From 768px: three across, name, craft, paragraph, then the round links under the paragraph, all level across the three.
-// Below 768px (phones and small tablets) three narrow columns would squeeze the words, so each founder is one stacked
-// editorial row: portrait left, name and craft right, and an arrow that opens that founder's paragraph and links
-// underneath. One founder opens at a time in the flow of the page; nothing else moves.
-function Founder({ p }) {
-  const [open, setOpen] = useState(false)
+// Three founders side by side at every width (owner, 17 Dec 2026). From 768px each column carries name, craft, paragraph
+// and the round links, level across the three. On phones the columns are too narrow for paragraphs, so each founder is
+// portrait, name and lead craft; tapping one opens that founder's craft, paragraph and links in one panel under the row,
+// with a notch pointing at the founder it belongs to. (No max-md: here: the raw `short`/`wide` screens switch Tailwind's
+// max-* variants off, so phone-only rules are written as `hidden md:block`.) The other two dim; tapping again, or another founder, switches.
+function Founder({ p, i, open, onToggle }) {
   return (
-    <li className={`group grid min-w-0 grid-cols-[5.75rem_minmax(0,1fr)] gap-x-4 border-b border-white/10 pb-6 last:border-0 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-x-6 md:row-span-5 md:grid-cols-[minmax(0,1fr)] md:grid-rows-subgrid md:gap-x-0 md:border-0 md:pb-0`}>
-      <div className="row-span-3 md:row-span-1">
-        <Portrait person={p} colour sizes="(min-width: 1024px) 360px, (min-width: 768px) 220px, 128px" />
+    <li className={`group relative min-w-0 text-center md:row-span-5 md:grid md:grid-rows-subgrid ${open === null || open === i ? '' : 'opacity-40 md:opacity-100'} motion-safe:transition-opacity motion-safe:duration-300`}>
+      <div>
+        <Portrait person={p} colour sizes="(min-width: 1024px) 360px, (min-width: 768px) 220px, 34vw" />
       </div>
-      <h3 className="text-left text-lg font-normal leading-tight md:mt-5 md:text-center md:text-heading lg:mt-6">{p.name}</h3>
-      <p className="mt-1.5 text-left [overflow-wrap:anywhere] text-[13px] leading-relaxed text-white/55 md:mt-2 md:text-center">
-        {p.craft.map((c, i) => (
+      <h3 className="mt-3 text-[15px] font-medium leading-tight [@media(min-width:390px)]:text-base md:mt-5 md:text-heading md:font-normal lg:mt-6">{p.name}</h3>
+      <p className="mt-1 text-balance text-xs leading-snug text-white/55 md:hidden">{p.craft[0]}</p>
+      <ChevronDown aria-hidden="true" size={16} className={`mx-auto mt-1.5 text-white/60 motion-safe:transition-transform motion-safe:duration-300 md:hidden ${open === i ? 'rotate-180 text-white' : ''}`} />
+      <p className="mt-2 hidden text-[13px] leading-relaxed text-white/55 md:block">
+        {p.craft.map((c, k) => (
           <span key={c}>
-            {i > 0 && ' · '}
+            {k > 0 && ' · '}
             {c}
           </span>
         ))}
       </p>
-      <button type="button" aria-expanded={open} aria-controls={`bio-${p.img}`} onClick={() => setOpen((o) => !o)} className="-ml-3 mt-1 inline-flex h-11 items-center gap-1 self-start justify-self-start rounded-full px-3 text-[13px] text-white/70 transition-colors duration-300 hover:text-white md:hidden">
-        {open ? 'Less' : 'About'}
-        <ChevronDown aria-hidden="true" size={16} className={`transition-transform duration-300 ${open ? 'rotate-180' : ''}`} />
-      </button>
-      <p id={`bio-${p.img}`} className={`col-span-2 mt-4 max-w-[60ch] text-pretty text-left text-[15px] leading-relaxed text-white/80 md:col-span-1 md:mx-auto md:block md:max-w-[34ch] md:text-balance md:text-center ${open ? '' : 'hidden'}`}>{p.bio}</p>
-      <Bubbles links={p.links} className={`col-span-2 mt-4 justify-start md:col-span-1 md:mt-5 md:justify-center ${open ? '' : 'max-md:hidden'}`} />
+      <p className="mx-auto mt-4 hidden max-w-[34ch] text-balance text-[15px] leading-relaxed text-white/80 md:block">{p.bio}</p>
+      <Bubbles links={p.links} className="mt-5 justify-center hidden md:flex" />
+      <button type="button" aria-expanded={open === i} aria-controls="founder-more" aria-label={`About ${p.name}`} onClick={onToggle} className="absolute inset-0 rounded-xl md:hidden" />
     </li>
   )
 }
 function Founders() {
+  const [open, setOpen] = useState(null)
+  const [shown, setShown] = useState(0) // the founder the panel shows, kept while it closes so the words don't vanish first
+  const p = TEAM[shown]
   return (
-    <ul className="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-y-6 sm:mt-14 md:mt-16 md:grid-cols-3 md:gap-x-6 md:gap-y-0 lg:mt-[4.5rem] lg:gap-x-12">
-      {TEAM.map((p) => <Founder key={p.name} p={p} />)}
-    </ul>
+    <>
+      <ul className="mx-auto mt-12 grid max-w-6xl grid-cols-3 items-start gap-x-3 sm:mt-14 sm:gap-x-5 md:mt-16 md:gap-x-6 lg:mt-[4.5rem] lg:gap-x-12">
+        {TEAM.map((f, i) => <Founder key={f.name} p={f} i={i} open={open} onToggle={() => { setShown(i); setOpen((o) => (o === i ? null : i)) }} />)}
+      </ul>
+      <div id="founder-more" inert={open === null} className={`grid md:hidden motion-safe:transition-[grid-template-rows] motion-safe:duration-500 motion-safe:ease-out ${open === null ? 'grid-rows-[0fr]' : 'grid-rows-[1fr]'}`}>
+        <div className="overflow-hidden">
+          <div className="relative mt-6 border-t border-white/10 px-1 pb-2 pt-6 text-center">
+            <span aria-hidden="true" style={{ left: `calc(${((shown * 2 + 1) / 6) * 100}% - 5px)` }} className="absolute -top-[5.5px] h-2.5 w-2.5 rotate-45 border-l border-t border-white/10 bg-black motion-safe:transition-[left] motion-safe:duration-300" />
+            <div key={shown} className="motion-safe:animate-[fadeSlideUp_.4s_ease-out]">
+              <p className="text-[13px] leading-relaxed text-white/55">{p.craft.join(' · ')}</p>
+              <p className="mx-auto mt-3 max-w-[38ch] text-pretty text-[15px] leading-relaxed text-white/85">{p.bio}</p>
+              <Bubbles links={p.links} className="mt-5 justify-center" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
   )
 }
 

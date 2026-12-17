@@ -373,7 +373,10 @@ verify and face pass in Chrome, Chromium, Firefox and WebKit (one WebKit scroll 
 - About: headline restored to "An independent creative collective"; owner copy (Born in Bengaluru... Haaruve. I will fly.) as subtext in the original type style, last line bold; tablet type scales with height. Tests restored (headings, full-stop rule).
 - About: copy in two blocks (large "Born in Bengaluru" line + one paragraph ending bold), scroll-linked settle animation (blur to sharp, tracking closes, none with reduced motion); numbers band and logo band 20% bigger with content. CLS journey 0.016.
 - About: opening line back to the paragraph style (same size and weight as "We tell stories"); stat labels kept on one line on phones.
-- 18 Dec refinement (partial): header precise edge with hairline, no fade; stats and logo bands equal height, one ground, one hairline; reel control small bottom-right below 1024; fluid CTA height token; founders stacked below 768. Not done: transitions A/B/C, preview comparison, full 45-point audit, matrix of 18 widths, Firefox, perf before/after.
+- 17 Dec refinement (partial): header precise edge with hairline, no fade; stats and logo bands equal height, one ground, one hairline; reel control small bottom-right below 1024; fluid CTA height token; founders stacked below 768. Not done: transitions A/B/C, preview comparison, full 45-point audit, matrix of 18 widths, Firefox, perf before/after.
 
 ## 17 Dec 2026 - Refinement round 2 (branch refinement)
 Rounded chapter reveal at hero-About and About-Epic worlds (`--chapter-r`), logos sized by ink (`INK`), stat labels no longer clip at 320/360, poster controls 24-32px, phone radius unified, touch-action and overscroll rules, image dimensions. Tests: Chrome/WebKit verify and mobile-first, Firefox verify, assets, budget, axe, 18-width matrix. See HAARUVE_REFINEMENT_REPORT.md.
+
+## 17 Dec 2026 - Round 3 (branch refinement)
+Founders three across at every width with one tap-open panel on phones (owner); dead `max-md:` classes replaced (raw screens disable max-* variants); Previous work: Sharavati/Emids and Homecoming/Airaa swapped, four rows open per width. New `audit/qa/devices.mjs` (8 real phone profiles). All suites pass in Chrome, WebKit and Firefox. iOS Simulator unavailable (no Xcode). Kehaan waits for LinkedIn sign-in.

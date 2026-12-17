@@ -7,8 +7,8 @@ const check = (ok, what, detail = '') => {
   console.log(`${ok ? 'PASS' : 'FAIL'} ${what}${detail ? ` — ${detail}` : ''}`);
 };
 const settle = (page, ms = 700) => page.waitForTimeout(ms);
-// V4 brief (9 December): Bhadra removed, titles shortened. Order from the owner, 10 December. Emids and Airaa keep the clients' own spelling.
-const FILM_ORDER = ['Gandhada Gudi', 'Rooting for Roona', 'Wild Karnataka', 'Jwala', 'Flipkart Campaign', 'Indiverse Slate', 'Madagascar Film', 'BMW X5 Concept', 'Hello Tempayy', 'Emids Anthem', 'Airaa School Film', 'JLR Sharavati', 'Homecoming Trailer', 'Shikshana Film', 'Fringeford Film', 'Nothing On My Mind', 'Kali', 'A Coast for Us'];
+// V4 brief (9 December): Bhadra removed, titles shortened. Order from the owner, 10 December; Sharavati, Homecoming, Emids, Airaa from 17 December (evening). Emids and Airaa keep the clients' own spelling.
+const FILM_ORDER = ['Gandhada Gudi', 'Rooting for Roona', 'Wild Karnataka', 'Jwala', 'Flipkart Campaign', 'Indiverse Slate', 'Madagascar Film', 'BMW X5 Concept', 'Hello Tempayy', 'JLR Sharavati', 'Homecoming Trailer', 'Emids Anthem', 'Airaa School Film', 'Shikshana Film', 'Fringeford Film', 'Nothing On My Mind', 'Kali', 'A Coast for Us'];
 const SUBTEXTS = { 'Gandhada Gudi': 'Theatrical and OTT', 'Wild Karnataka': 'Blue chip documentary', Jwala: 'Factual Short', 'Fringeford Film': 'Eco Tourism Ad', 'Indiverse Slate': 'Studio Project Slate',
   Kali: 'Impact Short', 'Hello Tempayy': 'Product Launch Ad', 'Nothing On My Mind': 'Australian Govt Film', 'Homecoming Trailer': 'Immersive Experience', 'Madagascar Film': 'Canon Brand Film', 'Emids Anthem': 'Corporate Short', 'A Coast for Us': 'Film for Central Govt.' };
 // Where each added or changed video must lead (copied from the owner's brief, not from the source file).
@@ -43,11 +43,11 @@ for (const [w, h] of SIZES) {
       emailLines: email.getClientRects().length, team: document.querySelectorAll('#team > ul > li').length,
       teamRows: new Set([...document.querySelectorAll('#team > ul > li')].map((f) => Math.round(f.offsetTop))).size,
       captions: [...document.querySelectorAll('#work article h3 + p')].every((p) => p.getClientRects().length === 1 && p.offsetHeight < 28 && p.scrollWidth <= p.parentElement.clientWidth + 1),
-      associates: document.querySelectorAll('#team > div li').length,
-      perRow: Math.max(...Object.values([...document.querySelectorAll('#team > div li')].reduce((rows, li) => ((rows[li.offsetTop] = (rows[li.offsetTop] ?? 0) + 1), rows), {}))),
+      associates: document.querySelectorAll('#team > div:not(#founder-more) li').length,
+      perRow: Math.max(...Object.values([...document.querySelectorAll('#team > div:not(#founder-more) li')].reduce((rows, li) => ((rows[li.offsetTop] = (rows[li.offsetTop] ?? 0) + 1), rows), {}))),
       teamOrder: [...document.querySelectorAll('#team > ul > li h3')].map((e) => e.textContent).join('|'),
       ankith: document.querySelector('#team > ul > li').textContent,
-      assoc: [...document.querySelectorAll('#team > div li')].map((li) => `${li.querySelector('h3').textContent}:${li.querySelector('h3 + p').textContent}`).join('|'),
+      assoc: [...document.querySelectorAll('#team > div:not(#founder-more) li')].map((li) => `${li.querySelector('h3').textContent}:${li.querySelector('h3 + p').textContent}`).join('|'),
       madrasi: /madh?a?raa?si/i.test(document.querySelector('#team').textContent),
       dashes: (document.body.innerText.match(/\u2014/g) || []).length,
       portraits: new Set([...document.querySelectorAll('#team > ul > li > :first-child')].map((e) => { const i = e.querySelector('img') ?? e; return `${i.clientWidth}x${i.clientHeight}`; })).size,
@@ -59,14 +59,15 @@ for (const [w, h] of SIZES) {
   check(m.stops.length === 0, `${w}×${h} no title ends with a full stop`, m.stops.join(' / '));
   check(m.headings === 'An independent creative collective|Epic worlds, epic stories', `${w}×${h} second and third page headings`, JSON.stringify(m.headings));
   check(m.zones.oneLine && m.zones.top && m.zones.bottom && m.zones.together, `${w}×${h} Epic worlds, epic stories one line, title and Explore together at the bottom`, JSON.stringify(m.zones));
-  check(m.films === 15, `${w}×${h} 15 film tiles open, the rest behind See more`, `${m.films}`);
+  const open4 = Math.min(18, 4 * (w >= 1024 ? 5 : w >= 768 ? 4 : w >= 360 ? 3 : 2));
+  check(m.films === open4, `${w}×${h} four rows of films open (${open4}), the rest behind See more`, `${m.films}`);
   check(m.subVisible && m.centred && m.tinyText >= 12, `${w}×${h} film titles and subtexts shown and centred, subtext ≥ 12px`, `${m.tinyText}px`);
   check(m.navOrder === 'Services|Our work|Team|Contact', `${w}×${h} nav order`, m.navOrder);
   // Under 360px Previous work drops to two across, so its posters may match Our work's there.
   if (w >= 360) check(m.ratio > 0.4 && m.ratio < 0.9, `${w}×${h} film tile smaller than an Our work tile`, m.ratio.toFixed(2));
   check(m.emailLines === 1, `${w}×${h} email on one line`);
-  // From 768px three founders side by side; below, one stacked editorial row each (18 Dec refinement). Equal portraits throughout.
-  check(m.team === 3 && m.teamRows === (w >= 768 ? 1 : 3) && m.portraits === 1, `${w}×${h} three founders: side by side from 768px, stacked below, equal portraits`, `${m.team}, rows ${m.teamRows}, sizes ${m.portraits}`);
+  // Three founders side by side at every width (owner, 17 Dec evening). Equal portraits throughout.
+  check(m.team === 3 && m.teamRows === 1 && m.portraits === 1, `${w}×${h} three founders side by side at every width, equal portraits`, `${m.team}, rows ${m.teamRows}, sizes ${m.portraits}`);
   check(m.teamOrder === 'Ankith JK|Akshay Pai|Aadya CG' && m.ankith.includes('Production · Direction · Specialist Cinematography') && m.ankith.includes('field producer'), `${w}×${h} team order Ankith, Akshay, Aadya, Ankith's craft and bio his own`, m.teamOrder);
   check(m.assoc === 'Pratheek Shetty:Filmmaker|Sudeep Elamon:Filmmaker|Ajaneesh Loknath:Music composer|Kehaan:Artist' && !m.madrasi, `${w}×${h} associates' roles, Nithya hidden, Madharaasi removed`, m.assoc);
   check(m.dashes === 0, `${w}×${h} no long dash in the page text`, `${m.dashes}`);
@@ -101,10 +102,12 @@ for (const [w, h, touch] of [[1440, 900], [390, 844, true]]) {
     const r = await page.evaluate((sel) => document.querySelector(sel).getBoundingClientRect().toJSON(), sel);
     check(r.top >= 72 && r.bottom <= h, `${w} ${label} link shows its section below the nav`, `top ${r.top.toFixed(0)}`);
   }
-  await page.click('#films button[aria-controls="film-grid"]');
-  await page.mouse.move(2, 2);
-  await settle(page, 900);
-  check(await page.$eval('#films button[aria-controls="film-grid"]', (b) => b.getAttribute('aria-expanded') === 'true' && b.textContent.includes('See less')), `${w} Previous work See more opens`);
+  if (w < 1024) {
+    await page.click('#films button[aria-controls="film-grid"]');
+    await page.mouse.move(2, 2);
+    await settle(page, 900);
+    check(await page.$eval('#films button[aria-controls="film-grid"]', (b) => b.getAttribute('aria-expanded') === 'true' && b.textContent.includes('See less')), `${w} Previous work See more opens`);
+  } else check(await page.$eval('#films button[aria-controls="film-grid"]', (b) => !b.offsetParent), `${w} four rows hold all 18 films, so no See more`);
   const titles = await page.$$eval('#films article h3', (a) => a.map((e) => e.textContent));
   check(JSON.stringify(titles) === JSON.stringify(FILM_ORDER), `${w} film order`, titles.join(', '));
   const subs = await page.$$eval('#films article', (a) => Object.fromEntries(a.map((e) => [e.querySelector('h3').textContent, e.querySelector('p').textContent])));

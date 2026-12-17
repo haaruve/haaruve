@@ -36,13 +36,13 @@ for (const [w, h, touch] of [[320, 568, true], [390, 844, true], [768, 1024, tru
   check(m.snap === 'none', `${w}: no scroll snapping`, m.snap);
   // associates: closed by default, chevron opens in flow, other tiles keep their size
   await page.evaluate(() => document.querySelector('#team h2 + *, #team > div h2').scrollIntoView({ behavior: 'instant' }));
-  const before = await page.evaluate(() => [...document.querySelectorAll('#team > div li')].map((li) => Math.round(li.querySelector('img,[aria-hidden]').getBoundingClientRect().width)));
-  const btns = page.locator('#team > div li button[aria-expanded]');
+  const before = await page.evaluate(() => [...document.querySelectorAll('#team > div:not(#founder-more) li')].map((li) => Math.round(li.querySelector('img,[aria-hidden]').getBoundingClientRect().width)));
+  const btns = page.locator('#team > div:not(#founder-more) li button[aria-expanded]');
   check((await btns.count()) === 3 && (await btns.first().getAttribute('aria-expanded')) === 'false', `${w}: three chevrons, closed`);
   await btns.first().click();
-  const after = await page.evaluate(() => ({ open: document.querySelector('#team > div li button').getAttribute('aria-expanded'), shown: !document.getElementById(document.querySelector('#team > div li button').getAttribute('aria-controls')).hidden, w: [...document.querySelectorAll('#team > div li')].map((li) => Math.round(li.querySelector('img,[aria-hidden]').getBoundingClientRect().width)) }));
+  const after = await page.evaluate(() => ({ open: document.querySelector('#team > div:not(#founder-more) li button').getAttribute('aria-expanded'), shown: !document.getElementById(document.querySelector('#team > div:not(#founder-more) li button').getAttribute('aria-controls')).hidden, w: [...document.querySelectorAll('#team > div:not(#founder-more) li')].map((li) => Math.round(li.querySelector('img,[aria-hidden]').getBoundingClientRect().width)) }));
   check(after.open === 'true' && after.shown && after.w.join() === before.join(), `${w}: chevron opens the details, portraits keep their size`);
-  const t = await page.evaluate(() => document.querySelector('#team > div li button').getBoundingClientRect());
+  const t = await page.evaluate(() => document.querySelector('#team > div:not(#founder-more) li button').getBoundingClientRect());
   check(t.width >= 44 && t.height >= 44, `${w}: chevron is 44px`);
   await page.context().close();
 }
