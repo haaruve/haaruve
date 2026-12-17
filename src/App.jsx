@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Menu, X } from 'lucide-react'
+import { ChevronDown, Menu, X } from 'lucide-react'
 import Home from './Home.jsx'
 import useViewportVideo from './useOffscreenPause.js'
 import { AV1, SKIP } from './ui.js'
@@ -115,15 +115,19 @@ export default function App() {
         playsInline
       />
       {/* Autoplay refused (Low Power Mode, data savers): the wordmark poster stays, a still of the film, until the first touch. */}
-      {/* Eased shading: a little at the top for the nav, and a short fade at the bottom into the black page below. */}
+      {/* A little shading at the top for the nav. The film ends in a clean edge; nothing fades it into the page below. */}
       <div aria-hidden="true" className="scrim pointer-events-none absolute inset-x-0 top-0 h-[22%] [--a:.45] [--dir:to_top]" />
-      <div aria-hidden="true" className="scrim pointer-events-none absolute inset-x-0 bottom-0 h-[22%]" />
 
       <nav
-        className={`fixed inset-x-0 top-0 z-30 flex h-[72px] items-center justify-between px-6 transition-[background-color,backdrop-filter] duration-500 md:px-12 lg:px-16 ${
-          mobileMenuOpen ? 'bg-transparent' : solid ? 'bg-black/55 backdrop-blur-2xl backdrop-saturate-150' : 'bg-white/[0.04] backdrop-blur-md'
-        }`}
+        className="fixed inset-x-0 top-0 z-30 flex h-[72px] items-center justify-between px-6 md:px-12 lg:px-16"
       >
+        {/* The glass is its own layer, a little taller than the bar and masked to fade out, so the bar has no hard lower edge. */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-x-0 top-0 -z-10 h-[calc(100%+28px)] transition-[background-color,backdrop-filter,opacity] duration-500 [-webkit-mask-image:linear-gradient(to_bottom,#000_62%,transparent)] [mask-image:linear-gradient(to_bottom,#000_62%,transparent)] ${
+            mobileMenuOpen ? 'bg-transparent' : solid ? 'bg-black/55 backdrop-blur-2xl backdrop-saturate-150' : 'bg-white/[0.04] backdrop-blur-md'
+          }`}
+        />
         <a href="#about" className={`${SKIP} focus:left-6 focus:top-4 focus:z-10`}>
           Skip to content
         </a>
@@ -187,6 +191,13 @@ export default function App() {
 
       {/* A click or tap on the picture pauses it and starts it again; no words or symbols sit on the film. */}
       <div onClick={toggleVideo} className="relative z-10 h-full" />
+
+      {/* The invitation: the landing page is not the whole site. A plain link to the introduction, above the tap layer so a
+          tap here scrolls and never pauses the film. The chevron nods three times, then rests (CSS, none with reduced motion). */}
+      <a href="#about" className="absolute inset-x-0 bottom-0 z-20 mx-auto flex min-h-11 w-40 flex-col items-center gap-0.5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 text-[15px] font-medium tracking-[-0.01em] text-white/90 [text-shadow:0_1px_14px_rgb(0_0_0/.6)]">
+        Let’s Fly
+        <ChevronDown aria-hidden="true" size={20} strokeWidth={1.75} className="cue" />
+      </a>
 
       {/* Seen only when focused with the keyboard (WCAG 2.2.2: the looping film can be paused). */}
       <button

@@ -18,8 +18,7 @@ export const CONTACT = {
 
 // Copy and images come from the live HAARUVE site (haaruve-site/index.html and site.js).
 export const STORY = [
-  'We believe the best work comes from bringing different minds, disciplines and perspectives together. Writers, filmmakers, designers and artists gather around each project, bringing the right expertise to every stage of the process.',
-  'We work across film, branding, design and digital experiences, taking ideas from their earliest conception to final execution.',
+  'Based in Bengaluru, we develop stories, make films, build brands and create intelligent systems. With every idea, we challenge ourselves to go further and discover what’s possible. In Kannada, that spirit has a name: Haaruve - “I will fly.”',
 ]
 
 // Three numbers about impact, with no project or person named. 250M+, 500K+ and 15 years are the team's own figures.
@@ -50,9 +49,9 @@ export const BRANDS = [
 export const AREAS = [
   { key: 'films', title: 'Films', line: 'Docu · Fiction · Originals', file: 'card-films', widths: [480, 960, 1672], r: 1672 / 941, pos: 'object-[70%_50%]', alt: 'Close-up of an elephant in warm light and suspended dust',
     about: 'We are drawn to stories in all their forms. The extraordinary, the everyday, the untamed and the imagined. We develop and produce films across documentaries, fiction, wildlife, nature, culture, commercials and campaigns. From the initial idea and research to conceptualisation, scripting, writing, visual development and direction, we take stories from thought to screen.', work: '#reel' },
-  { key: 'branding', title: 'Brands and content', line: 'Campaigns · Brand Stories · Socials', file: 'card-brands', widths: [480, 721], r: 721 / 460, pos: 'object-[58%_45%]', alt: 'Road cyclist silhouetted against the setting sun',
+  { key: 'branding', title: 'Branding', line: 'Campaigns · Brand Stories · Socials', file: 'card-brands', widths: [480, 721], r: 721 / 460, pos: 'object-[58%_45%]', alt: 'Road cyclist silhouetted against the setting sun',
     about: 'Every great brand has a world of its own, and we help build it. We shape brand strategy, identity and communication, from naming, positioning and visual identity to guidelines and creative direction. We also make pitch decks, campaigns, digital content and social strategy that give a brand a distinct voice.', work: '#reel' },
-  { key: 'ai', title: 'AI and creative tech', line: 'Agentic · Generative · Automation', file: 'card-prism', widths: [480, 768], r: 768 / 512, pos: 'object-[65%_50%]', alt: 'A glass prism on a dark surface, splitting light into colour',
+  { key: 'ai', title: 'AI', line: 'Agentic · Automation', file: 'card-prism', widths: [480, 768], r: 768 / 512, pos: 'object-[65%_50%]', alt: 'A glass prism on a dark surface, splitting light into colour',
     about: 'We bring the latest in AI and creative technology into how ideas are developed and executed. We integrate the right tools into each project, building AI-assisted workflows, custom systems and automation across production. From visual development to technical experimentation, we pair creative thinking with technical capability.', work: '#reel' },
   { key: 'production', title: 'Production', line: 'Crew · Field · Post', file: 'card-light', widths: [480, 960, 1672], r: 1672 / 941, pos: 'object-[74%_50%]', alt: 'A film light with open barn doors throwing a warm beam through drifting dust',
     about: 'We take care of everything it takes to bring a project to life. Our production team handles end-to-end execution across films, commercials, campaigns and branded content: budgeting, scheduling, locations, casting, crew, equipment and logistics. From small independent shoots to large productions, we manage people and timelines from planning to final delivery.', work: '#reel' },
@@ -139,7 +138,7 @@ export const MORE = [
 // are the originals, shown in black and white with colour on hover; pos keeps each face in the 4:5 frame.
 export const TEAM = [
   { name: 'Ankith JK', img: 'team-ankith', width: 852, pos: 'object-[62%_50%]',
-    bio: 'An associate director, field producer, cinematographer and editor, he takes films from first idea to final cut. His practice is driven by visual storytelling, narrative craft, music and sound.', craft: ['Production', 'Direction', 'Specialist Cinematography'], links: [['LinkedIn', 'https://in.linkedin.com/in/ankithjk'], ['Instagram', 'https://www.instagram.com/ankithjk'], ['IMDb', 'https://www.imdb.com/name/nm7529710/']] },
+    bio: 'An associate director, field producer, cinematographer and editor, he takes films from first idea to final cut. His practice is driven by visual storytelling, narrative craft, music and sound.', craft: ['Production', 'Direction', 'Specialist Cinematography'], links: [['LinkedIn', 'https://in.linkedin.com/in/ankithjk'], ['Instagram', 'https://www.instagram.com/ankithjk']] },
   { name: 'Akshay Pai', img: 'team-akshay', width: 976, sat: 0.9, /* hover colour: the supplied photo at 90 percent (cut 10 percent from 1, 15 Dec 2026); the others sit at .85 */
     bio: 'As Studio Head, he leads post-production and technology across our films. His practice spans editing, post-production supervision, systems architecture and AI integration.', craft: ['Creative Direction', 'Editor', 'Post Supervisor'], links: [['LinkedIn', 'https://www.linkedin.com/in/akshayjpai/'], ['Instagram', 'https://www.instagram.com/akshay_paii/'], ['Behance', 'https://www.behance.net/akshaypai3']] },
   { name: 'Aadya CG', img: 'team-aadya', width: 915, sat: 1.02, /* cropped a little closer; hover colour 20 percent richer than .85 (16 Dec 2026) */
@@ -161,4 +160,6 @@ export const ASSOCIATES = [
   { name: 'Ajaneesh Loknath', role: 'Music composer', img: 'assoc-ajaneesh', width: 408,
     line: 'Deeply grounded in faith, guided by peace, and passionate about motoring.',
     work: 'Ulidavaru Kandanthe · Kantara', award: 'State Film Award, Best Music Director' },
+  // Photograph and words to come: add img, width, line, work and it fills in with no other change.
+  { name: 'Kehaan', role: 'Artist' },
 ]

@@ -29,27 +29,10 @@ export const Head = ({ title, line, center, as: H = 'h2' }) => (
   </header>
 )
 
-// Words wrapped one by one so they can light up on scroll (see .story-word).
-const Lit = ({ text }) =>
-  text.split(' ').map((word, i) => (
-    <Fragment key={i}>
-      <span className="story-word">{word}</span>{' '}
-    </Fragment>
-  ))
-
 const Action = ({ cta, href }) => (
   <a href={href} className={`${BUTTON} mt-6`}>
     {cta} <ArrowRight size={16} />
   </a>
-)
-
-// Fades a picture into the black page above and below it, so scrolling never meets a hard edge. Eased (.scrim), and
-// about a fifth of the picture's height, so most of the photo keeps its own colour.
-const Seams = () => (
-  <>
-    <div aria-hidden="true" className="scrim pointer-events-none absolute inset-x-0 top-0 h-[clamp(2.5rem,10%,6rem)] [--dir:to_top]" />
-    <div aria-hidden="true" className="scrim pointer-events-none absolute inset-x-0 bottom-0 h-[clamp(2.5rem,10%,6rem)]" />
-  </>
 )
 
 // A few real-looking fireflies: [left %, top %, size px, wander s, wander delay, glow s, glow delay, then three waypoints
@@ -108,7 +91,6 @@ function Interlude({ img, srcSet, sizes, tall, alt, pos = '', box, shade = [], t
             <img src={src(img)} srcSet={srcSet} sizes={sizes} alt={alt} loading="lazy" className="push absolute inset-0 h-full w-full object-cover object-left" />
           </picture>
           <div aria-hidden="true" className="scrim pointer-events-none absolute inset-0 hidden [--a:.9] [--dir:to_right] [--s:36%] [--e:76%] landscape:block [@media(min-width:1700px)_and_(orientation:landscape)]:[--s:30%] [@media(min-width:1700px)_and_(orientation:landscape)]:[--e:64%]" />
-          <Seams />
         </div>
         <div className="relative px-6 pb-16 pt-6 sm:px-12 landscape:absolute landscape:inset-y-0 landscape:right-0 landscape:flex landscape:w-[min(46%,34rem)] landscape:flex-col landscape:justify-center landscape:px-0 landscape:pb-0 landscape:pr-8 lg:pr-[80px] [@media(min-width:1700px)_and_(orientation:landscape)]:left-[calc(67.5%-12.5rem)] [@media(min-width:1700px)_and_(orientation:landscape)]:right-auto [@media(min-width:1700px)_and_(orientation:landscape)]:pr-0">
           <div>{words}</div>
@@ -122,8 +104,7 @@ function Interlude({ img, srcSet, sizes, tall, alt, pos = '', box, shade = [], t
     return (
       <section className="relative h-[100svh] min-h-[560px] overflow-hidden bg-black">
         <div className="absolute inset-0 origin-top scale-[1.04] landscape:scale-[1.04]">{picture}</div>
-        {/* A long, light fade from the logo ribbon above into the sky, and a deeper one under the words at the bottom. */}
-        <div aria-hidden="true" className="scrim pointer-events-none absolute inset-x-0 top-0 h-[clamp(5rem,26%,12rem)] [--a:1] [--dir:to_top]" />
+        {/* A deeper shade under the words at the bottom, for reading them. The top meets the page in a clean edge. */}
         <div aria-hidden="true" className="scrim pointer-events-none absolute inset-x-0 bottom-0 h-[34%] [--a:.85]" />
         <div className="relative flex h-full flex-col items-center justify-end px-4 pb-[max(6.5rem,17svh)] text-center">
           <h2 className="story-rise text-balance whitespace-nowrap word-gap text-[clamp(1.5rem,min(8.2vw,6.5svh),5.75rem)] font-semibold leading-[1.02] tracking-[-0.035em] sm:portrait:text-[min(6.5vw,5svh)]">{title}</h2>
@@ -135,7 +116,6 @@ function Interlude({ img, srcSet, sizes, tall, alt, pos = '', box, shade = [], t
     <section className="relative h-[100svh] min-h-[600px] overflow-hidden bg-black">
       {picture}
       {shades}
-      <Seams />
       {sparks && <Pool />}
       <div className={`relative flex h-full flex-col px-6 ${box}`}>
         {/* One block, so the title and the words under it share a left edge wherever the box sits. */}
@@ -176,8 +156,7 @@ function Vision({ onPlay }) {
           <source media="(orientation: portrait)" type="image/webp" srcSet={sizesOf('frame-tall', [480, 750, 941, 1440, 1882])} sizes="max(100vw, 47svh)" />
           <img src={src('frame-wide-1672')} srcSet={sizesOf('frame-wide', [640, 1100, 1672, 2560, 3344])} sizes="100vw" alt="Children watching a sea turtle swim across the curved screen at the Museum of Solutions" width="1672" height="941" loading="lazy" className="aspect-video w-full object-cover object-[44%_50%] portrait:aspect-auto portrait:h-full portrait:object-[58%_72%] wide:aspect-auto wide:h-full" />
         </picture>
-        <Seams />
-        <div aria-hidden="true" className="scrim absolute inset-0 hidden [--a:.7] [--dir:to_top_left] [--s:48%] wide:block" />
+          <div aria-hidden="true" className="scrim absolute inset-0 hidden [--a:.7] [--dir:to_top_left] [--s:48%] wide:block" />
       </figure>
     </section>
   )
@@ -612,7 +591,6 @@ function Player({ video, onClose }) {
 export default function Sections() {
   const [video, setVideo] = useState(null)
   const [moreFilms, setMoreFilms] = useState(false)
-  const [lit, setLit] = useState(0) // the opened-out Horizon tile
   // "Watch the trailer" on Beyond the frame plays the same film as the Homecoming tile in Previous work.
   const playTrailer = () => {
     const film = FILMS.find((f) => f.title.startsWith('Homecoming'))
@@ -689,9 +667,7 @@ export default function Sections() {
           <h2 className="story-rise max-w-6xl text-balance md:max-w-none md:whitespace-nowrap text-[min(2.125rem,7.3vw)] font-semibold leading-[1.02] tracking-[-0.035em] md:text-[clamp(2.125rem,4.5vw,4.4rem)] short:text-[min(3.5rem,4.5vw)]">An independent <br className="md:hidden" />creative collective</h2>
           <div className="mt-9 max-w-2xl space-y-4 text-balance text-[1.0625rem] font-light md:font-extralight leading-[1.4] tracking-[-0.01em] text-white/85 md:mt-[clamp(2rem,5.5svh,4.5rem)] md:max-w-4xl md:space-y-[clamp(1rem,2.4svh,1.75rem)] md:text-[clamp(1.25rem,min(2.2vw,3.2svh),1.875rem)] md:leading-[1.38] short:mt-8">
             {STORY.map((text) => (
-              <p key={text}>
-                <Lit text={text} />
-              </p>
+              <p key={text}>{text}</p>
             ))}
           </div>
         </div>
@@ -709,24 +685,20 @@ export default function Sections() {
 
       <section id="horizon" className={`${SECTION} [@media(orientation:portrait)_and_(max-width:1100px)]:pb-10`}>
         <Head center title="Horizon to horizon" line="Diverse expertise. A shared vision. One studio built to deliver" />
-        {/* Two by two on phones and tablets; side by side on desktop, where one tile is opened out. */}
-        <div className="mt-16 grid grid-cols-2 gap-3 lg:flex lg:h-[clamp(360px,37vw,560px)]">
-          {AREAS.map((a, i) => (
-            <a
-              key={a.key}
-              href={`#explore-${a.key}`}
-              data-lit={lit === i}
-              onPointerEnter={() => setLit(i)}
-              onFocus={() => setLit(i)}
-              style={{ '--r': a.r }}
-              className="story-rise group relative block aspect-[2/3] overflow-hidden rounded-2xl sm:aspect-auto sm:h-[clamp(250px,43vw,400px)] lg:h-auto lg:min-w-0 lg:max-w-[calc(clamp(360px,37vw,560px)*var(--r))] lg:flex-1 lg:transition-[flex-grow] lg:duration-[550ms] lg:data-[lit=true]:flex-[7] motion-reduce:transition-none"
-            >
-              <img src={src(a.img)} srcSet={a.srcSet} sizes="(min-width: 1024px) min(70vw, 900px), 100vw" alt={a.alt} loading="lazy" className={`h-full w-full object-cover ${a.pos}`} />
-              <div className="scrim absolute inset-x-0 bottom-0 p-3 pt-14 [--a:.8] sm:p-5 sm:pt-16 md:p-6 md:pt-20 lg:group-data-[lit=false]:p-3 lg:group-data-[lit=false]:pt-16">
-                <h3 className="text-xl font-semibold tracking-tight sm:text-heading lg:group-data-[lit=false]:text-sm">{a.title}</h3>
-                <p className="mt-1 text-xs text-white/80 sm:text-[13px] lg:group-data-[lit=false]:hidden">{a.line}</p>
+        {/* Four equal tiles: two by two on phones and tablets, one row on desktop. Nothing resizes on hover or touch. */}
+        <div className="mt-16 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+          {AREAS.map((a) => (
+            <a key={a.key} href={`#explore-${a.key}`} className="story-rise group relative block aspect-[2/3] overflow-hidden rounded-2xl sm:aspect-auto sm:h-[clamp(250px,43vw,400px)] lg:h-[clamp(380px,32vw,540px)]">
+              <img src={src(a.img)} srcSet={a.srcSet} sizes="(min-width: 1024px) 25vw, 50vw" alt={a.alt} loading="lazy" className={`h-full w-full object-cover ${a.pos}`} />
+              <div className="scrim absolute inset-x-0 bottom-0 p-3 pt-14 [--a:.8] sm:p-5 sm:pt-16 md:p-6 md:pt-20">
+                <h3 className="text-xl font-semibold tracking-tight sm:text-heading">{a.title}</h3>
+                <p className="mt-1 text-xs text-white/80 sm:text-[13px]">
+                  {a.line.split(' · ').map((part, i) => (
+                    <span key={part} className="whitespace-nowrap">{i > 0 && ' · '}{part}</span>
+                  ))}
+                </p>
               </div>
-              <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur transition-colors duration-300 sm:right-4 sm:top-4 sm:h-9 sm:w-9 lg:group-data-[lit=true]:bg-white lg:group-data-[lit=true]:text-black lg:group-data-[lit=false]:hidden">
+              <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur sm:right-4 sm:top-4 sm:h-9 sm:w-9">
                 <Maximize2 size={15} />
               </span>
             </a>
@@ -738,7 +710,7 @@ export default function Sections() {
 
       <Shelf onPlay={setVideo} />
 
-      <section id="films" className={`${WRAP} pb-16 pt-24 md:pb-24 [@media(orientation:portrait)_and_(max-width:1100px)]:pb-10`}>
+      <section id="films" className={`${WRAP} pb-16 pt-10 md:pb-24 md:pt-12 [@media(orientation:portrait)_and_(max-width:1100px)]:pb-10`}>
         <Head center title="Previous work" line="Films our team has helped make." />
         <Reel />
         {/* Smaller than Our work, and about as wide as the reel above: 2 across on the narrowest phones (so the title and

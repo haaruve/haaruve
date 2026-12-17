@@ -102,6 +102,18 @@ body {
   #film-grid > article:nth-child(18) { animation-delay: 180ms; }
 }
 
+/* "Let's Fly": the chevron nods three times, a few pixels, then rests. Reduced motion: it simply sits there. */
+@media (prefers-reduced-motion: no-preference) {
+  .cue {
+    animation: cue 1.5s var(--ease-out, ease-in-out) 1.5s 3;
+  }
+}
+@keyframes cue {
+  50% {
+    transform: translateY(4px);
+  }
+}
+
 /* Gliding anchor jumps. */
 @media (prefers-reduced-motion: no-preference) {
   html {

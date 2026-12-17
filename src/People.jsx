@@ -19,7 +19,7 @@ const ICON = {
 }
 function Bubbles({ links }) {
   return (
-    <ul className="mt-2.5 flex items-center justify-center gap-1.5 sm:mt-4 sm:justify-start sm:gap-2.5">
+    <ul className="mt-2.5 flex items-center justify-center gap-1.5 sm:mt-4 sm:gap-2.5">
       {links.map(([name, href]) => {
         // IMDb is the same round bubble as the others, with the network's name in place of an icon.
         const imdb = name === 'IMDb'
@@ -75,8 +75,8 @@ function Founders() {
         {TEAM.map((p) => (
           <li key={p.name} className="group row-span-5 grid min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-subgrid">
             <Portrait person={p} colour sizes="(min-width: 1024px) 360px, (min-width: 640px) 220px, 120px" />
-            <h3 className="mt-3 text-center text-[15px] font-normal leading-tight sm:mt-5 sm:text-left sm:text-heading lg:mt-6">{p.name}</h3>
-            <p className="mt-1.5 hidden [overflow-wrap:anywhere] text-[13px] leading-relaxed text-white/55 sm:mt-2 sm:block">
+            <h3 className="mt-3 text-center text-[15px] font-normal leading-tight sm:mt-5 sm:text-heading lg:mt-6">{p.name}</h3>
+            <p className="mt-1.5 hidden text-center [overflow-wrap:anywhere] text-[13px] leading-relaxed text-white/55 sm:mt-2 sm:block">
               {p.craft.map((c, i) => (
                 <span key={c}>
                   {i > 0 && ' · '}
@@ -85,7 +85,7 @@ function Founders() {
               ))}
             </p>
             <Bubbles links={p.links} />
-            <p id={`bio-${p.img}`} className={`mt-4 text-pretty text-xs leading-snug text-white/80 sm:block sm:text-[15px] sm:leading-relaxed ${open ? '' : 'hidden'}`}>{p.bio}</p>
+            <p id={`bio-${p.img}`} className={`mx-auto mt-4 max-w-[34ch] text-balance text-center text-xs leading-snug text-white/80 sm:block sm:text-[15px] sm:leading-relaxed ${open ? '' : 'hidden'}`}>{p.bio}</p>
           </li>
         ))}
       </ul>
@@ -98,7 +98,36 @@ function Founders() {
   )
 }
 
-// Smaller than the founders: two across on phones, tablets and narrow windows; four in one row from 1024px. Portrait, name, role, one line, then the credits.
+// One associate: portrait, name, role and a chevron. The chevron opens the films, the award and the line in the flow of the
+// page; the tiles sit at the top of their row, so opening one never changes another's size. Someone with nothing to
+// say yet (no work, no line) has no chevron: add the words in content.js and it appears.
+function Associate({ a }) {
+  const [open, setOpen] = useState(false)
+  const id = `more-${a.name.toLowerCase().replace(/\W+/g, '-')}`
+  return (
+    <li className="min-w-0 text-center">
+      <div className="mx-auto w-full max-w-[7.5rem] sm:max-w-[11rem] lg:max-w-[13.5rem]">
+        <Portrait person={a} sizes="(min-width: 1024px) 216px, (min-width: 640px) 176px, 120px" />
+      </div>
+      <h3 className="mt-3 text-[15px] font-medium leading-tight sm:mt-4 sm:text-[1.125rem]">{a.name}</h3>
+      <p className="mt-1 text-[13px] text-white/60 sm:text-sm">{a.role}</p>
+      {(a.work || a.line) && (
+        <>
+          <button type="button" aria-expanded={open} aria-controls={id} aria-label={`${open ? 'Hide' : 'Show'} more about ${a.name}`} onClick={() => setOpen((o) => !o)} className="mx-auto mt-1 grid h-11 w-11 place-items-center rounded-full text-white/70 transition-colors duration-200 active:bg-white/15 [@media(hover:hover)]:hover:text-white">
+            <ChevronDown size={18} className={`transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
+          </button>
+          <div id={id} hidden={!open} className="mx-auto mt-1 max-w-[30ch] text-balance">
+            {a.work && <p className="text-[13px] font-medium leading-snug text-white/85 sm:text-[14px]">{a.work}</p>}
+            {a.award && <p className="mt-1 text-xs leading-snug text-white/60 sm:text-[13px]">{a.award}</p>}
+            {a.line && <p className="mt-3 text-xs leading-snug text-white/60 sm:text-[13px] sm:leading-relaxed">{a.line}</p>}
+          </div>
+        </>
+      )}
+    </li>
+  )
+}
+
+// Four across from 1024px; two by two on phones and tablets. Quieter and smaller than the founders.
 function Associates() {
   return (
     <div className="mx-auto mt-20 max-w-5xl border-t border-white/10 pt-16 sm:mt-28 sm:pt-20 lg:mt-32">
@@ -106,18 +135,8 @@ function Associates() {
         <h2 className="text-balance text-title">Our associates</h2>
         <p className={`mx-auto mt-4 max-w-md ${BODY} text-white/60`}>People whose work we admire, and always look forward to creating with.</p>
       </header>
-      <ul className="assoc mx-auto mt-12 grid max-w-2xl grid-cols-2 gap-x-4 gap-y-12 sm:mt-14 sm:gap-x-10 sm:gap-y-16 lg:max-w-4xl lg:grid-cols-3 lg:gap-x-10">
-        {ASSOCIATES.filter((a) => !a.hidden).map((a) => (
-          <li key={a.name} className="min-w-0">
-            <Portrait person={a} sizes="(min-width: 1024px) 300px, (min-width: 640px) 300px, 180px" />
-            {/* Three layers: the name with its role as one; the films and award; the line about them. */}
-            <h3 className="mt-4 text-[17px] font-medium leading-tight sm:mt-5 sm:text-[1.375rem]">{a.name}</h3>
-            <p className="mt-1 text-[13px] text-white/60 sm:text-sm">{a.role}</p>
-            <p className="mt-4 text-[13px] font-medium leading-snug text-white/85 sm:text-[15px]">{a.work}</p>
-            {a.award && <p className="mt-1 text-xs leading-snug text-white/60 sm:text-[13px]">{a.award}</p>}
-            <p className="mt-4 text-xs leading-snug text-white/55 sm:text-[13px] sm:leading-relaxed">{a.line}</p>
-          </li>
-        ))}
+      <ul className="mx-auto mt-12 grid max-w-2xl grid-cols-2 items-start gap-x-4 gap-y-10 sm:mt-14 sm:gap-x-10 lg:max-w-5xl lg:grid-cols-4 lg:gap-x-8">
+        {ASSOCIATES.filter((a) => !a.hidden).map((a) => <Associate key={a.name} a={a} />)}
       </ul>
     </div>
   )
