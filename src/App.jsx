@@ -115,17 +115,15 @@ export default function App() {
         playsInline
       />
       {/* Autoplay refused (Low Power Mode, data savers): the wordmark poster stays, a still of the film, until the first touch. */}
-      {/* A little shading at the top for the nav. The film ends in a clean edge; nothing fades it into the page below. */}
-      <div aria-hidden="true" className="scrim pointer-events-none absolute inset-x-0 top-0 h-[22%] [--a:.45] [--dir:to_top]" />
-
       <nav
         className="fixed inset-x-0 top-0 z-30 flex h-[72px] items-center justify-between px-6 md:px-12 lg:px-16"
       >
-        {/* The glass is its own layer, a little taller than the bar and masked to fade out, so the bar has no hard lower edge. */}
+        {/* The glass is its own layer, exactly the bar's height: a precise lower edge with a hairline, nothing darkening the film
+            below it (18 Dec refinement). Without backdrop-filter it falls back to a plain translucent black. */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-x-0 top-0 -z-10 h-[calc(100%+28px)] transition-[background-color,backdrop-filter,opacity] duration-500 [-webkit-mask-image:linear-gradient(to_bottom,#000_62%,transparent)] [mask-image:linear-gradient(to_bottom,#000_62%,transparent)] ${
-            mobileMenuOpen ? 'bg-transparent' : solid ? 'bg-black/55 backdrop-blur-2xl backdrop-saturate-150' : 'bg-white/[0.04] backdrop-blur-md'
+          className={`pointer-events-none absolute inset-x-0 top-0 -z-10 h-full border-b transition-[background-color,backdrop-filter,border-color] duration-500 [@supports_not_(backdrop-filter:blur(1px))]:bg-black/75 ${
+            mobileMenuOpen ? 'border-transparent bg-transparent' : solid ? 'border-white/10 bg-black/55 backdrop-blur-xl backdrop-saturate-[1.15]' : 'border-white/[0.08] bg-black/20 backdrop-blur-md'
           }`}
         />
         <a href="#about" className={`${SKIP} focus:left-6 focus:top-4 focus:z-10`}>
@@ -204,7 +202,7 @@ export default function App() {
             <span key={w} className={i ? "relative ml-3.5 pl-3.5 before:absolute before:left-0 before:top-1/2 before:h-3 before:w-px before:-translate-y-1/2 before:bg-white/45 before:content-['']" : ''}>{w}</span>
           ))}
         </p>
-        <a href="#about" aria-label="Let’s Fly: scroll to the introduction" className="pointer-events-auto inline-flex h-12 items-center gap-2 rounded-full bg-white/[0.12] pl-6 pr-4 text-base font-semibold tracking-[-0.01em] text-white shadow-[0_8px_32px_rgb(0_0_0/.35)] ring-1 ring-inset ring-white/30 backdrop-blur-xl backdrop-saturate-150 transition-colors duration-300 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+        <a href="#about" aria-label="Let’s Fly: scroll to the introduction" className="pointer-events-auto inline-flex h-[var(--cta-h)] items-center gap-2 rounded-full bg-white/[0.12] pl-6 pr-4 text-base font-semibold tracking-[-0.01em] text-white shadow-[0_8px_32px_rgb(0_0_0/.35)] ring-1 ring-inset ring-white/30 backdrop-blur-xl backdrop-saturate-150 transition-colors duration-300 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
           Let’s Fly
           <ChevronDown aria-hidden="true" size={20} strokeWidth={2} className="cue" />
         </a>

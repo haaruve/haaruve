@@ -16,10 +16,10 @@ let lastScroll = 0
 if (PEEK) addEventListener('scroll', () => (lastScroll = performance.now()), { passive: true })
 
 // The numbers band and the logo strip under it are the same height.
-const BAND = 'flex h-[5.7rem] items-center md:h-[9.3rem] short:h-[7.5rem]'
-// The logo ribbon is a quarter shorter than the numbers band on tablets and desktops. On phones it is taller, so the
-// logos have room to breathe; the space comes out of the empty area around the story, not from extra page height.
-const RIBBON = 'flex h-[7.8rem] items-center md:h-[6.975rem] short:h-[5.625rem]'
+const BAND = 'flex h-[5.75rem] items-center md:h-[8.25rem] short:h-[6.5rem]'
+// The numbers and the logos are one credibility statement: the same height (92px phones, 132px desktops), one dark ground,
+// one hairline between them.
+const RIBBON = BAND
 
 // Every section opens the same way: the title with one short line under it, centred or to the left.
 export const Head = ({ title, line, center, as: H = 'h2' }) => (
@@ -453,8 +453,8 @@ function Reel() {
       className="group relative mx-auto mt-8 block aspect-video w-full max-w-5xl scroll-mt-[5.5rem] overflow-hidden rounded-2xl bg-neutral-900 ring-1 ring-white/10 md:mt-10"
     >
       <video ref={video} tabIndex={-1} src={AV1 ? 'assets/reel.av1.mp4' : 'assets/reel.mp4'} poster="assets/reel-poster.jpg" muted loop playsInline preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} className="h-full w-full object-cover" />
-      <span className={`absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white ring-1 ring-white/30 backdrop-blur-md transition-opacity duration-300 ${playing ? 'opacity-0 group-focus-visible:opacity-100' : ''}`}>
-        {playing ? <Pause size={22} fill="currentColor" /> : <Play size={22} className="ml-1" fill="currentColor" />}
+      <span className={`absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/45 text-white ring-1 ring-white/30 backdrop-blur-sm transition-opacity duration-300 before:absolute before:-inset-1.5 before:content-[''] lg:bottom-auto lg:left-1/2 lg:right-auto lg:top-1/2 lg:h-16 lg:w-16 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:backdrop-blur-md lg:before:hidden ${playing ? 'opacity-0 group-focus-visible:opacity-100' : ''}`}>
+        {playing ? <Pause className="h-3.5 w-3.5 lg:h-[22px] lg:w-[22px]" fill="currentColor" /> : <Play className="ml-0.5 h-3.5 w-3.5 lg:ml-1 lg:h-[22px] lg:w-[22px]" fill="currentColor" />}
       </span>
     </button>
   )
@@ -674,12 +674,13 @@ export default function Sections() {
           </div>
         </div>
 
-        <div className={`${BAND} overflow-x-clip bg-[#161617] px-4 text-center text-[#f5f5f7] md:px-12`}>
-          <Stats />
-        </div>
-
-        <div aria-label="Brands we have worked with" role="group" className={`${RIBBON} bg-black [&>*]:w-full`}>
-          <LogoRow brands={BRANDS} />
+        <div className="bg-[#111112]">
+          <div className={`${BAND} overflow-x-clip px-4 text-center text-[#f5f5f7] md:px-12`}>
+            <Stats />
+          </div>
+          <div aria-label="Brands we have worked with" role="group" className={`${RIBBON} border-t border-white/10 [&>*]:w-full`}>
+            <LogoRow brands={BRANDS} />
+          </div>
         </div>
       </section>
 

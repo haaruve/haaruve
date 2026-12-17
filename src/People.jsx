@@ -17,9 +17,9 @@ const ICON = {
     </>
   ),
 }
-function Bubbles({ links }) {
+function Bubbles({ links, className = '' }) {
   return (
-    <ul className="mt-2.5 flex items-center justify-center gap-1.5 sm:mt-4 sm:gap-2.5">
+    <ul className={`flex items-center gap-2.5 ${className}`}>
       {links.map(([name, href]) => {
         // IMDb is the same round bubble as the others, with the network's name in place of an icon.
         const imdb = name === 'IMDb'
@@ -64,37 +64,40 @@ function Portrait({ person, sizes, colour }) {
   )
 }
 
-// Three across on every screen, phones included, with name, links and paragraph level across all three. Desktop and
-// tablets: name, craft, the round links, then the paragraph. Phones: the columns are too narrow for the crafts and
-// paragraphs, so the links stand under each name and one arrow opens all three paragraphs together.
-function Founders() {
+// From 768px: three across, name, craft, paragraph, then the round links under the paragraph, all level across the three.
+// Below 768px (phones and small tablets) three narrow columns would squeeze the words, so each founder is one stacked
+// editorial row: portrait left, name and craft right, and an arrow that opens that founder's paragraph and links
+// underneath. One founder opens at a time in the flow of the page; nothing else moves.
+function Founder({ p }) {
   const [open, setOpen] = useState(false)
   return (
-    <>
-      <ul className="mx-auto mt-12 grid max-w-6xl grid-cols-3 gap-x-2 sm:mt-16 sm:gap-x-6 lg:mt-[4.5rem] lg:gap-x-12">
-        {TEAM.map((p) => (
-          <li key={p.name} className="group row-span-5 grid min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-subgrid">
-            <Portrait person={p} colour sizes="(min-width: 1024px) 360px, (min-width: 640px) 220px, 120px" />
-            <h3 className="mt-3 text-center text-[15px] font-normal leading-tight sm:mt-5 sm:text-heading lg:mt-6">{p.name}</h3>
-            <p className="mt-1.5 hidden text-center [overflow-wrap:anywhere] text-[13px] leading-relaxed text-white/55 sm:mt-2 sm:block">
-              {p.craft.map((c, i) => (
-                <span key={c}>
-                  {i > 0 && ' · '}
-                  {c}
-                </span>
-              ))}
-            </p>
-            <Bubbles links={p.links} />
-            <p id={`bio-${p.img}`} className={`mx-auto mt-4 max-w-[34ch] text-balance text-center text-xs leading-snug text-white/80 sm:block sm:text-[15px] sm:leading-relaxed ${open ? '' : 'hidden'}`}>{p.bio}</p>
-          </li>
-        ))}
-      </ul>
-      <div className="mt-3 flex justify-center sm:hidden">
-        <button type="button" aria-expanded={open} aria-controls={TEAM.map((p) => `bio-${p.img}`).join(' ')} aria-label={open ? 'Show less about the founders' : 'Show more about the founders'} onClick={() => setOpen((o) => !o)} className="grid h-11 w-11 place-items-center rounded-full text-white/80 ring-1 ring-inset ring-white/20 transition-colors duration-300 active:bg-white active:text-black">
-          <ChevronDown size={18} className={`transition-transform duration-300 ${open ? 'rotate-180' : ''}`} />
-        </button>
+    <li className={`group grid min-w-0 grid-cols-[5.75rem_minmax(0,1fr)] gap-x-4 border-b border-white/10 pb-6 last:border-0 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-x-6 md:row-span-5 md:grid-cols-[minmax(0,1fr)] md:grid-rows-subgrid md:gap-x-0 md:border-0 md:pb-0`}>
+      <div className="row-span-3 md:row-span-1">
+        <Portrait person={p} colour sizes="(min-width: 1024px) 360px, (min-width: 768px) 220px, 128px" />
       </div>
-    </>
+      <h3 className="text-left text-lg font-normal leading-tight md:mt-5 md:text-center md:text-heading lg:mt-6">{p.name}</h3>
+      <p className="mt-1.5 text-left [overflow-wrap:anywhere] text-[13px] leading-relaxed text-white/55 md:mt-2 md:text-center">
+        {p.craft.map((c, i) => (
+          <span key={c}>
+            {i > 0 && ' · '}
+            {c}
+          </span>
+        ))}
+      </p>
+      <button type="button" aria-expanded={open} aria-controls={`bio-${p.img}`} onClick={() => setOpen((o) => !o)} className="-ml-3 mt-1 inline-flex h-11 items-center gap-1 self-start justify-self-start rounded-full px-3 text-[13px] text-white/70 transition-colors duration-300 hover:text-white md:hidden">
+        {open ? 'Less' : 'About'}
+        <ChevronDown aria-hidden="true" size={16} className={`transition-transform duration-300 ${open ? 'rotate-180' : ''}`} />
+      </button>
+      <p id={`bio-${p.img}`} className={`col-span-2 mt-4 max-w-[60ch] text-pretty text-left text-[15px] leading-relaxed text-white/80 md:col-span-1 md:mx-auto md:block md:max-w-[34ch] md:text-balance md:text-center ${open ? '' : 'hidden'}`}>{p.bio}</p>
+      <Bubbles links={p.links} className={`col-span-2 mt-4 justify-start md:col-span-1 md:mt-5 md:justify-center ${open ? '' : 'max-md:hidden'}`} />
+    </li>
+  )
+}
+function Founders() {
+  return (
+    <ul className="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-y-6 sm:mt-14 md:mt-16 md:grid-cols-3 md:gap-x-6 md:gap-y-0 lg:mt-[4.5rem] lg:gap-x-12">
+      {TEAM.map((p) => <Founder key={p.name} p={p} />)}
+    </ul>
   )
 }
 

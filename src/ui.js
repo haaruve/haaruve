@@ -13,6 +13,6 @@ export const SECTION = `${WRAP} pb-16 pt-20 md:py-24`
 // The line under a title.
 export const BODY = 'text-balance text-base leading-normal md:text-[17px]'
 // The main action: a white pill.
-export const BUTTON = 'inline-flex h-11 items-center gap-2 rounded-full bg-white px-6 text-sm font-medium text-black transition-transform duration-300 hover:scale-105'
+export const BUTTON = 'inline-flex h-[var(--cta-h)] items-center gap-2 rounded-full bg-white px-[calc(var(--cta-h)*0.55)] text-[clamp(0.875rem,0.8rem+0.25vw,1rem)] font-medium text-black transition-transform duration-300 hover:scale-105'
 // Hidden until a keyboard reaches it.
 export const SKIP = 'sr-only rounded-full bg-white text-sm font-medium text-black focus:not-sr-only focus:absolute focus:px-4 focus:py-2'

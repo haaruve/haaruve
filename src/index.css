@@ -39,6 +39,11 @@ video::-webkit-media-controls-start-playback-button {
 /* Eased fade to black. Opacity follows an ease-in-out curve instead of a straight line, so neither end of the fade shows
    as a band and the picture keeps its own colour for longer. --dir: direction (dark end last), --a: darkest opacity,
    --s / --e: where along the direction the fade starts and ends (after --e it stays dark). */
+:root {
+  /* One size for every call-to-action pill: 44px on a phone (the touch minimum), growing to 56px on large screens. */
+  --cta-h: clamp(2.75rem, 2.4rem + 0.9vw, 3.5rem);
+}
+
 .scrim {
   background-image: linear-gradient(
     var(--dir, to bottom),
