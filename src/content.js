@@ -17,9 +17,13 @@ export const CONTACT = {
 }
 
 // Copy and images come from the live HAARUVE site (haaruve-site/index.html and site.js).
+// The About page (17 Dec 2026, owner's copy): headline, two lines of story, and the closing line set larger.
+export const HEADLINE = ['Born in Bengaluru.', 'Made for a world without limits.']
 export const STORY = [
-  'Based in Bengaluru, we develop stories, make films, build brands and create intelligent systems. With every idea, we challenge ourselves to go further and discover what’s possible. In Kannada, that spirit has a name: Haaruve - “I will fly.”',
+  'We tell stories, make films, build brands and create intelligent systems. Everything we do begins with a simple belief: there’s never a limit to how far an idea can fly.',
+  'In Kannada, that belief has a name.',
 ]
+export const SIGN = 'Haaruve. I will fly.'
 
 // Three numbers about impact, with no project or person named. 250M+, 500K+ and 15 years are the team's own figures.
 // Split into figure, unit and plus so each can be set apart; sr is what a screen reader says.

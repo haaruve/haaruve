@@ -194,16 +194,21 @@ export default function App() {
 
       {/* The invitation: the landing page is not the whole site. A plain link to the introduction, above the tap layer so a
           tap here scrolls and never pauses the film. The chevron nods three times, then rests (CSS, none with reduced motion). */}
-      {/* Frosted glass behind the two lines, the nav's material: blur settles the film's detail, a faint tint holds contrast when the bird's tail passes. Feathered all round, so it has no edge. */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-10 mx-auto h-44 w-80 max-w-full bg-black/30 backdrop-blur-md [-webkit-mask-image:radial-gradient(ellipse_closest-side,#000_35%,transparent)] [mask-image:radial-gradient(ellipse_closest-side,#000_35%,transparent)]" />
-      {/* What the studio does, in its own tile names. Quiet, above the invitation, with the same local shade for contrast. */}
-      <p className="pointer-events-none absolute inset-x-0 bottom-[calc(max(1rem,env(safe-area-inset-bottom))+4.5rem)] z-20 px-6 text-center text-[13px] font-normal tracking-[0.01em] text-white [text-shadow:0_1px_14px_rgb(0_0_0/.75)] sm:text-sm">
-        Films · Branding · AI · Production
-      </p>
-      <a href="#about" aria-label="Let’s Fly: scroll to the introduction" className="absolute inset-x-0 bottom-0 z-20 mx-auto flex min-h-11 w-40 flex-col items-center gap-0.5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 text-[15px] font-medium tracking-[-0.01em] text-white [text-shadow:0_1px_14px_rgb(0_0_0/.7)]">
-        Let’s Fly
-        <ChevronDown aria-hidden="true" size={20} strokeWidth={1.75} className="cue" />
-      </a>
+      {/* The landing cue (17 Dec 2026): what the studio does, as a quiet line with hairline dividers, over one frosted-glass
+          pill, the nav's material, so it reads as a button on any frame of the film and needs no dark patch. The wrapper
+          lets taps through; only the pill takes them, so a tap scrolls and never pauses the film. The chevron nods three
+          times, then rests (CSS, none with reduced motion). */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-col items-center gap-4 px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+        <p className="flex items-center text-[13px] font-medium tracking-[0.02em] text-white [text-shadow:0_1px_14px_rgb(0_0_0/.8),0_0_3px_rgb(0_0_0/.4)] sm:text-sm">
+          {['Films', 'Branding', 'AI', 'Production'].map((w, i) => (
+            <span key={w} className={i ? "relative ml-3.5 pl-3.5 before:absolute before:left-0 before:top-1/2 before:h-3 before:w-px before:-translate-y-1/2 before:bg-white/45 before:content-['']" : ''}>{w}</span>
+          ))}
+        </p>
+        <a href="#about" aria-label="Let’s Fly: scroll to the introduction" className="pointer-events-auto inline-flex h-12 items-center gap-2 rounded-full bg-white/[0.12] pl-6 pr-4 text-base font-semibold tracking-[-0.01em] text-white shadow-[0_8px_32px_rgb(0_0_0/.35)] ring-1 ring-inset ring-white/30 backdrop-blur-xl backdrop-saturate-150 transition-colors duration-300 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+          Let’s Fly
+          <ChevronDown aria-hidden="true" size={20} strokeWidth={2} className="cue" />
+        </a>
+      </div>
 
       {/* Seen only when focused with the keyboard (WCAG 2.2.2: the looping film can be paused). */}
       <button
