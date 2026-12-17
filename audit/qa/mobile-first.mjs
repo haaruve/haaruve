@@ -38,7 +38,7 @@ for (const [w, h, touch] of [[320, 568, true], [390, 844, true], [768, 1024, tru
   await page.evaluate(() => document.querySelector('#team h2 + *, #team > div h2').scrollIntoView({ behavior: 'instant' }));
   const before = await page.evaluate(() => [...document.querySelectorAll('#team > div:not(#founder-more) li')].map((li) => Math.round(li.querySelector('img,[aria-hidden]').getBoundingClientRect().width)));
   const btns = page.locator('#team > div:not(#founder-more) li button[aria-expanded]');
-  check((await btns.count()) === 3 && (await btns.first().getAttribute('aria-expanded')) === 'false', `${w}: three chevrons, closed`);
+  check((await btns.count()) === 4 && (await btns.first().getAttribute('aria-expanded')) === 'false', `${w}: four chevrons (Kehaan too), closed`);
   await btns.first().click();
   const after = await page.evaluate(() => ({ open: document.querySelector('#team > div:not(#founder-more) li button').getAttribute('aria-expanded'), shown: !document.getElementById(document.querySelector('#team > div:not(#founder-more) li button').getAttribute('aria-controls')).hidden, w: [...document.querySelectorAll('#team > div:not(#founder-more) li')].map((li) => Math.round(li.querySelector('img,[aria-hidden]').getBoundingClientRect().width)) }));
   check(after.open === 'true' && after.shown && after.w.join() === before.join(), `${w}: chevron opens the details, portraits keep their size`);

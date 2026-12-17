@@ -168,6 +168,9 @@ export const ASSOCIATES = [
   { name: 'Ajaneesh Loknath', role: 'Music composer', img: 'assoc-ajaneesh', width: 408,
     line: 'Deeply grounded in faith, guided by peace, and passionate about motoring.',
     work: 'Ulidavaru Kandanthe · Kantara', award: 'State Film Award, Best Music Director' },
-  // Photograph and words to come: add img, width, line, work and it fills in with no other change.
-  { name: 'Kehaan', role: 'Artist' },
+  // From his LinkedIn profile (owner's screenshots, 17 Dec 2026): photo cropped inside the profile ring, no "open to work".
+  // The source is 499x412, so this is a 200x250 crop at 2x: a larger original would be sharper.
+  { name: 'Kehaan Saraiya', role: 'Artist', img: 'assoc-kehaan', width: 400,
+    line: 'An industrial designer and artist, bringing craft, product design and art together.',
+    work: 'Killer Soup on Netflix · SARJAA', award: 'PETA Vegan Fashion Award' },
 ]

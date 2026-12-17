@@ -69,7 +69,7 @@ for (const [w, h] of SIZES) {
   // Three founders side by side at every width (owner, 17 Dec evening). Equal portraits throughout.
   check(m.team === 3 && m.teamRows === 1 && m.portraits === 1, `${w}×${h} three founders side by side at every width, equal portraits`, `${m.team}, rows ${m.teamRows}, sizes ${m.portraits}`);
   check(m.teamOrder === 'Ankith JK|Akshay Pai|Aadya CG' && m.ankith.includes('Production · Direction · Specialist Cinematography') && m.ankith.includes('field producer'), `${w}×${h} team order Ankith, Akshay, Aadya, Ankith's craft and bio his own`, m.teamOrder);
-  check(m.assoc === 'Pratheek Shetty:Filmmaker|Sudeep Elamon:Filmmaker|Ajaneesh Loknath:Music composer|Kehaan:Artist' && !m.madrasi, `${w}×${h} associates' roles, Nithya hidden, Madharaasi removed`, m.assoc);
+  check(m.assoc === 'Pratheek Shetty:Filmmaker|Sudeep Elamon:Filmmaker|Ajaneesh Loknath:Music composer|Kehaan Saraiya:Artist' && !m.madrasi, `${w}×${h} associates' roles, Nithya hidden, Madharaasi removed`, m.assoc);
   check(m.dashes === 0, `${w}×${h} no long dash in the page text`, `${m.dashes}`);
   check(m.associates === 4 && m.perRow === (w >= 1024 ? 4 : 2), `${w}×${h} four associates (Nithya hidden), four a row from 1024px, two below`, `${m.associates}, ${m.perRow} a row`);
   check(m.captions, `${w}×${h} Our work categories on one line`);
