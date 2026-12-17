@@ -382,3 +382,5 @@ Rounded chapter reveal at hero-About and About-Epic worlds (`--chapter-r`), logo
 Founders three across at every width with one tap-open panel on phones (owner); dead `max-md:` classes replaced (raw screens disable max-* variants); Previous work: Sharavati/Emids and Homecoming/Airaa swapped, four rows open per width. New `audit/qa/devices.mjs` (8 real phone profiles). All suites pass in Chrome, WebKit and Firefox. iOS Simulator unavailable (no Xcode). Kehaan waits for LinkedIn sign-in.
 
 17 Dec 2026 (late) - Kehaan Saraiya added from his LinkedIn (owner screenshots): photo cropped inside the profile ring, outside corners filled white, highlights eased to sit with the other associates; role stays Artist; work Killer Soup on Netflix and SARJAA; PETA Vegan Fashion Award. Source is 499x412, so the portrait is a 2x resize of a 232x290 crop.
+
+17 Dec 2026 (late) - Rooting for Roona: new owner poster (1024x1536) exported as p-roona.webp 720x1080 (53 KB) and p-roona-360.webp (20 KB); old pair kept in media-source/replaced/roona-before/. Indiverse poster still to come.
