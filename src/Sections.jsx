@@ -4,7 +4,7 @@ import { siWhatsapp } from 'simple-icons'
 import Carousel from './Carousel.jsx'
 import People from './People.jsx'
 import useViewportVideo from './useOffscreenPause.js'
-import { AREAS, BRANDS, CONTACT, FILMS, FILMS_SHOWN, HEADLINE, INTERLUDES, MORE, SIGN, STATS, STORY, WORK, sizesOf, src } from './content.js'
+import { AREAS, BRANDS, CONTACT, FILMS, FILMS_SHOWN, INTERLUDES, MORE, STATS, STORY, WORK, sizesOf, src } from './content.js'
 import { AV1, BODY, BUTTON, REDUCED, SECTION, SKIP, WRAP } from './ui.js'
 
 // Inside a frame (a shared preview) players can't be embedded, so videos open on YouTube or Vimeo instead.
@@ -663,15 +663,11 @@ export default function Sections() {
         {/* Title and story are centred together in the space between the nav (72px) and the numbers, sitting a touch
             above the middle (the extra bottom padding), so the space above the title and below the text match. */}
         <div className="flex flex-1 flex-col items-center justify-center px-6 pb-[calc(2rem+4svh)] pt-[calc(72px+1rem)] text-center md:bg-[radial-gradient(ellipse_62%_46%_at_50%_46%,rgb(255_255_255/.055),transparent_72%)] md:px-12">
-          {/* The headline is the first sentence pair, one sentence a line. Type is sized up so the words fill the page. */}
-          <h2 className="story-rise text-balance text-[min(2.6rem,9.4vw)] font-semibold leading-[1.05] tracking-[-0.035em] md:text-[clamp(2.4rem,max(4.4vw,4.2svh),4.4rem)] short:text-[min(3.5rem,4.4vw)]">
-            {HEADLINE.map((t) => <span key={t} className="block md:whitespace-nowrap">{t} </span>)}
-          </h2>
-          <div className="mt-8 max-w-2xl space-y-5 text-balance text-[1.25rem] font-light leading-[1.4] tracking-[-0.01em] text-white/85 md:mt-[clamp(2rem,5.5svh,4.5rem)] md:max-w-4xl md:space-y-[clamp(1.25rem,3svh,2rem)] md:text-[clamp(1.35rem,min(max(2.3vw,2.2svh),3.4svh),2rem)] md:font-extralight md:leading-[1.38] short:mt-8">
-            {STORY.map((text) => (
-              <p key={text}>{text}</p>
+          <h2 className="story-rise max-w-6xl text-balance md:max-w-none md:whitespace-nowrap text-[min(2.125rem,7.3vw)] font-semibold leading-[1.02] tracking-[-0.035em] md:text-[clamp(2.125rem,max(4.5vw,3.6svh),4.4rem)] short:text-[min(3.5rem,4.5vw)]">An independent <br className="md:hidden" />creative collective</h2>
+          <div className="mt-9 max-w-2xl space-y-4 text-balance text-[1.0625rem] font-light md:font-extralight leading-[1.4] tracking-[-0.01em] text-white/85 md:mt-[clamp(2rem,5.5svh,4.5rem)] md:max-w-4xl md:space-y-[clamp(1rem,2.4svh,1.75rem)] md:text-[clamp(1.25rem,min(max(2.2vw,2.1svh),3.2svh),1.875rem)] md:leading-[1.38] short:mt-8">
+            {STORY.map((text, i) => (
+              <p key={text} className={i === STORY.length - 1 ? 'font-semibold text-white' : undefined}>{text}</p>
             ))}
-            <p className="pt-2 text-[clamp(1.75rem,7vw,2.25rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-white md:pt-4 md:text-[clamp(1.9rem,max(3.2vw,3.4svh),3.2rem)]">{SIGN}</p>
           </div>
         </div>
 
