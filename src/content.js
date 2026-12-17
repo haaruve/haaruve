@@ -83,8 +83,7 @@ export const INTERLUDES = {
   next: {
     img: 'fireflies-2048', srcSet: sizesOf('fireflies', [1200, 2048]), sizes: '(max-aspect-ratio: 16/9) 180vh, 100vw',
     alt: 'A tree lit by thousands of fireflies against a deep blue night', pos: 'object-[50%_40%]', sparks: true,
-    // The night grows out of the black of the associates above it and settles back into the black of the contact page below.
-    shade: ['!bottom-auto h-[46%] [--a:1] [--dir:to_top]', '!top-auto h-[24%] [--a:1]'],
+    // Clean cuts at both edges (17 Dec 2026): no fade into the sections above and below; the words keep their own soft pool.
     box: 'items-center justify-center text-center [&_h2]:mx-auto [&_h2]:max-w-[14ch] [&_p]:mx-auto',
     title: 'Ready to take flight?', line: 'Every story starts as a small light. Let’s see how far yours can fly.', cta: 'Let’s find out.', href: '#contact',
   },

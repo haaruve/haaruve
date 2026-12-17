@@ -104,9 +104,8 @@ function Interlude({ img, srcSet, sizes, tall, alt, pos = '', box, shade = [], t
     return (
       <section className="relative h-[100svh] min-h-[560px] overflow-hidden bg-black">
         <div className="absolute inset-0 origin-top scale-[1.04] landscape:scale-[1.04]">{picture}</div>
-        {/* A deeper shade under the words at the bottom, for reading them. The top meets the page in a clean edge. */}
-        <div aria-hidden="true" className="scrim pointer-events-none absolute inset-x-0 bottom-0 h-[34%] [--a:.85]" />
-        <div className="relative flex h-full flex-col items-center justify-end px-4 pb-[max(6.5rem,17svh)] text-center">
+        {/* Clean cut at both edges (17 Dec 2026). The words read on the soil by their own soft shadow, not a fade. */}
+        <div className="relative flex h-full flex-col items-center justify-end px-4 pb-[max(6.5rem,17svh)] text-center [text-shadow:0_1px_18px_rgb(0_0_0/.7),0_0_3px_rgb(0_0_0/.35)]">
           <h2 className="story-rise text-balance whitespace-nowrap word-gap text-[clamp(1.5rem,min(8.2vw,6.5svh),5.75rem)] font-semibold leading-[1.02] tracking-[-0.035em] sm:portrait:text-[min(6.5vw,5svh)]">{title}</h2>
           <Action cta={cta} href={href} />
         </div>
