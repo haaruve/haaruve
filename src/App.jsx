@@ -194,7 +194,7 @@ export default function App() {
 
       {/* The invitation: the landing page is not the whole site. A plain link to the introduction, above the tap layer so a
           tap here scrolls and never pauses the film. The chevron nods three times, then rests (CSS, none with reduced motion). */}
-      <a href="#about" className="absolute inset-x-0 bottom-0 z-20 mx-auto flex min-h-11 w-40 flex-col items-center gap-0.5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 text-[15px] font-medium tracking-[-0.01em] text-white/90 [text-shadow:0_1px_14px_rgb(0_0_0/.6)]">
+      <a href="#about" aria-label="Let’s Fly: scroll to the introduction" className="absolute inset-x-0 bottom-0 z-20 mx-auto flex min-h-11 w-40 flex-col items-center gap-0.5 bg-[radial-gradient(ellipse_70%_75%_at_50%_70%,rgb(0_0_0/.55),transparent)] pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 text-[15px] font-medium tracking-[-0.01em] text-white [text-shadow:0_1px_14px_rgb(0_0_0/.7)]">
         Let’s Fly
         <ChevronDown aria-hidden="true" size={20} strokeWidth={1.75} className="cue" />
       </a>

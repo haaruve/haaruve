@@ -432,7 +432,7 @@ function Poster({ title, kind, blurb, by, brief, img, full, fit, yt, vimeo, href
       {side && <Peek {...{ title, kind, by, brief, img, yt, vimeo, play, link, side, open }} />}
       <h3 className={`relative font-medium leading-snug ${small ? 'mt-2.5 text-balance text-center text-[13px] [overflow-wrap:anywhere]' : 'mt-3 text-base'}`}>
         {/* On Our work the title goes straight to the film too, like the poster. */}
-        {!small && inPage ? <button type="button" onClick={open} className="text-left underline-offset-4 hover:underline">{title}</button> : !small && link ? <a href={link} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">{title}</a> : title}
+        {!small && inPage ? <button type="button" onClick={open} className="-my-3 py-3 text-left underline-offset-4 hover:underline">{title}</button> : !small && link ? <a href={link} target="_blank" rel="noopener noreferrer" className="-my-3 inline-block py-3 underline-offset-4 hover:underline">{title}</a> : title}
       </h3>
       <p className={`relative mt-0.5 text-balance text-white/55 ${small ? 'text-center text-xs leading-snug sm:text-[13px]' : 'text-xs sm:text-[13px]'}`}>{kind}</p>
       {blurb && <p className="relative mt-2 text-pretty text-xs leading-snug text-white/70 sm:text-[13px]">{blurb}</p>}

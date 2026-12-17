@@ -23,7 +23,7 @@ function Bubbles({ links }) {
       {links.map(([name, href]) => {
         // IMDb is the same round bubble as the others, with the network's name in place of an icon.
         const imdb = name === 'IMDb'
-        const cls = `grid h-8 w-8 place-items-center rounded-full bg-white/[0.07] text-white/80 ring-1 ring-inset ring-white/10 transition-colors duration-300 sm:h-9 sm:w-9 ${imdb ? 'text-[9.5px] font-black leading-none tracking-[-0.05em] sm:text-[10.5px]' : ''} ${href ? 'hover:bg-white hover:text-black' : ''}`
+        const cls = `relative grid h-8 w-8 place-items-center before:absolute before:-inset-x-0.5 before:-inset-y-1.5 before:content-[''] rounded-full bg-white/[0.07] text-white/80 ring-1 ring-inset ring-white/10 transition-colors duration-300 sm:h-9 sm:w-9 ${imdb ? 'text-[9.5px] font-black leading-none tracking-[-0.05em] sm:text-[10.5px]' : ''} ${href ? 'hover:bg-white hover:text-black' : ''}`
         const icon = imdb ? 'IMDb' : <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">{ICON[name]}</svg>
         return (
           <li key={name}>
