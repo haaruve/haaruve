@@ -196,7 +196,7 @@ export default function App() {
           pill, the nav's material, so it reads as a button on any frame of the film and needs no dark patch. The wrapper
           lets taps through; only the pill takes them, so a tap scrolls and never pauses the film. The chevron nods three
           times, then rests (CSS, none with reduced motion). */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-col items-center gap-4 px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-col items-center gap-4 px-6 pb-[calc(max(1.5rem,env(safe-area-inset-bottom))+var(--chapter-r))]">
         <p className="flex items-center text-[13px] font-medium tracking-[0.02em] text-white [text-shadow:0_1px_14px_rgb(0_0_0/.8),0_0_3px_rgb(0_0_0/.4)] sm:text-sm">
           {['Films', 'Branding', 'AI', 'Production'].map((w, i) => (
             <span key={w} className={i ? "relative ml-3.5 pl-3.5 before:absolute before:left-0 before:top-1/2 before:h-3 before:w-px before:-translate-y-1/2 before:bg-white/45 before:content-['']" : ''}>{w}</span>

@@ -4,7 +4,7 @@ import { siWhatsapp } from 'simple-icons'
 import Carousel from './Carousel.jsx'
 import People from './People.jsx'
 import useViewportVideo from './useOffscreenPause.js'
-import { AREAS, BRANDS, CONTACT, FILMS, FILMS_SHOWN, INTERLUDES, MORE, STATS, STORY, WORK, sizesOf, src } from './content.js'
+import { AREAS, BRANDS, CONTACT, INK, FILMS, FILMS_SHOWN, INTERLUDES, MORE, STATS, STORY, WORK, sizesOf, src } from './content.js'
 import { AV1, BODY, BUTTON, REDUCED, SECTION, SKIP, WRAP } from './ui.js'
 
 // Inside a frame (a shared preview) players can't be embedded, so videos open on YouTube or Vimeo instead.
@@ -102,7 +102,7 @@ function Interlude({ img, srcSet, sizes, tall, alt, pos = '', box, shade = [], t
   // One line on every screen (26px at 320px wide); portrait tablets a little smaller, so it stays clear of his turban.
   if (ground)
     return (
-      <section className="relative h-[100svh] min-h-[560px] overflow-hidden bg-black">
+      <section className="relative z-[1] -mt-[var(--chapter-r)] h-[100svh] min-h-[560px] overflow-hidden rounded-t-[var(--chapter-r)] bg-black">
         <div className="absolute inset-0 origin-top scale-[1.04] landscape:scale-[1.04]">{picture}</div>
         {/* Clean cut at both edges (17 Dec 2026). The words read on the soil by their own soft shadow, not a fade. */}
         <div className="relative flex h-full flex-col items-center justify-end px-4 pb-[max(6.5rem,17svh)] text-center [text-shadow:0_1px_18px_rgb(0_0_0/.7),0_0_3px_rgb(0_0_0/.35)]">
@@ -205,7 +205,7 @@ function Stats() {
         const unit = arrive(at + (s.n.length - 1) * 120 + 80)
         return (
           <div key={s.label} className="flex flex-col items-center px-0.5 sm:px-2">
-            <dt className="order-2 mt-1 whitespace-nowrap text-[0.8rem] text-white/80 [@media(min-width:360px)]:text-[0.875rem] md:mt-2 md:text-[1.1rem]">{s.label}</dt>
+            <dt className="order-2 mt-1 text-[0.8rem] text-white/80 [@media(min-width:360px)]:whitespace-nowrap [@media(min-width:390px)]:text-[0.875rem] md:mt-2 md:text-[1.1rem]">{s.label}</dt>
             <dd className="order-1 text-[2.1rem] font-semibold leading-none tracking-[-0.045em] md:text-[4.2rem] short:text-[3rem]">
               <span className="sr-only">{s.sr}</span>
               <span aria-hidden="true" className={`flex items-baseline tabular-nums transition-opacity duration-200 ${run ? '' : 'opacity-0'}`}>
@@ -228,6 +228,9 @@ function Stats() {
 // Pauses on hover, on tap, or with the button keyboard users reach. It looks the same on every device; with reduced
 // motion it simply stays still until the visitor asks it to move.
 const PACE = 2.25 // seconds per logo, so adding clients never speeds the strip up
+// Image height as a multiple of --logo-ink: equal visual area (ink height ~ 1/sqrt(aspect)), kept between 0.38 and 0.7 of it,
+// then divided by the share of the canvas the ink fills, so padding in a file never changes how big the mark looks.
+const logoScale = (file) => { const [fill, aspect] = INK[file]; return (Math.min(0.7, Math.max(0.38, 1 / Math.sqrt(aspect))) / fill).toFixed(3) }
 function LogoRow({ brands }) {
   const loop = brands.length * PACE // seconds for one copy to pass
   const box = useRef(null)
@@ -253,11 +256,11 @@ function LogoRow({ brands }) {
           aria-hidden={copy === 1}
           style={{ animationDelay: `${delay}s`, animationDuration: `${loop}s`, animationPlayState: state === 'run' ? undefined : 'paused' }}
           // Hover pause only where there is a real mouse: a phone keeps "hover" after a touch and the strip would stick.
-          className="flex min-w-full shrink-0 animate-[marquee_80s_linear_infinite] items-center gap-[3.15rem] pr-[3.15rem] md:gap-[4.5rem] md:pr-[4.5rem] [@media(hover:hover)]:group-hover:[animation-play-state:paused]"
+          className="flex min-w-full shrink-0 animate-[marquee_80s_linear_infinite] items-center [--logo-ink:3.25rem] md:[--logo-ink:4.4rem] gap-[3.15rem] pr-[3.15rem] md:gap-[4.5rem] md:pr-[4.5rem] [@media(hover:hover)]:group-hover:[animation-play-state:paused]"
         >
           {brands.map(([name, file, width]) => (
             <li key={file} className="shrink-0">
-              <img src={`assets/brands/${file}.png`} alt={copy ? '' : name} width={width} height="180" className="h-[2.88rem] w-auto max-w-none opacity-70 md:h-[3.825rem]" />
+              <img src={`assets/brands/${file}.png`} alt={copy ? '' : name} width={width} height="180" style={{ '--k': logoScale(file) }} className="h-[calc(var(--logo-ink)*var(--k))] w-auto max-w-none opacity-70" />
             </li>
           ))}
         </ul>
@@ -404,8 +407,8 @@ function Poster({ title, kind, blurb, by, brief, img, full, fit, yt, vimeo, href
       {(play || href || brief) && (
         // Always shown on touch screens, which have no hover. Small phone tiles keep it in the top corner, clear of the
         // poster's own title.
-        <span className={`absolute flex ${small ? 'right-1.5 top-1.5 h-5 w-5 sm:bottom-2 sm:right-2 sm:top-auto sm:h-8 sm:w-8' : 'bottom-3 right-3 h-9 w-9'} items-center justify-center rounded-full bg-white/90 text-black transition-opacity duration-300 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100`}>
-          {play ? <Play size={small ? 11 : 14} className="ml-px sm:ml-0.5" fill="currentColor" /> : href ? <ArrowUpRight size={small ? 12 : 15} /> : <Plus size={small ? 12 : 16} />}
+        <span className={`absolute flex ${small ? 'right-1.5 top-1.5 h-6 w-6 sm:bottom-2 sm:right-2 sm:top-auto sm:h-8 sm:w-8' : 'bottom-3 right-3 h-8 w-8'} items-center justify-center rounded-full bg-white/90 text-black transition-opacity duration-300 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100`}>
+          {play ? <Play size={small ? 12 : 14} className="ml-px sm:ml-0.5" fill="currentColor" /> : href ? <ArrowUpRight size={small ? 12 : 15} /> : <Plus size={small ? 12 : 16} />}
         </span>
       )}
     </>
@@ -486,7 +489,7 @@ function Contact() {
         {/* Light catching the top edge of the glass. */}
         <div aria-hidden="true" className="absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent" />
         <h2 id="contact-title" className="sr-only">Contact</h2>
-        <img src="assets/logo-bird.png" alt="" className="mx-auto h-9 w-auto opacity-80" />
+        <img src="assets/logo-bird.png" alt="" width="107" height="160" className="mx-auto h-9 w-auto opacity-80" />
         <a href={CONTACT.tel} aria-label={`Call ${CONTACT.phone}`} className="mt-6 inline-flex min-h-11 items-center text-[1.625rem] font-light tabular-nums tracking-[0.01em] sm:text-[1.75rem]">
           {CONTACT.phone}
         </a>
@@ -553,7 +556,7 @@ function Player({ video, onClose }) {
   return (
     <dialog ref={ref} onClose={onClose} onClick={(e) => e.target === ref.current && ref.current.close()} aria-label={video?.title} className="m-auto w-[min(92vw,64rem)] bg-transparent text-white backdrop:bg-black/90">
       <form method="dialog" className="mb-3 flex justify-end">
-        <button className="inline-flex h-11 items-center rounded-full bg-white px-5 text-sm font-medium text-black">Close</button>
+        <button className="inline-flex h-11 items-center rounded-full bg-white px-5 text-sm font-medium text-black transition-colors duration-300 hover:bg-white/80">Close</button>
       </form>
       {video && (
         <>
@@ -657,9 +660,8 @@ export default function Sections() {
     <div className="font-albert text-white">
       <main>
       {/* One screen: the story on graphite, the numbers on a white band, the logos on charcoal. */}
-      <section id="about" className="flex min-h-[100svh] flex-col">
-        {/* The same hairline as between the team and the associates, so the film and the story read as two pages. */}
-        <div aria-hidden="true" className="px-6 md:px-12"><div className="mx-auto h-px max-w-5xl bg-white/10" /></div>
+      <section id="about" className="relative z-[1] -mt-[var(--chapter-r)] flex min-h-[100svh] flex-col overflow-clip rounded-t-[var(--chapter-r)] bg-black">
+        {/* The film and the story meet in a rounded edge: the page rises over the film (chapter reveal, 18 Dec). */}
         {/* Title and story are centred together in the space between the nav (72px) and the numbers, sitting a touch
             above the middle (the extra bottom padding), so the space above the title and below the text match. */}
         <div className="flex flex-1 flex-col items-center justify-center px-6 pb-[calc(2rem+4svh)] pt-[calc(72px+1rem)] text-center md:bg-[radial-gradient(ellipse_62%_46%_at_50%_46%,rgb(255_255_255/.055),transparent_72%)] md:px-12">
@@ -674,7 +676,7 @@ export default function Sections() {
           </div>
         </div>
 
-        <div className="bg-[#111112]">
+        <div className="bg-[#111112] pb-[var(--chapter-r)]">
           <div className={`${BAND} overflow-x-clip px-4 text-center text-[#f5f5f7] md:px-12`}>
             <Stats />
           </div>
@@ -743,7 +745,7 @@ export default function Sections() {
       <footer className="px-6 pb-28 sm:pb-36 text-sm text-white/60 md:px-12 lg:px-16">
         <div className="flex flex-col items-center gap-5 border-t border-white/10 pt-8 sm:grid sm:grid-cols-[1fr_auto_1fr]">
           {/* The wordmark in white, at the same quiet level as the lines beside it. */}
-          <img src="assets/wordmark.png" alt="HAARUVE" translate="no" className="h-[8px] w-auto opacity-60 sm:h-[10px] sm:justify-self-start" />
+          <img src="assets/wordmark.png" alt="HAARUVE" translate="no" width="960" height="82" className="h-[8px] w-auto opacity-60 sm:h-[10px] sm:justify-self-start" />
           <p className="flex items-center gap-1.5">
             Made with love in Bengaluru <Heart size={13} aria-hidden="true" className="fill-[#ff5a6e] text-[#ff5a6e]" />
           </p>

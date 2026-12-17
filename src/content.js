@@ -37,6 +37,10 @@ export const STATS = [
 // Each entry: name, file in public/assets/brands, width of that PNG. Marks are white on transparent, 180px tall.
 // Order matters: big names alternate with the local ones, and the smallest are only seen towards the end.
 // Each file is trimmed at the sides, so the gap between any two marks is the same.
+// Each mark's visible ink, measured from the files with its transparent padding trimmed: [ink height / canvas height, ink
+// width / ink height]. The logo strip sizes by this, so a wide wordmark and a tall seal look equally big (Sections.jsx).
+export const INK = {'abbs-studios':[0.58,3.61],ahc:[0.57,4.02],airaa:[0.71,2.1],arcfront:[0.38,9.28],canon:[0.51,4.8],comiccon:[0.8,1.89],curley:[0.9,0.65],darkbird:[0.98,0.82],discovery:[0.58,4.01],dolby:[0.56,3.98],emids:[0.39,5.64],flipkart:[0.43,3.69],'forest-dept':[0.73,2.66],gobrahma:[0.82,1.94],'govt-karnataka':[0.91,1.11],imax:[0.46,5.3],indiverse:[0.54,4.22],jsw:[0.76,2.13],'jungle-lodges':[0.87,1.63],mirchi:[0.69,2.35],mudskipper:[0.91,1.1],'museum-of-solutions':[0.91,1.48],my20:[0.7,2.5],ncscm:[0.62,2.51],netflix:[0.57,3.73],'prime-video':[0.62,3.18],prk:[0.91,1.21],'pvr-inox':[0.41,6.03],'sbi-foundation':[0.5,7.11],scaler:[0.27,7.1],sikshana:[0.91,2.63],tempayy:[0.79,1.94],'wild-karnataka':[0.86,1.66]}
+
 export const BRANDS = [
   // Big marks and small ones alternate; Dolby ends the list so it sits just left of Netflix as the strip loops.
   ['Netflix', 'netflix', 384], ['Prime Video', 'prime-video', 356], ['GoBrahma Productions', 'gobrahma', 305], ['Discovery Channel', 'discovery', 417], ['ArcFront', 'arcfront', 640], ['Canon', 'canon', 437], ['Jungle Lodges and Resorts', 'jungle-lodges', 255], ['Emids', 'emids', 395], ['Sikshana Foundation', 'sikshana', 432],

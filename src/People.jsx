@@ -41,7 +41,7 @@ function Bubbles({ links, className = '' }) {
 // Every portrait is the same 4:5 frame, black and white. Where the original is in colour (`colour`), a mouse brings the
 // colour back, 30 percent richer than before (saturate .65 to .85); touch screens keep the approved black and white.
 function Portrait({ person, sizes, colour }) {
-  const frame = 'aspect-[4/5] w-full rounded-lg sm:rounded-2xl'
+  const frame = 'aspect-[4/5] w-full rounded-xl sm:rounded-2xl'
   if (!person.img)
     // No photograph supplied yet: initials on a plain tile, never a stand-in face.
     return (
