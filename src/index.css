@@ -138,6 +138,19 @@ body {
       animation-range: entry 0% cover 25%;
     }
 
+    /* About: each block settles out of a soft blur as it scrolls in, the wide tracking closing up. Scroll-linked like the
+       titles, so nothing runs on its own and nothing replays. */
+    @keyframes settle {
+      from { opacity: 0; transform: translateY(0.7em); filter: blur(10px); letter-spacing: 0.06em; }
+      to { opacity: 1; transform: none; filter: blur(0); }
+    }
+    .settle {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 75%;
+    }
+    .settle-late { animation-range: entry 20% entry 95%; }
+
     /* Full-screen photos settle from 112% to 100%, like a slow camera push. */
     .push {
       animation: push linear both;
