@@ -204,8 +204,8 @@ function Stats() {
         const at = 600 + i * 220
         const unit = arrive(at + (s.n.length - 1) * 120 + 80)
         return (
-          <div key={s.label} className="flex flex-col items-center px-2">
-            <dt className="order-2 mt-1 text-[0.875rem] text-white/80 min-[360px]:whitespace-nowrap md:mt-2 md:text-[1.1rem]">{s.label}</dt>
+          <div key={s.label} className="flex flex-col items-center px-0.5 sm:px-2">
+            <dt className="order-2 mt-1 whitespace-nowrap text-[0.8rem] text-white/80 [@media(min-width:360px)]:text-[0.875rem] md:mt-2 md:text-[1.1rem]">{s.label}</dt>
             <dd className="order-1 text-[2.1rem] font-semibold leading-none tracking-[-0.045em] md:text-[4.2rem] short:text-[3rem]">
               <span className="sr-only">{s.sr}</span>
               <span aria-hidden="true" className={`flex items-baseline tabular-nums transition-opacity duration-200 ${run ? '' : 'opacity-0'}`}>
@@ -665,8 +665,8 @@ export default function Sections() {
         <div className="flex flex-1 flex-col items-center justify-center px-6 pb-[calc(2rem+4svh)] pt-[calc(72px+1rem)] text-center md:bg-[radial-gradient(ellipse_62%_46%_at_50%_46%,rgb(255_255_255/.055),transparent_72%)] md:px-12">
           <h2 className="story-rise max-w-6xl text-balance md:max-w-none md:whitespace-nowrap text-[min(2.125rem,7.3vw)] font-semibold leading-[1.02] tracking-[-0.035em] md:text-[clamp(2.125rem,max(4.5vw,3.6svh),4.4rem)] short:text-[min(3.5rem,4.5vw)]">An independent <br className="md:hidden" />creative collective</h2>
           <div className="mt-9 max-w-2xl space-y-6 text-balance text-[clamp(1.0625rem,max(4.4vw,1.9svh),1.3rem)] font-light md:font-extralight leading-[1.4] tracking-[-0.01em] text-white/85 md:mt-[clamp(2rem,5.5svh,4.5rem)] md:max-w-4xl md:space-y-[clamp(1rem,2.4svh,1.75rem)] md:text-[clamp(1.25rem,min(max(2.2vw,2.1svh),3.2svh),1.875rem)] md:leading-[1.38] short:mt-8">
-            {/* Two blocks: the line that opens the page, set larger, then the story as one paragraph ending in the bold line. */}
-            <p className="settle text-[clamp(1.5rem,6.6vw,1.875rem)] font-normal leading-[1.2] tracking-[-0.025em] text-white md:text-[clamp(1.75rem,max(3vw,2.8svh),2.9rem)]">{STORY[0]}</p>
+            {/* The opening line on its own, in the same style as the story under it, which ends in the bold line. */}
+            <p className="settle">{STORY[0]}</p>
             <p className="settle settle-late">
               {STORY[1]} {STORY[2]}
               <span className="mt-4 block font-semibold text-white">{STORY[3]}</span>
