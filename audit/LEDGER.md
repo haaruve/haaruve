@@ -432,3 +432,6 @@ docs/EXECUTION_PROMPT_2026-12-17_pages_scroll_landing.md.
 - mobile-first.mjs reads the bold line as the last About paragraph.
 - Checked: verify (Chrome), mobile-first (Chrome, WebKit, Firefox), About lines at 320-2560. The WhatsApp button still
   sits over the numbers on some phones, as before.
+
+## 18 Dec 2026 - menu over the landing cue
+- Phone menu: the "Films | Branding…" line and Let's Fly pill showed through the open menu (both z-20, cue later in the page). Menu is now z-[25]. Checked at 320, 390, 430: the cue is under the menu.

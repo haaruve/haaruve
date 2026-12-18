@@ -162,7 +162,7 @@ export default function App() {
       {/* Slides in from the right, the side the menu button is on. */}
       <div
         inert={!mobileMenuOpen}
-        className={`fixed inset-y-0 right-0 z-20 h-[100svh] w-full bg-black transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none md:hidden ${
+        className={`fixed inset-y-0 right-0 z-[25] h-[100svh] w-full bg-black transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none md:hidden ${
           mobileMenuOpen ? 'translate-x-0 opacity-100' : 'pointer-events-none translate-x-full opacity-0'
         }`}
       >
