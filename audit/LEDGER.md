@@ -422,3 +422,6 @@ docs/EXECUTION_PROMPT_2026-12-17_pages_scroll_landing.md.
   film pauses once the header is gone and resumes, and keyboard focus on a covered held page brings it back (keyboard
   only: a tap on Let's Fly focuses the link in Firefox and must not pull the page back mid-scroll, which the suite caught).
 - Not checked: a real 120 Hz screen, Safari on a real Mac trackpad, a physical phone.
+
+## 18 Dec 2026 - menu over the landing cue
+- Phone menu: the "Films | Branding…" line and Let's Fly pill showed through the open menu (both z-20, cue later in the page). Menu is now z-[25]. Checked at 320, 390, 430: the cue is under the menu.
