@@ -422,3 +422,13 @@ docs/EXECUTION_PROMPT_2026-12-17_pages_scroll_landing.md.
   film pauses once the header is gone and resumes, and keyboard focus on a covered held page brings it back (keyboard
   only: a tap on Let's Fly focuses the link in Firefox and must not pull the page back mid-scroll, which the suite caught).
 - Not checked: a real 120 Hz screen, Safari on a real Mac trackpad, a physical phone.
+
+## 18 Dec 2026 - About copy
+- Owner's new About copy: "We believe there’s never a limit to how far an idea can fly." replaces "Everything we do begins
+  with a simple belief: there’s never a limit…". Set as the owner pasted it, one paragraph each: Born in Bengaluru / We
+  tell stories… / In Kannada, that belief has a name. / Haaruve. I will fly. (bold). Same design, sizes and spacing.
+- A typeset redesign of About (meaning-based line breaks, a larger belief line, the WhatsApp button stepping aside over
+  About) was built and tested, then discarded at the owner's request before commit.
+- mobile-first.mjs reads the bold line as the last About paragraph.
+- Checked: verify (Chrome), mobile-first (Chrome, WebKit, Firefox), About lines at 320-2560. The WhatsApp button still
+  sits over the numbers on some phones, as before.

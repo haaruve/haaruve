@@ -17,10 +17,10 @@ export const CONTACT = {
 }
 
 // Copy and images come from the live HAARUVE site (haaruve-site/index.html and site.js).
-// The About page copy (17 Dec 2026, owner's words). The last line is set bold, at the same size as the rest.
+// The About page copy (owner's words, updated 18 Dec 2026), one paragraph each. The last line is set bold, at the same size as the rest.
 export const STORY = [
   'Born in Bengaluru. Made for a world without limits.',
-  'We tell stories, make films, build brands and create intelligent systems. Everything we do begins with a simple belief: there’s never a limit to how far an idea can fly.',
+  'We tell stories, make films, build brands and create intelligent systems. We believe there’s never a limit to how far an idea can fly.',
   'In Kannada, that belief has a name.',
   'Haaruve. I will fly.',
 ]

@@ -690,10 +690,9 @@ export default function Sections() {
           <div className="mt-9 max-w-2xl space-y-6 text-balance text-[clamp(1.0625rem,max(4.4vw,1.9svh),1.3rem)] font-light md:font-extralight leading-[1.4] tracking-[-0.01em] text-white/85 md:mt-[clamp(2rem,5.5svh,4.5rem)] md:max-w-4xl md:space-y-[clamp(1rem,2.4svh,1.75rem)] md:text-[clamp(1.25rem,min(max(2.2vw,2.1svh),3.2svh),1.875rem)] md:leading-[1.38] short:mt-8">
             {/* The opening line on its own, in the same style as the story under it, which ends in the bold line. */}
             <p className="settle">{STORY[0]}</p>
-            <p className="settle settle-late">
-              {STORY[1]} {STORY[2]}
-              <span className="mt-4 block font-semibold text-white">{STORY[3]}</span>
-            </p>
+            <p className="settle settle-late">{STORY[1]}</p>
+            <p className="settle settle-late">{STORY[2]}</p>
+            <p className="settle settle-late font-semibold text-white">{STORY[3]}</p>
           </div>
         </div>
 
