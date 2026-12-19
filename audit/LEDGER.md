@@ -435,3 +435,7 @@ docs/EXECUTION_PROMPT_2026-12-17_pages_scroll_landing.md.
 
 ## 18 Dec 2026 - menu over the landing cue
 - Phone menu: the "Films | Branding…" line and Let's Fly pill showed through the open menu (both z-20, cue later in the page). Menu is now z-[25]. Checked at 320, 390, 430: the cue is under the menu.
+
+## 19 Dec 2026 - only the landing page holds
+- Owner: keep the hold-and-slide-over only from the landing page to the second page. Removed `.pin` from the shepherd page (Horizon to horizon slides over it) and from the finale (Contact slides over it), and `.pin-wide` from Beyond the frame (Our work slides over it). Those pages now scroll normally; the overlap and rounded edges are unchanged.
+- pins.mjs no longer checks the Epic-worlds hold. Checked: build, pins (Chrome), verify (Chrome), no sticky element left in main. Not checked: WebKit and Firefox, a real phone.

@@ -102,9 +102,9 @@ function Interlude({ img, srcSet, sizes, tall, alt, pos = '', box, shade = [], t
   // One line on every screen (26px at 320px wide); portrait tablets a little smaller, so it stays clear of his turban.
   if (ground)
     return (
-      // A full page that holds (.pin) while Horizon slides over it (17 Dec 2026); one rounded edge taller than the screen,
+      // A full page (no hold since 19 Dec 2026: only the landing page holds); one rounded edge taller than the screen,
       // the strip Horizon's rounded top overlaps, so nothing of the next page shows while it fills the screen.
-      <section className="pin relative z-[1] -mt-[var(--chapter-r)] h-[calc(100svh+var(--chapter-r))] min-h-[calc(560px+var(--chapter-r))] overflow-hidden rounded-t-[var(--chapter-r)] bg-black">
+      <section className="relative z-[1] -mt-[var(--chapter-r)] h-[calc(100svh+var(--chapter-r))] min-h-[calc(560px+var(--chapter-r))] overflow-hidden rounded-t-[var(--chapter-r)] bg-black">
         <div className="absolute inset-0 origin-top scale-[1.04] landscape:scale-[1.04]">{picture}</div>
         {/* Clean cut at both edges (17 Dec 2026). The words read on the soil by their own soft shadow, not a fade. */}
         <div className="relative flex h-full flex-col items-center justify-end px-4 pb-[calc(max(6.5rem,17svh)+var(--chapter-r))] text-center [text-shadow:0_1px_18px_rgb(0_0_0/.7),0_0_3px_rgb(0_0_0/.35)]">
@@ -127,9 +127,9 @@ function Interlude({ img, srcSet, sizes, tall, alt, pos = '', box, shade = [], t
     </section>
   )
   // The fireflies live in a layer that reaches 14svh above the picture, so a few can rise out of the night into the
-  // black under the associates. The finale (with them) holds (.pin) while Contact slides over it.
+  // black under the associates. Contact slides over the finale (no hold since 19 Dec 2026).
   return sparks ? (
-    <div className="pin relative">
+    <div className="relative">
       {section}
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-[14svh] bottom-0 z-[1]">
         <Fireflies list={FLIES_NIGHT} />
@@ -144,7 +144,7 @@ function Vision({ onPlay }) {
   return (
     // Our work slides over it with a rounded top, overlapping one rounded edge: the section is that much taller (wide,
     // portrait) or padded (stacked), so the picture is never cut. On wide screens it holds while Our work covers it.
-    <section id="frame" aria-labelledby="vision" className="pin-wide relative scroll-mt-12 overflow-hidden bg-black pb-[var(--chapter-r)] pt-8 sm:pt-12 portrait:min-h-[calc(100svh+var(--chapter-r))] portrait:pb-0 portrait:pt-[calc(72px+.25rem)] wide:scroll-mt-0 wide:h-[calc(100svh+var(--chapter-r))] wide:min-h-[calc(600px+var(--chapter-r))] wide:pb-0 wide:pt-0">
+    <section id="frame" aria-labelledby="vision" className="relative scroll-mt-12 overflow-hidden bg-black pb-[var(--chapter-r)] pt-8 sm:pt-12 portrait:min-h-[calc(100svh+var(--chapter-r))] portrait:pb-0 portrait:pt-[calc(72px+.25rem)] wide:scroll-mt-0 wide:h-[calc(100svh+var(--chapter-r))] wide:min-h-[calc(600px+var(--chapter-r))] wide:pb-0 wide:pt-0">
       <div className="relative z-10 px-6 text-center [text-shadow:0_1px_16px_rgb(0_0_0/.6)] wide:px-[100px] wide:pt-24 wide:text-left">
         <h2 id="vision" className="story-rise text-balance text-title">Beyond the frame</h2>
         {/* The line names the museum behind the story, not HAARUVE. */}
