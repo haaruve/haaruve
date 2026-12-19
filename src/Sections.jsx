@@ -688,10 +688,8 @@ export default function Sections() {
         <div className="flex flex-1 flex-col items-center justify-center px-6 pb-[calc(2rem+4svh)] pt-[calc(72px+1rem)] text-center md:bg-[radial-gradient(ellipse_62%_46%_at_50%_46%,rgb(255_255_255/.055),transparent_72%)] md:px-12">
           <h2 className="story-rise max-w-6xl text-balance md:max-w-none md:whitespace-nowrap text-[min(2.125rem,7.3vw)] font-semibold leading-[1.02] tracking-[-0.035em] md:text-[clamp(2.125rem,max(4.5vw,3.6svh),4.4rem)] short:text-[min(3.5rem,4.5vw)]">An independent <br className="md:hidden" />creative collective</h2>
           <div className="mt-9 max-w-2xl space-y-6 text-balance text-[clamp(1.0625rem,max(4.4vw,1.9svh),1.3rem)] font-light md:font-extralight leading-[1.4] tracking-[-0.01em] text-white/85 md:mt-[clamp(2rem,5.5svh,4.5rem)] md:max-w-4xl md:space-y-[clamp(1rem,2.4svh,1.75rem)] md:text-[clamp(1.25rem,min(max(2.2vw,2.1svh),3.2svh),1.875rem)] md:leading-[1.38] short:mt-8">
-            {/* The opening line on its own, in the same style as the story under it, which ends in the bold line. */}
-            <p className="settle">{STORY[0]}</p>
-            <p className="settle settle-late">{STORY[1]}</p>
-            <p className="settle settle-late">{STORY[2]}</p>
+            {/* The three opening sentences read as one paragraph (owner, 19 Dec 2026); the sign-off stays its own bold line. */}
+            <p className="settle">{STORY.slice(0, 3).join(' ').replace(/\b(We|In) /g, '$1\u00a0').replace('an idea can fly', 'an\u00a0idea\u00a0can\u00a0fly')}</p>
             <p className="settle settle-late font-semibold text-white">{STORY[3]}</p>
           </div>
         </div>

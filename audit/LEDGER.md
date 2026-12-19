@@ -439,3 +439,7 @@ docs/EXECUTION_PROMPT_2026-12-17_pages_scroll_landing.md.
 ## 19 Dec 2026 - only the landing page holds
 - Owner: keep the hold-and-slide-over only from the landing page to the second page. Removed `.pin` from the shepherd page (Horizon to horizon slides over it) and from the finale (Contact slides over it), and `.pin-wide` from Beyond the frame (Our work slides over it). Those pages now scroll normally; the overlap and rounded edges are unchanged.
 - pins.mjs no longer checks the Epic-worlds hold. Checked: build, pins (Chrome), verify (Chrome), no sticky element left in main. Not checked: WebKit and Firefox, a real phone.
+
+## 19 Dec 2026 - About: one paragraph
+- Owner: "Born in Bengaluru…", "We tell stories…" and "In Kannada, that belief has a name." now read as one paragraph; "Haaruve. I will fly." stays its own bold line. Words bound with no-break spaces ("We tell", "We believe", "In Kannada", "an idea can fly") so no line ends on a lone "We" or starts with a stray word. Same sizes, width and centring.
+- Checked: verify and mobile-first (Chrome); screenshots at 1440, 820, 390 (4, 4 and 6 lines). Not checked: WebKit, Firefox, 320 and 2560.
