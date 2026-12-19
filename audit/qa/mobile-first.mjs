@@ -18,7 +18,7 @@ for (const [w, h, touch] of [[320, 568, true], [390, 844, true], [768, 1024, tru
   const tap = await page.evaluate(() => ({ top: document.getElementById('about').getBoundingClientRect().top, paused: document.querySelector('header video').paused }));
   check(tap.top <= 8 && tap.top > -8, `${w}: tap goes to the introduction`, JSON.stringify(tap));
   const m = await page.evaluate(() => ({
-    intro: document.querySelector('#about p')?.textContent ?? '', sign: document.querySelector('#about p span')?.textContent ?? '',
+    intro: document.querySelector('#about p')?.textContent ?? '', sign: [...document.querySelectorAll('#about p')].at(-1)?.textContent ?? '',
     words: document.querySelectorAll('.story-word').length,
     tiles: [...document.querySelectorAll('#horizon a[href^="#explore-"]')].map((a) => `${a.querySelector('h3').textContent}|${a.querySelector('p').textContent}`),
     tileW: [...new Set([...document.querySelectorAll('#horizon a[href^="#explore-"]')].map((a) => Math.round(a.getBoundingClientRect().width)))],

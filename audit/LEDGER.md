@@ -423,5 +423,27 @@ docs/EXECUTION_PROMPT_2026-12-17_pages_scroll_landing.md.
   only: a tap on Let's Fly focuses the link in Firefox and must not pull the page back mid-scroll, which the suite caught).
 - Not checked: a real 120 Hz screen, Safari on a real Mac trackpad, a physical phone.
 
+## 18 Dec 2026 - About copy
+- Owner's new About copy: "We believe there’s never a limit to how far an idea can fly." replaces "Everything we do begins
+  with a simple belief: there’s never a limit…". Set as the owner pasted it, one paragraph each: Born in Bengaluru / We
+  tell stories… / In Kannada, that belief has a name. / Haaruve. I will fly. (bold). Same design, sizes and spacing.
+- A typeset redesign of About (meaning-based line breaks, a larger belief line, the WhatsApp button stepping aside over
+  About) was built and tested, then discarded at the owner's request before commit.
+- mobile-first.mjs reads the bold line as the last About paragraph.
+- Checked: verify (Chrome), mobile-first (Chrome, WebKit, Firefox), About lines at 320-2560. The WhatsApp button still
+  sits over the numbers on some phones, as before.
+
 ## 18 Dec 2026 - menu over the landing cue
 - Phone menu: the "Films | Branding…" line and Let's Fly pill showed through the open menu (both z-20, cue later in the page). Menu is now z-[25]. Checked at 320, 390, 430: the cue is under the menu.
+
+## 19 Dec 2026 - only the landing page holds
+- Owner: keep the hold-and-slide-over only from the landing page to the second page. Removed `.pin` from the shepherd page (Horizon to horizon slides over it) and from the finale (Contact slides over it), and `.pin-wide` from Beyond the frame (Our work slides over it). Those pages now scroll normally; the overlap and rounded edges are unchanged.
+- pins.mjs no longer checks the Epic-worlds hold. Checked: build, pins (Chrome), verify (Chrome), no sticky element left in main. Not checked: WebKit and Firefox, a real phone.
+
+## 19 Dec 2026 - About: one paragraph
+- Owner: "Born in Bengaluru…", "We tell stories…" and "In Kannada, that belief has a name." now read as one paragraph; "Haaruve. I will fly." stays its own bold line. Words bound with no-break spaces ("We tell", "We believe", "In Kannada", "an idea can fly") so no line ends on a lone "We" or starts with a stray word. Same sizes, width and centring.
+- Checked: verify and mobile-first (Chrome); screenshots at 1440, 820, 390 (4, 4 and 6 lines). Not checked: WebKit, Firefox, 320 and 2560.
+
+## 19 Dec 2026 - film role lines from YouTube
+- Owner: the line under each film title ("Trailer and film edit from assembly to picture lock…") now comes from that film's YouTube description, not our own wording. 11 films get a one-sentence line drawn from the description (Gandhada Gudi, Rooting for Roona, Wild Karnataka, Jwala, Indiverse Slate, Madagascar, JLR Sharavati, Emids, Fringeford, Kali, A Coast for Us). The old role lines were removed from every film.
+- Films whose YouTube page has no description (Flipkart, BMW X5, Hello Tempayy, Homecoming, Airaa, Nothing On My Mind, ArcFront, Bhakti Taranga, MY20, Yuva Dasara) show no line rather than an invented one. Srishti and Rishab Shetty keep their own `brief`, which already takes the place of this line. Shikshana is on Vimeo (not read).
