@@ -109,37 +109,37 @@ export const FILMS = [
   // Posters are 2:3. Gandhada Gudi and Wild Karnataka use their release posters; Jwala, Kali and Homecoming the
   // originals published on indiverse.live (Jwala's is 4:5, so it sits whole on black: fit 'contain'). The rest are made from each film's own artwork; Sharavati,
   // BMW X5 and Emids are the owner's new posters of 10 December. Shikshana opens on Vimeo (no embed details there).
-  { title: 'Gandhada Gudi', kind: 'Theatrical and OTT', tags: ['Theatrical', 'Trailers'], img: 'poster-gandhada-gudi', yt: 'UdPisHeGMQM', by: 'Trailer and film edit from assembly to picture lock, field production and camera.' },
-  { title: 'Rooting for Roona', kind: 'Netflix documentary', tags: ['Social impact'], img: 'p-roona', yt: 'IA8GXpQDtSA', by: 'Motion graphics, through to Netflix-compliant delivery.' },
-  { title: 'Wild Karnataka', kind: 'Blue chip documentary', tags: ['Theatrical'], img: 'poster-wild-karnataka', yt: 'Ro9oZ8rQHxs', by: 'Field production, camera and editing.' },
-  { title: 'Jwala', kind: 'Factual Short', tags: ['Social impact', 'Trailers'], img: 'p-jwala-poster', yt: 'x48abQNL110', by: 'An Indiverse Factual. A film by Amoghavarsha; executive producer Anish Andheria. In association with the Wildlife Conservation Trust, with support from SBI Foundation.' },
+  { title: 'Gandhada Gudi', kind: 'Theatrical and OTT', tags: ['Theatrical', 'Trailers'], img: 'poster-gandhada-gudi', yt: 'UdPisHeGMQM', by: 'Dr Puneeth Rajkumar’s final adieu: a multi-lingual feature film produced by Ashwini Puneeth Rajkumar and directed by Amoghavarsha.' },
+  { title: 'Rooting for Roona', kind: 'Netflix documentary', tags: ['Social impact'], img: 'p-roona', yt: 'IA8GXpQDtSA', by: 'A Netflix documentary on baby Roona Begum, born with hydrocephalus in the North East of India.' },
+  { title: 'Wild Karnataka', kind: 'Blue chip documentary', tags: ['Theatrical'], img: 'poster-wild-karnataka', yt: 'Ro9oZ8rQHxs', by: 'Narrated by Sir David Attenborough, with music by Ricky Kej: a blue-chip documentary on Karnataka’s wildlife.' },
+  { title: 'Jwala', kind: 'Factual Short', tags: ['Social impact', 'Trailers'], img: 'p-jwala-poster', yt: 'x48abQNL110', by: 'On the fringes of Tadoba-Andhari Tiger Reserve, Dr. Anish Andheria and the Wildlife Conservation Trust’s team work with communities to find solutions to human-tiger conflict.' },
   { title: 'Flipkart Campaign', kind: 'Event Launch', img: 'f-flipkart', full: 600, yt: 'FeL-PvwBcuc' },
-  { title: 'Indiverse Slate', kind: 'Studio Project Slate', tags: ['Trailers'], img: 'p-indiverse', yt: 'iGtVTNZKn78', by: 'Creative and editorial lead: trailers, pitch assets and launches across six IPs.' },
-  { title: 'Madagascar Film', kind: 'Canon Brand Film', tags: ['Brand films'], img: 'p-madagascar', yt: 'z-A1N44HVJM', by: 'Edit and colour grade, end to end.' },
+  { title: 'Indiverse Slate', kind: 'Studio Project Slate', tags: ['Trailers'], img: 'p-indiverse', yt: 'iGtVTNZKn78', by: 'The next cultural export built from the wild.' },
+  { title: 'Madagascar Film', kind: 'Canon Brand Film', tags: ['Brand films'], img: 'p-madagascar', yt: 'z-A1N44HVJM', by: 'Canon EOS Ambassador Amoghavarsha JS shows Madagascar’s talent and wildlife, shot on the EOS R5 Mark II.' },
   { title: 'BMW X5 Concept', kind: 'Concept Film', img: 'f-bmw-x5', full: 600, yt: '1EuNPZW7iNU' },
   { title: 'Hello Tempayy', kind: 'Product Launch Ad', tags: ['Brand films', 'Trailers'], img: 'p-tempayy', yt: 'n1-MuTHsIrM' },
-  { title: 'JLR Sharavati', kind: 'Tourism Commercial', img: 'f-sharavathi', full: 600, yt: 'VX0RC288Fhs' },
-  { title: 'Homecoming Trailer', kind: 'Immersive Experience', tags: ['Brand films'], img: 'p-homecoming-poster', yt: 'rQHJdOR5eCY', by: 'Creative lead and edit on the museum’s flagship film.' },
-  { title: 'Emids Anthem', kind: 'Corporate Short', img: 'f-emids', full: 600, yt: 'R6XR3h5ccmo' },
+  { title: 'JLR Sharavati', kind: 'Tourism Commercial', img: 'f-sharavathi', full: 600, yt: 'VX0RC288Fhs', by: 'Sharavathi Adventure Camp, facing the Talakalale reservoir: a New Year of adventure with family and friends.' },
+  { title: 'Homecoming Trailer', kind: 'Immersive Experience', tags: ['Brand films'], img: 'p-homecoming-poster', yt: 'rQHJdOR5eCY' },
+  { title: 'Emids Anthem', kind: 'Corporate Short', img: 'f-emids', full: 600, yt: 'R6XR3h5ccmo', by: 'Twenty years of emids in healthcare IT, and the voice inside each of us that says keep on.' },
   { title: 'Airaa School Film', kind: 'Educational orientation film', img: 'f-airaa', full: 600, yt: 'Fp-rWbk8BDc' },
   { title: 'Shikshana Film', kind: 'Social Impact Film', img: 'f-shikshana-foundation', full: 600, href: 'https://vimeo.com/1252631910?share=copy' },
-  { title: 'Fringeford Film', kind: 'Eco Tourism Ad', img: 'f-fringeford', full: 600, yt: 'l9i8UJAZckE' },
+  { title: 'Fringeford Film', kind: 'Eco Tourism Ad', img: 'f-fringeford', full: 600, yt: 'l9i8UJAZckE', by: 'A rewilded plantation in Wayanad: five rooms on 527 acres, with guided wilderness walks.' },
   { title: 'Nothing On My Mind', kind: 'Australian Govt Film', tags: ['Social impact'], img: 'p-nothing-on-my-mind', yt: 'd1E7w6CpUAA' },
-  { title: 'Kali', kind: 'Impact Short', tags: ['Social impact'], img: 'p-kali', yt: 'RuVnAwkuTVw' },
-  { title: 'A Coast for Us', kind: 'Film for Central Govt.', img: 'f-a-coast-for-us', full: 600, yt: 'ofuajZK8zCM' },
+  { title: 'Kali', kind: 'Impact Short', tags: ['Social impact'], img: 'p-kali', yt: 'RuVnAwkuTVw', by: 'A 100 year old Janaki and her grandson walk to the source of the river Kali, inside Dandeli Anshi Tiger Reserve.' },
+  { title: 'A Coast for Us', kind: 'Film for Central Govt.', img: 'f-a-coast-for-us', full: 600, yt: 'ofuajZK8zCM', by: 'International Conference on Integrated Coastal Zone Management, Chennai, July 2019.' },
 ]
 
 export const WORK = [
   { title: 'ArcFront', blurb: 'What if AI could help solve the world’s most complex challenges, from medicine to engineering?', kind: 'Advertisement', img: 'w-arcform', yt: 'JjMf3awR6G0', brief: 'In a world where AI is often seen as a threat, what if it could help us solve some of the world’s most complex challenges? From medical innovation and robotics to architecture and engineering, ArcFront brings together specialised data and advanced technologies to tackle problems across industries.' },
   { title: 'Srishti', blurb: 'Five elements, Akasha, Vayu, Agni, Apah and Prithvi, brought together through human movement.', kind: 'Music video', img: 'w-srishti', yt: 'Ag0Z_eT7cVM', brief: 'Five elements shape the world as we know it: Akasha, Vayu, Agni, Apah and Prithvi. This music video explores their connection through the language of human movement, bringing the elements together in an expression of art.' },
-  { title: 'Bhakti Taranga', blurb: 'A glimpse into the roots that shaped Rishab Shetty and inspired Kantara.', kind: 'Devotional Film', img: 'p-bhakti', yt: 'yqnuwCziY3U', brief: 'A glimpse into the world that shaped Rishab Shetty, the cultural roots, traditions and lived experiences that eventually inspired Kantara.', by: 'Edit of an evening of Rama Bhajane and Yakshagana.' },
+  { title: 'Bhakti Taranga', blurb: 'A glimpse into the roots that shaped Rishab Shetty and inspired Kantara.', kind: 'Devotional Film', img: 'p-bhakti', yt: 'yqnuwCziY3U', brief: 'A glimpse into the world that shaped Rishab Shetty, the cultural roots, traditions and lived experiences that eventually inspired Kantara.' },
   { title: 'MY20', blurb: 'Rethinking nutrition through personalised gut health, led by a Bengaluru entrepreneur.', kind: 'Agentic workflow', img: 'w-my20', yt: 'SnRPzGJTF3c', brief: 'What does the future of human health look like? A Bengaluru-based entrepreneur sets out to answer that question, rethinking nutrition through the lens of personalised gut health.' },
 ]
 
 // Shown only when "See more" is pressed. Titles, descriptions and links as on the earlier version of the site.
 export const MORE = [
   // Frame from the film itself; role as listed in its end credits.
-  { title: 'Yuva Dasara - 2026', blurb: 'The scale and collective effort behind one of Karnataka’s most vibrant celebrations.', kind: 'Govt of Karnataka Film', img: 'w-yuva-dasara', yt: 'DqYms3G9NUI', brief: 'A celebration of Karnataka, its people and its cultural spirit. Commissioned by the Government of Karnataka, this film captures the scale, preparation and collective effort behind Yuva Dasara, one of the state’s most vibrant celebrations.', by: 'Post-production lead and edit.' },
+  { title: 'Yuva Dasara - 2026', blurb: 'The scale and collective effort behind one of Karnataka’s most vibrant celebrations.', kind: 'Govt of Karnataka Film', img: 'w-yuva-dasara', yt: 'DqYms3G9NUI', brief: 'A celebration of Karnataka, its people and its cultural spirit. Commissioned by the Government of Karnataka, this film captures the scale, preparation and collective effort behind Yuva Dasara, one of the state’s most vibrant celebrations.' },
   { title: 'Rishab Shetty', blurb: 'A birthday tribute to the actor and filmmaker.', kind: 'Social Media', img: 'p-rishab-birthday', full: 600, yt: 'B1fumuzxpaQ', brief: 'A tribute film celebrating the actor and filmmaker Rishab Shetty on his birthday in 2026.' },
 ]
 

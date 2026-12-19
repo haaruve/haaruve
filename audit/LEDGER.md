@@ -443,3 +443,7 @@ docs/EXECUTION_PROMPT_2026-12-17_pages_scroll_landing.md.
 ## 19 Dec 2026 - About: one paragraph
 - Owner: "Born in Bengaluru…", "We tell stories…" and "In Kannada, that belief has a name." now read as one paragraph; "Haaruve. I will fly." stays its own bold line. Words bound with no-break spaces ("We tell", "We believe", "In Kannada", "an idea can fly") so no line ends on a lone "We" or starts with a stray word. Same sizes, width and centring.
 - Checked: verify and mobile-first (Chrome); screenshots at 1440, 820, 390 (4, 4 and 6 lines). Not checked: WebKit, Firefox, 320 and 2560.
+
+## 19 Dec 2026 - film role lines from YouTube
+- Owner: the line under each film title ("Trailer and film edit from assembly to picture lock…") now comes from that film's YouTube description, not our own wording. 11 films get a one-sentence line drawn from the description (Gandhada Gudi, Rooting for Roona, Wild Karnataka, Jwala, Indiverse Slate, Madagascar, JLR Sharavati, Emids, Fringeford, Kali, A Coast for Us). The old role lines were removed from every film.
+- Films whose YouTube page has no description (Flipkart, BMW X5, Hello Tempayy, Homecoming, Airaa, Nothing On My Mind, ArcFront, Bhakti Taranga, MY20, Yuva Dasara) show no line rather than an invented one. Srishti and Rishab Shetty keep their own `brief`, which already takes the place of this line. Shikshana is on Vimeo (not read).
